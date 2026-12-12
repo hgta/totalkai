@@ -15,7 +15,7 @@
 - Node 版本 ≥ 20（`engines` 在 `package.json` 中声明）
 - TypeScript 严格模式开启，禁止 `any`
 - `next build` 不得在 Linode 服务器上执行——构建只发生在 CI 或本地
-- pm2 以**单实例 fork** 模式运行（2GB 机器），不得启用 cluster
+- pm2 以**单实例 fork** 模式运行，不得启用 cluster（SQLite 单写者模型，增加内存也不改变这一点）
 - 所有前台数据访问必须过滤 `status === 'published'`
 - `lib/` 不得 import React；`components/` 不得直接访问数据库
 - 环境变量缺失必须在启动期失败，禁止静默降级

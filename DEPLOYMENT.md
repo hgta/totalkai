@@ -1,6 +1,6 @@
 # totalk.ai 部署与运维
 
-目标环境：Linode 2GB 实例，**Rocky Linux 9**。**Nginx 与 HTTPS 证书统一由宝塔面板管理**，
+目标环境：Linode 4GB 实例（100GB 存储，同机还需托管其他站点与数据库），**Rocky Linux 9**。**Nginx 与 HTTPS 证书统一由宝塔面板管理**，
 以便同一台机器托管其他站点与数据库。应用以 standalone 产物运行，pm2 守护。
 
 **构建不在服务器上执行**——构建只发生在 GitHub Actions 或本地，服务器只运行产物。
@@ -241,8 +241,8 @@ pm2 save
 pm2 startup        # 按输出提示执行生成的命令
 ```
 
-2GB 机器使用 `exec_mode: fork` 单实例，不启用 cluster
-（SQLite 单写者模型下，多进程反而会引起写锁竞争）。
+使用 `exec_mode: fork` 单实例，不启用 cluster
+（SQLite 单写者模型下，多进程反而会引起写锁竞争；内存增大不改变这个结论）。
 
 ### systemd 备选（pm2 不可用时）
 
