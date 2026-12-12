@@ -48,6 +48,17 @@ fi
 echo "==> 切换软链接到新版本"
 ln -sfn "$NEW_RELEASE" "$CURRENT"
 
+# 环境变量保存在持久化目录，pm2 不会自动读取 .env，需在此注入
+if [ -f "$DATA_DIR/.env" ]; then
+  echo "==> 加载环境变量 $DATA_DIR/.env"
+  set -a
+  # shellcheck disable=SC1091
+  . "$DATA_DIR/.env"
+  set +a
+else
+  fail "缺少 $DATA_DIR/.env"
+fi
+
 echo "==> 重启服务"
 if pm2 describe totalkai >/dev/null 2>&1; then
   pm2 restart totalkai --update-env || fail "pm2 restart 失败"
