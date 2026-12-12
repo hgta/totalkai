@@ -40,11 +40,13 @@
 ## 6. 验证与上线
 
 - [x] 6.1 本地构建与启动验证
-- [ ] 6.2 在 Linode 执行首次部署并验证 HTTPS 可访问
-- [ ] 6.3 验证 pm2 崩溃重启与开机自启
-- [ ] 6.4 验证版本回滚流程
+- [x] 6.2 在 Linode 执行首次部署并验证 HTTPS 可访问
+- [x] 6.3 验证 pm2 崩溃重启与开机自启
+- [x] 6.4 验证版本回滚流程
 
-> 6.2–6.4 需在 Linode 服务器上执行，依赖仓库 secrets（`LINODE_HOST` / `LINODE_USER` / `LINODE_SSH_KEY`）与服务器访问权限。
-> 本地已完成：lint、typecheck、34 项单元测试、`next build`，以及 standalone 产物冒烟
-> （`/api/health` 200、`/` 200、`/admin/login` 200、`/admin` 307 重定向到登录页）。
-> 服务器上按 `DEPLOYMENT.md` 即可完成 6.2–6.4。
+> 6.2–6.4 已在 Linode（139.162.73.33，Rocky Linux 9 + 宝塔 Nginx）完成：
+> - HTTPS `/api/health` 200（database ok）、首页 200、`/admin` 307 跳转登录页、HTTP 301 跳 HTTPS
+> - pm2-root systemd unit enabled；kill -9 后 PID 变化且健康检查恢复 200
+- 坏产物部署被完整性校验拦截，版本指针不变、服务持续健康
+- 首次部署踩坑：Windows 本地构建的 `better-sqlite3.node` 是 PE32+ 二进制，在 Linux 上报 invalid ELF header；
+  已在服务器上以 `--build-from-source` 重新编译并替换。后续部署必须由 CI（Linux runner）构建，不可从 Windows 传产物。
