@@ -1,0 +1,20 @@
+{
+  "change": "site-secondary-pages",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "2d4a0d452d08f5a2f0feda56b56f44496ba9a331c10ce0ce4482e08152e621ba",
+  "files": [
+    { "path": "openspec/changes/site-secondary-pages/proposal.md", "sha256": "232301ade651ae7e83b2d4b634532104f92f70ac6284f1795055fb54ab2c320c" },
+    { "path": "openspec/changes/site-secondary-pages/design.md", "sha256": "716503845de2f3b53111b4720eeb81cf5377aba43a9343fad445d51267988a8d" },
+    { "path": "openspec/changes/site-secondary-pages/tasks.md", "sha256": "d92e0b50e0fe5641be380d6ecc64b8515befd3401c5745fd5d442734461f7902" },
+    { "path": "openspec/changes/site-secondary-pages/specs/assistant-comparison/spec.md", "sha256": "4a6fb4299bccc329cd2f8e4c6a5f211b73b1dfeaae664767340939446afb523e" },
+    { "path": "openspec/changes/site-secondary-pages/specs/assistant-profiles/spec.md", "sha256": "4a7f8145c704b0265a61626df96b461cbe6a74c9fc00c360ccf66e7d131e30fd" },
+    { "path": "openspec/changes/site-secondary-pages/specs/content-repository/spec.md", "sha256": "be5eee99478d0db19da44f50366584c241ddd47b22a8a6c067bd96d1406f28aa" },
+    { "path": "openspec/changes/site-secondary-pages/specs/evaluation-articles/spec.md", "sha256": "9b0a8fbbee6d47bb94a12be65fdc19d0aa9dba22a35787dbf57b73082022756d" },
+    { "path": "openspec/changes/site-secondary-pages/specs/evaluation-knowledge-base/spec.md", "sha256": "a984cce7fcc95625d51b01463962d8d139ea9d56f9a4230a37f7ffe13e144037" },
+    { "path": "openspec/changes/site-secondary-pages/specs/evaluation-transparency/spec.md", "sha256": "0795ea61405603051f0787d6bffc1b43d7d562ad621f3eff8c7b5bd62741a9b5" },
+    { "path": "openspec/changes/site-secondary-pages/specs/site-navigation/spec.md", "sha256": "1472fc9ce3b175558bc188b76476a691be7b4eec11e6ece0af9afddee995eec9" }
+  ]
+}
