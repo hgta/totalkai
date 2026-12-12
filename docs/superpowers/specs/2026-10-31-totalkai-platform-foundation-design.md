@@ -12,9 +12,9 @@ canonical_spec: openspec
 
 已确认的约束：
 
-- Linode 2GB 实例，域名 `totalk.ai` 已解析
+- Linode 4GB 实例（100GB 存储，同机还托管其他站点与数据库），域名 `totalk.ai` 已解析
 - 单机部署，运维成本必须极低
-- 构建不得在服务器上执行（2GB 机器构建 Next.js 有 OOM 风险）
+- 构建不得在服务器上执行（Next.js 构建占用高，且同机还运行宝塔与其他站点）
 - 内容为读多写少，且必须经过人工审核
 - 平台是内容站，SEO 是一等公民
 
@@ -58,9 +58,8 @@ totalkai/
 │  ├─ content-status.ts       状态枚举 + 合法流转
 │  ├─ queries.ts              publishedOnly()
 │  └─ admin-session.ts        Cookie 签发与校验
-├─ scripts/{deploy.sh,backup-db.sh}
+├─ scripts/{deploy.sh,backup-db.sh,nginx-reverse-proxy.conf}
 ├─ ecosystem.config.cjs       pm2 fork 单实例
-├─ Caddyfile
 ├─ .github/workflows/{ci.yml,deploy.yml}
 └─ DEPLOYMENT.md
 ```
@@ -131,8 +130,8 @@ checkout → Node 20 → npm ci → lint + typecheck → next build
 
 ### 运行时
 
-- Caddy：自动 HTTPS + 反代到应用端口，HTTP 跳转 HTTPS
-- pm2：2GB 机器使用 fork 单实例，不启用 cluster
+- 宝塔 Nginx：反代到 `127.0.0.1:3000`，Let's Encrypt 证书由宝塔签发与自动续期，HTTP 跳转 HTTPS
+- pm2：fork 单实例，不启用 cluster（SQLite 单写者模型，增加内存也不改变这一点）
 - 备份：每日备份数据库到服务器本地目录，滚动保留 7 天
 
 ## 访问控制
@@ -147,13 +146,13 @@ checkout → Node 20 → npm ci → lint + typecheck → next build
 - **单元测试**：状态机流转合法性、`publishedOnly()` 过滤行为、环境变量校验、Cookie 签名与校验
 - **部署冒烟**：`/api/health` 校验应用与数据库连通、首页返回 200、`/admin` 未登录跳转、登录后返回 200
 - **回滚演练**：验证阶段实际执行一次回滚，确认软链接切换与 pm2 重启生效
-- **HTTPS 验证**：确认 Caddy 自动签发证书且 HTTP 跳转 HTTPS
+- **HTTPS 验证**：确认证书已在宝塔 SSL 面板签发，且 HTTP 跳转 HTTPS
 
 ## Risks / Trade-offs
 
 | 风险 | 缓解 |
 |---|---|
-| 2GB 机器构建 OOM | 构建固定在 CI，服务器只运行产物 |
+| 同机多站点争抢资源导致构建 OOM | 构建固定在 CI，服务器只运行产物 |
 | SQLite 单机写并发上限 | 平台读多写少；Drizzle 保留切换 Postgres 方言的能力 |
 | 磁盘故障导致数据丢失 | 本地滚动备份 7 天 |
 | 发布失败导致站点不可用 | 版本目录 + 软链接回滚；健康检查失败自动回滚 |
