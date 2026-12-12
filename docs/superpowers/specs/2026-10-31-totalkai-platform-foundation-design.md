@@ -2,6 +2,8 @@
 comet_change: platform-foundation
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-12-platform-foundation
+status: final
 ---
 
 # totalk.ai 站点地基技术设计
