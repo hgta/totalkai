@@ -67,12 +67,15 @@ dnf install -y sqlite
 ### ③ 装宝塔面板
 
 ```bash
-url=https://download.bt.cn/install/install_lts.sh
-if [ -f /usr/bin/curl ]; then curl -sSL $url -o install.sh; else wget -O install.sh $url; fi
-bash install.sh ed8484bec
+if [ -f /usr/bin/curl ]; then curl -sSO https://download.bt.cn/install/install_panel.sh; else wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh; fi
+bash install_panel.sh docscenter
 ```
 
+安装过程询问 `Do you want to install Bt-Panel to the /www directory now? (y/n)` 时输入 `y`。
 装完会打印**面板地址、用户名、密码**，务必保存。首次登录后在「软件商店」里安装 **Nginx**。
+
+> 目标系统选定 **Rocky Linux 9**。宝塔官方文档只列支持的发行版名称（含 RockyLinux），
+> 未列具体版本，Rocky 10 的支持未明确声明——为降低首次部署风险，不选用 10。
 
 > **重要**：宝塔自带 Nginx 会占用 80/443，**不要**再安装 Caddy，两者端口冲突。
 > 本仓库已移除 `Caddyfile`。
