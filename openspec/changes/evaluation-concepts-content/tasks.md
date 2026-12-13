@@ -16,10 +16,10 @@
 
 ## 4. 罗盘与方法论页概念展示
 
-- [ ] 4.1 新增可复用组件 `components/content/concept-section.tsx`：按四类分组渲染概念卡片（名称 + 摘要），卡片链接 `/wiki/<concept-slug>`
-- [ ] 4.2 在首页 `app/page.tsx` 评测罗盘九维度区之后渲染 `<ConceptSection />`
-- [ ] 4.3 在 `app/methodology/page.tsx` 九维度列表之后渲染同源 `<ConceptSection />`
-- [ ] 4.4 新增组件测试 `tests/components/concept-section.test.tsx`：验证四类分组渲染、卡片链接正确、与真相源一致
+- [x] 4.1 新增可复用组件 `components/content/concept-section.tsx`：按四类分组渲染概念卡片（名称 + 摘要），卡片链接 `/wiki/<concept-slug>`
+- [x] 4.2 在首页 `app/page.tsx` 评测罗盘九维度区之后渲染 `<ConceptSection />`
+- [x] 4.3 在 `app/methodology/page.tsx` 九维度列表之后渲染同源 `<ConceptSection />`
+- [x] 4.4 新增组件测试 `tests/components/concept-section.test.tsx`：验证四类分组渲染、卡片链接正确、与真相源一致
 
 ## 5. 数据落地与前台可见
 
