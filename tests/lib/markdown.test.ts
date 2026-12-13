@@ -33,7 +33,7 @@ describe('Markdown 子集解析与安全', () => {
     if (p.type === 'p') {
       const links = p.tokens.filter((t) => t.type === 'link')
       expect(links).toHaveLength(1)
-      expect(links[0]).toMatchObject({ href: 'https://example.com' })
+      expect((links[0] as { href: string }).href).toMatch(/^https:\/\/example\.com\/?$/)
       // javascript: 链接降级为纯文本，保留可见文本（不含可点击 link token）
       const texts = p.tokens.filter((t) => t.type === 'text').map((t) => (t as { value: string }).value)
       expect(texts.join('')).toContain('坏链')

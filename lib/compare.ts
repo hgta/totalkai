@@ -10,17 +10,19 @@ export type CompareResult =
  * - 有效项不足 2 个返回 too-few
  */
 export function parseCompareIds(
-  raw: string | undefined,
+  raw: string | string[] | undefined,
   publishedSlugs: string[],
 ): CompareResult {
-  if (!raw) return { ok: false, reason: 'too-few' }
+  // Next.js 对重复参数 ?ids=a&ids=b 会给出数组，统一归一化为逗号分隔字符串。
+  const normalized = Array.isArray(raw) ? raw.join(',') : raw
+  if (!normalized) return { ok: false, reason: 'too-few' }
 
   const allowed = new Set(publishedSlugs)
   const seen = new Set<string>()
   const ignored: string[] = []
   const valid: string[] = []
 
-  for (const part of raw.split(',')) {
+  for (const part of normalized.split(',')) {
     const slug = part.trim()
     if (!slug || seen.has(slug)) continue
     seen.add(slug)

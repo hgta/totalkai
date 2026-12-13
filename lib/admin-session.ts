@@ -28,6 +28,15 @@ export function verifySession(token: string | undefined, secret: string): boolea
   return timingSafeEqual(a, b)
 }
 
+/**
+ * Server Action 鉴权守卫：语义化封装 verifySession。
+ * Server Action 是独立公开的 POST 端点，页面 Layout 的守卫不覆盖它，
+ * 因此每个写操作 Action 入口都必须调用本函数校验会话。
+ */
+export function verifyAdminAction(token: string | undefined, secret: string): boolean {
+  return verifySession(token, secret)
+}
+
 export function verifyPassword(input: string, expected: string): boolean {
   const a = Buffer.from(input)
   const b = Buffer.from(expected)

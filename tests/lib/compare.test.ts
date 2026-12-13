@@ -48,4 +48,10 @@ describe('/compare 参数校验', () => {
   it('有效项不足 2 时返回 too-few', () => {
     expect(parseCompareIds('a,unpublished,x', published)).toEqual({ ok: false, reason: 'too-few' })
   })
+
+  it('数组形式的 ids（重复查询参数）正常解析', () => {
+    const result = parseCompareIds(['a', 'b'], published)
+    expect(result.ok).toBe(true)
+    if (result.ok) expect(result.ids).toEqual(['a', 'b'])
+  })
 })

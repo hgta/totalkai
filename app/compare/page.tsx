@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function ComparePage({
   searchParams,
 }: {
-  searchParams: Promise<{ ids?: string }>
+  searchParams: Promise<{ ids?: string | string[] }>
 }) {
   const { ids } = await searchParams
 

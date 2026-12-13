@@ -41,12 +41,25 @@ function parseInline(raw: string): InlineToken[] {
       // 加粗
       tokens.push({ type: 'strong', value: escapeHtml(match[2]) })
     } else if (match[4] !== undefined && match[5] !== undefined) {
-      const href = match[5]
       const text = escapeHtml(match[4])
-      if (/^https?:\/\//i.test(href)) {
-        tokens.push({ type: 'link', text, href: escapeHtml(href) })
+      // 用 URL 解析校验协议，并用 href 重建安全 URL，杜绝属性注入。
+      // 不接受引号、空白等危险字符（new URL 会保留它们，需显式拒绝）。
+      const rawHref = match[5]
+      let safeHref: string | null = null
+      if (!/[\s"']/.test(rawHref)) {
+        try {
+          const url = new URL(rawHref)
+          if (url.protocol === 'http:' || url.protocol === 'https:') {
+            safeHref = url.href
+          }
+        } catch {
+          safeHref = null
+        }
+      }
+      if (safeHref) {
+        tokens.push({ type: 'link', text, href: safeHref })
       } else {
-        // 非 http(s) 协议降级为纯文本，保留可见文字
+        // 非法协议或危险字符降级为纯文本，保留可见文字
         pushText(match[4])
       }
     }
