@@ -23,8 +23,8 @@
 
 ## 5. 数据落地与前台可见
 
-- [ ] 5.1 执行 `db:migrate` + `db:seed` 将概念词条写入本地库 `data/totalkai.db`，确认概念词条状态为 published
-- [ ] 5.2 HTTP 冒烟：standalone 启动后验证 `/wiki` 默认视图含概念词条、`/wiki/concept-<id>` 返回 200 且正文与 AI 标识可见、`/` 与 `/methodology` 含核心概念区块
+- [x] 5.1 执行 `db:migrate` + `db:seed` 将概念词条写入本地库 `data/totalkai.db`，确认概念词条状态为 published
+- [x] 5.2 HTTP 冒烟：standalone 启动后验证 `/wiki` 默认视图含概念词条、`/wiki/concept-<id>` 返回 200 且正文与 AI 标识可见、`/` 与 `/methodology` 含核心概念区块
 
 ## 6. 全量验证
 
