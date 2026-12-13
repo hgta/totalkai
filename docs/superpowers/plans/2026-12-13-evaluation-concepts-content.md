@@ -1,4 +1,4 @@
----
+﻿---
 change: evaluation-concepts-content
 design-doc: docs/superpowers/specs/2026-12-13-evaluation-concepts-content-design.md
 base-ref: 473bb792254cd3346ef638c95e5acf361db5658f
@@ -81,7 +81,7 @@ Task 2 + Task 4 完成 → Task 5（数据落地+HTTP 冒烟）
 **Interfaces:**
 - Produces: `EvaluationConcept`, `ConceptCategory`, `CONCEPT_CATEGORIES`, `EVALUATION_CONCEPTS`, `groupByCategory()` —— 供 Task 2/4 消费。
 
-- [ ] **Step 1: 写失败测试（1.3）** 创建 `tests/lib/evaluation-concepts.test.ts`：
+- [x] **Step 1: 写失败测试（1.3）** 创建 `tests/lib/evaluation-concepts.test.ts`：
 
 ```ts
 import { describe, expect, it } from 'vitest'
@@ -132,9 +132,9 @@ describe('评测概念单一真相源', () => {
 })
 ```
 
-- [ ] **Step 2: 运行确认失败** `npm test -- tests/lib/evaluation-concepts.test.ts` → FAIL（模块不存在）。
+- [x] **Step 2: 运行确认失败** `npm test -- tests/lib/evaluation-concepts.test.ts` → FAIL（模块不存在）。
 
-- [ ] **Step 3: 实现（1.1 + 1.2）** 创建 `lib/evaluation-concepts.ts`：
+- [x] **Step 3: 实现（1.1 + 1.2）** 创建 `lib/evaluation-concepts.ts`：
 
 ```ts
 /**
@@ -287,9 +287,9 @@ export function groupByCategory(): Record<ConceptCategory, EvaluationConcept[]> 
 }
 ```
 
-- [ ] **Step 4: 运行确认通过** `npm test -- tests/lib/evaluation-concepts.test.ts` → PASS。
+- [x] **Step 4: 运行确认通过** `npm test -- tests/lib/evaluation-concepts.test.ts` → PASS。
 
-- [ ] **Step 5: Commit** `git add lib/evaluation-concepts.ts tests/lib/evaluation-concepts.test.ts && git commit -m "新增评测概念单一真相源与单元测试"`
+- [x] **Step 5: Commit** `git add lib/evaluation-concepts.ts tests/lib/evaluation-concepts.test.ts && git commit -m "新增评测概念单一真相源与单元测试"`
 
 ---
 
@@ -308,7 +308,7 @@ export function groupByCategory(): Record<ConceptCategory, EvaluationConcept[]> 
 **Interfaces:**
 - Consumes: `EVALUATION_CONCEPTS`, `ConceptCategory` from `lib/evaluation-concepts`。
 
-- [ ] **Step 1: 写失败测试（2.2）** 在 `tests/scripts/seed-data.test.ts` 顶部加 `import { EVALUATION_CONCEPTS } from '@/lib/evaluation-concepts'`，在 describe 内新增（并把原 `expect(SEED_WIKI).toHaveLength(18)` 改为动态值 `18 + EVALUATION_CONCEPTS.length`）：
+- [x] **Step 1: 写失败测试（2.2）** 在 `tests/scripts/seed-data.test.ts` 顶部加 `import { EVALUATION_CONCEPTS } from '@/lib/evaluation-concepts'`，在 describe 内新增（并把原 `expect(SEED_WIKI).toHaveLength(18)` 改为动态值 `18 + EVALUATION_CONCEPTS.length`）：
 
 ```ts
 it('包含全部 seed wiki（18 条原有 + 概念词条）', () => {
@@ -351,9 +351,9 @@ it('概念词条不带 scenario 标签（由默认「全部」视图保证可见
 })
 ```
 
-- [ ] **Step 2: 运行确认失败** `npm test -- tests/scripts/seed-data.test.ts` → FAIL（概念词条未生成）。
+- [x] **Step 2: 运行确认失败** `npm test -- tests/scripts/seed-data.test.ts` → FAIL（概念词条未生成）。
 
-- [ ] **Step 3: 实现（2.1）** 在 `scripts/seed-data.ts` 顶部加 `import { EVALUATION_CONCEPTS, type ConceptCategory } from '../lib/evaluation-concepts'`；在 `SEED_WIKI` 定义前新增：
+- [x] **Step 3: 实现（2.1）** 在 `scripts/seed-data.ts` 顶部加 `import { EVALUATION_CONCEPTS, type ConceptCategory } from '../lib/evaluation-concepts'`；在 `SEED_WIKI` 定义前新增：
 
 ```ts
 /** 概念分类 → wiki 标签（用 term / method 承载，不设 scenario）。 */
@@ -391,9 +391,9 @@ export const SEED_WIKI: readonly SeedWiki[] = [
 
 > `scripts/seed-content.ts` 无需修改——它遍历 `SEED_WIKI`，按 `w.term`/`w.method`/`w.body` 写入 wikiEntries，`scenario` undefined 写 null，`statusFor()` 经 `shouldAutoPublish()` 得到 published；详情页 `EvidenceCard` 读 `source`/`dataDate`/`aiGenerated` 显示标识。
 
-- [ ] **Step 4: 运行确认通过** `npm test -- tests/scripts/seed-data.test.ts` → PASS。
+- [x] **Step 4: 运行确认通过** `npm test -- tests/scripts/seed-data.test.ts` → PASS。
 
-- [ ] **Step 5: Commit** `git add scripts/seed-data.ts tests/scripts/seed-data.test.ts && git commit -m "知识库 seed 接入评测概念真相源"`
+- [x] **Step 5: Commit** `git add scripts/seed-data.ts tests/scripts/seed-data.test.ts && git commit -m "知识库 seed 接入评测概念真相源"`
 
 ---
 
@@ -411,7 +411,7 @@ export const SEED_WIKI: readonly SeedWiki[] = [
 
 > **实现注记（避免误改）：** 现有 `wiki-browser.tsx` 第 31–42 行已有「全部场景」按钮（点击 `setScenario('')`）；`WIKI_SCENARIOS`（`lib/wiki-filters.ts:4`）仅含 3 个真实场景。缺陷只在第 17 行默认值 `initialDimension ? '' : '电商导购'`。**3.1 实质是把默认 state 改为 `''`**，让现有「全部场景」按钮默认选中。**不要**往 `WIKI_SCENARIOS` 塞 `'全部'`（会产生重复 tab、使过滤返回空、破坏既有断言）。
 
-- [ ] **Step 1: 写失败测试（3.2）** 在 `tests/lib/wiki-filters.test.ts` 的 `entries` 数组新增一个无场景词条 `entry('concept-benchmark-contamination', null, null)`，新增/调整用例（原「无筛选返回全部」期望数组同步加入该 id）：
+- [x] **Step 1: 写失败测试（3.2）** 在 `tests/lib/wiki-filters.test.ts` 的 `entries` 数组新增一个无场景词条 `entry('concept-benchmark-contamination', null, null)`，新增/调整用例（原「无筛选返回全部」期望数组同步加入该 id）：
 
 ```ts
 it('空场景（默认「全部」）返回全部，含无 scenario 的概念词条', () => {
@@ -430,9 +430,9 @@ it('按场景筛选时概念词条（无 scenario）不出现', () => {
 
 > `filterWikiEntries(entries, '')` 当前已返回全部（空串被 `filter(Boolean)` 去掉），此测试锁定行为契约；默认值修复在 3.1。
 
-- [ ] **Step 2: 运行测试** `npm test -- tests/lib/wiki-filters.test.ts` → 更新断言后应全绿。
+- [x] **Step 2: 运行测试** `npm test -- tests/lib/wiki-filters.test.ts` → 更新断言后应全绿。
 
-- [ ] **Step 3: 实现（3.1）** 修改 `app/wiki/wiki-browser.tsx` 第 17 行：
+- [x] **Step 3: 实现（3.1）** 修改 `app/wiki/wiki-browser.tsx` 第 17 行：
 
 ```diff
 -  const [scenario, setScenario] = useState<string>(initialDimension ? '' : '电商导购')
@@ -442,9 +442,9 @@ it('按场景筛选时概念词条（无 scenario）不出现', () => {
 
 `initialDimension` 仍用于维度下拉初值（第 18 行不变）；「全部场景」按钮、场景 tab、维度筛选均保持不变。
 
-- [ ] **Step 4: 验证** `npm test -- tests/lib/wiki-filters.test.ts` 全绿；`npm run typecheck` 通过。
+- [x] **Step 4: 验证** `npm test -- tests/lib/wiki-filters.test.ts` 全绿；`npm run typecheck` 通过。
 
-- [ ] **Step 5: Commit** `git add app/wiki/wiki-browser.tsx tests/lib/wiki-filters.test.ts && git commit -m "修复知识库默认筛选使概念词条可见"`
+- [x] **Step 5: Commit** `git add app/wiki/wiki-browser.tsx tests/lib/wiki-filters.test.ts && git commit -m "修复知识库默认筛选使概念词条可见"`
 
 ---
 
@@ -465,7 +465,7 @@ it('按场景筛选时概念词条（无 scenario）不出现', () => {
 **Interfaces:**
 - Consumes: `CONCEPT_CATEGORIES`, `groupByCategory()` from `lib/evaluation-concepts`。
 
-- [ ] **Step 1: 写失败测试（4.4）** 创建 `tests/components/concept-section.test.tsx`（沿用 `renderToStaticMarkup` 风格）：
+- [x] **Step 1: 写失败测试（4.4）** 创建 `tests/components/concept-section.test.tsx`（沿用 `renderToStaticMarkup` 风格）：
 
 ```tsx
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -511,9 +511,9 @@ describe('ConceptSection 核心概念区块', () => {
 
 > 若 `next/link` 在 vitest node 环境报错，在文件顶部加 `vi.mock('next/link', () => ({ default: ({ href, children }: any) => <a href={href}>{children}</a> }))`；组件实现仍用 `next/link`。
 
-- [ ] **Step 2: 运行确认失败** `npm test -- tests/components/concept-section.test.tsx` → FAIL（组件不存在）。
+- [x] **Step 2: 运行确认失败** `npm test -- tests/components/concept-section.test.tsx` → FAIL（组件不存在）。
 
-- [ ] **Step 3: 实现组件（4.1）** 创建 `components/content/concept-section.tsx`（server component）：
+- [x] **Step 3: 实现组件（4.1）** 创建 `components/content/concept-section.tsx`（server component）：
 
 ```tsx
 import Link from 'next/link'
@@ -560,15 +560,15 @@ export function ConceptSection() {
 }
 ```
 
-- [ ] **Step 4: 运行确认通过** `npm test -- tests/components/concept-section.test.tsx` → PASS。
+- [x] **Step 4: 运行确认通过** `npm test -- tests/components/concept-section.test.tsx` → PASS。
 
-- [ ] **Step 5: 首页接入（4.2）** 修改 `app/page.tsx`：加 `import { ConceptSection } from '@/components/content/concept-section'`，在九维度 `</section>` 之后、「最新内容」`<section>` 之前插入 `<ConceptSection />`。
+- [x] **Step 5: 首页接入（4.2）** 修改 `app/page.tsx`：加 `import { ConceptSection } from '@/components/content/concept-section'`，在九维度 `</section>` 之后、「最新内容」`<section>` 之前插入 `<ConceptSection />`。
 
-- [ ] **Step 6: 方法论页接入（4.3）** 修改 `app/methodology/page.tsx`：加同名 import，在九维度 `</ol>` 之后、`</div>` 之前插入 `<ConceptSection />`。
+- [x] **Step 6: 方法论页接入（4.3）** 修改 `app/methodology/page.tsx`：加同名 import，在九维度 `</ol>` 之后、`</div>` 之前插入 `<ConceptSection />`。
 
-- [ ] **Step 7: 验证** `npm run typecheck` 通过；`npm test -- tests/components/concept-section.test.tsx` 全绿。
+- [x] **Step 7: 验证** `npm run typecheck` 通过；`npm test -- tests/components/concept-section.test.tsx` 全绿。
 
-- [ ] **Step 8: Commit** `git add components/content/concept-section.tsx tests/components/concept-section.test.tsx app/page.tsx app/methodology/page.tsx && git commit -m "首页与方法论页展示同源核心概念区块"`
+- [x] **Step 8: Commit** `git add components/content/concept-section.tsx tests/components/concept-section.test.tsx app/page.tsx app/methodology/page.tsx && git commit -m "首页与方法论页展示同源核心概念区块"`
 
 ---
 
@@ -582,7 +582,7 @@ export function ConceptSection() {
 
 **依赖：** Task 2 + Task 4 完成。
 
-- [ ] **Step 1: 数据落地（5.1）** 在项目根执行 `npm run db:migrate`、`npm run db:seed`。确认概念词条状态为 published：
+- [x] **Step 1: 数据落地（5.1）** 在项目根执行 `npm run db:migrate`、`npm run db:seed`。确认概念词条状态为 published：
 
 ```bash
 npx tsx -e "import { getDb } from './lib/db/client'; const rows = getDb().prepare(\"select slug, status from content_items where slug like 'concept-%' order by slug\").all() as {slug:string,status:string}[]; console.log(rows.length, rows.every(r => r.status === 'published'), rows.slice(0,3))"
@@ -590,7 +590,7 @@ npx tsx -e "import { getDb } from './lib/db/client'; const rows = getDb().prepar
 
 判定：计数 14、`every(...)` 为 `true`、slug 以 `concept-` 开头。
 
-- [ ] **Step 2: HTTP 冒烟（5.2）** `npm run build` 后启动服务（`npm run start` 或 standalone），另开终端用 `curl.exe`（PowerShell 避免 alias）：
+- [x] **Step 2: HTTP 冒烟（5.2）** `npm run build` 后启动服务（`npm run start` 或 standalone），另开终端用 `curl.exe`（PowerShell 避免 alias）：
 
 ```powershell
 curl.exe -s http://localhost:3000/wiki | Select-String "评测集构成|数据污染|评分量规"
@@ -602,7 +602,7 @@ curl.exe -s http://localhost:3000/methodology | Select-String "核心概念|评�
 
 判定：`/wiki` 默认 HTML 含概念标题；详情页 200 含正文与 AI 标识；`/` 与 `/methodology` 含「核心概念」及相同概念名称。
 
-- [ ] **Step 3: 记录验证结果** 在 tasks.md 记录冒烟通过（无需代码提交；若需持久化，写入验证报告草稿）。
+- [x] **Step 3: 记录验证结果** 在 tasks.md 记录冒烟通过（无需代码提交；若需持久化，写入验证报告草稿）。
 
 ---
 
@@ -614,7 +614,7 @@ curl.exe -s http://localhost:3000/methodology | Select-String "核心概念|评�
 
 **依赖：** Task 1–5 全部完成。
 
-- [ ] **Step 1: 全量质量门禁（6.1）** 依次执行，全部退出码 0：
+- [x] **Step 1: 全量质量门禁（6.1）** 依次执行，全部退出码 0：
 
 ```powershell
 npm run lint
@@ -625,9 +625,9 @@ npm run build
 
 `npm test` 应覆盖新增/扩展的 4 个测试文件 + 全部既有测试。若 lint 报未使用变量，检查 `wiki-browser.tsx`（`initialDimension` 保留用于维度初值，不删）。
 
-- [ ] **Step 2: OpenSpec 校验（6.2）** `npx openspec validate evaluation-concepts-content --strict` → 通过（三个 delta spec 结构合规、场景格式正确）。
+- [x] **Step 2: OpenSpec 校验（6.2）** `npx openspec validate evaluation-concepts-content --strict` → 通过（三个 delta spec 结构合规、场景格式正确）。
 
-- [ ] **Step 3: Commit** `git commit -m "全量验证通过（lint/typecheck/test/build/openspec）"`（若验证产生持久产物）。
+- [x] **Step 3: Commit** `git commit -m "全量验证通过（lint/typecheck/test/build/openspec）"`（若验证产生持久产物）。
 
 ---
 
