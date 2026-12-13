@@ -1,0 +1,16 @@
+{
+  "change": "evaluation-concepts-content",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "39473ed15776a198abbefab0ca6ebde882110defda113ea88efcef09e6766069",
+  "files": [
+    { "path": "openspec/changes/evaluation-concepts-content/proposal.md", "sha256": "5ac4e277910ac168693b859eec0aa2454307785d325b390529f6d234ad40bbc7" },
+    { "path": "openspec/changes/evaluation-concepts-content/design.md", "sha256": "692d82089e411cfbba95a30f7de442415b301f48e3a57d61f1efd8dc287247e8" },
+    { "path": "openspec/changes/evaluation-concepts-content/tasks.md", "sha256": "84384a0200750a2f80870ca43afe7162d6d2e250b39c78fc5672b6782c119e8a" },
+    { "path": "openspec/changes/evaluation-concepts-content/specs/evaluation-concepts/spec.md", "sha256": "d20590b91a0e59b42268cd7c27c32a9b958a707d3c1cf82d1749c20a7376c16a" },
+    { "path": "openspec/changes/evaluation-concepts-content/specs/evaluation-knowledge-base/spec.md", "sha256": "be2d11c111e71289f5cef1b66f7a6be8793f365d8ab86168f7cb17e48f531e04" },
+    { "path": "openspec/changes/evaluation-concepts-content/specs/evaluation-transparency/spec.md", "sha256": "1c35cb7edaef7f3e58469ed2872a9f20b5abe0df1482ef397f108139d2b4b60c" }
+  ]
+}
