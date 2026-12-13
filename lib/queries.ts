@@ -1,4 +1,4 @@
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, ne } from 'drizzle-orm'
 import type { AppDb } from './db/client'
 import {
   assistantProfiles,
@@ -38,6 +38,30 @@ export async function getPublishedBySlug(db: AppDb, slug: string) {
 /** 供 sitemap 使用：仅已发布内容。 */
 export async function getAllPublishedContent(db: AppDb) {
   return db.select().from(contentItems).where(publishedOnly()).all()
+}
+
+/**
+ * Admin 审核队列：列出所有非发布内容（draft / in-review）。
+ * 这是 admin 专属入口，不走 publishedOnly。
+ */
+export async function listPendingContent(db: AppDb) {
+  return db
+    .select()
+    .from(contentItems)
+    .where(ne(contentItems.status, 'published'))
+    .orderBy(desc(contentItems.createdAt))
+    .all()
+}
+
+/** Admin 按 id 取任意状态内容（含草稿），用于审核详情。 */
+export async function getContentById(db: AppDb, id: string) {
+  const rows = await db
+    .select()
+    .from(contentItems)
+    .where(eq(contentItems.id, id))
+    .limit(1)
+    .all()
+  return rows[0]
 }
 
 /** 基表字段 + wiki 扩展字段的联合视图。 */
