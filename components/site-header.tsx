@@ -3,17 +3,14 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
-interface NavItem {
-  href: string
-  label: string
-  ready: boolean
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { href: '/', label: '首页', ready: true },
-  { href: '/wiki', label: '评测知识库', ready: false },
-  { href: '/assistants', label: '助手档案', ready: false },
-  { href: '/reviews', label: '评测文章', ready: false },
+const NAV_ITEMS = [
+  { href: '/', label: '首页' },
+  { href: '/wiki', label: '评测知识库' },
+  { href: '/assistants', label: '助手档案' },
+  { href: '/reviews', label: '评测文章' },
+  { href: '/compare', label: '横向对比' },
+  { href: '/methodology', label: '评测方法论' },
+  { href: '/about', label: '数据说明' },
 ]
 
 export function SiteHeader() {
@@ -22,7 +19,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-slate-200">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
+        <Link href="/" className="text-lg font-semibold tracking-tight" onClick={() => setOpen(false)}>
           totalk<span className="text-slate-400">.ai</span>
         </Link>
 
@@ -36,23 +33,16 @@ export function SiteHeader() {
           菜单
         </button>
 
-        <nav className="hidden items-center gap-6 md:flex">
-          {NAV_ITEMS.map((item) =>
-            item.ready ? (
-              <Link key={item.href} href={item.href} className="text-sm text-slate-700 hover:text-slate-900">
-                {item.label}
-              </Link>
-            ) : (
-              <span
-                key={item.href}
-                title="即将上线"
-                aria-disabled="true"
-                className="cursor-not-allowed text-sm text-slate-400"
-              >
-                {item.label}
-              </span>
-            ),
-          )}
+        <nav className="hidden items-center gap-5 md:flex">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm text-slate-700 hover:text-slate-900"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
 
@@ -61,15 +51,13 @@ export function SiteHeader() {
           <ul className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                {item.ready ? (
-                  <Link href={item.href} className="text-sm text-slate-700">
-                    {item.label}
-                  </Link>
-                ) : (
-                  <span aria-disabled="true" className="text-sm text-slate-400">
-                    {item.label}（即将上线）
-                  </span>
-                )}
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block text-sm text-slate-700"
+                >
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
