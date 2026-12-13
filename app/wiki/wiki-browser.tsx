@@ -1,0 +1,76 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import { WikiListItem } from '@/components/content/wiki-list-item'
+import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
+import { filterWikiEntries, WIKI_SCENARIOS } from '@/lib/wiki-filters'
+import type { WikiEntryView } from '@/lib/queries'
+
+/** 客户端筛选：场景 tab + 维度下拉，基于服务端传入的已发布词条。 */
+export function WikiBrowser({ entries }: { entries: WikiEntryView[] }) {
+  const [scenario, setScenario] = useState<string>('电商导购')
+  const [dimension, setDimension] = useState<string>('')
+
+  const filtered = useMemo(
+    () => filterWikiEntries(entries, scenario, dimension || undefined),
+    [entries, scenario, dimension],
+  )
+
+  return (
+    <div>
+      <div className="mb-6 flex flex-wrap items-end gap-4">
+        <div>
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">应用场景</p>
+          <div className="flex flex-wrap gap-2">
+            {WIKI_SCENARIOS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setScenario(s)}
+                aria-pressed={scenario === s}
+                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                  scenario === s
+                    ? 'bg-slate-800 text-white'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label htmlFor="wiki-dimension" className="mb-2 block text-xs font-medium uppercase tracking-wide text-slate-500">
+            评测维度
+          </label>
+          <select
+            id="wiki-dimension"
+            value={dimension}
+            onChange={(e) => setDimension(e.target.value)}
+            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+          >
+            <option value="">全部维度</option>
+            {EVALUATION_DIMENSIONS.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <p className="mb-3 text-sm text-slate-500">共 {filtered.length} 条词条</p>
+      {filtered.length > 0 ? (
+        <ul className="space-y-3">
+          {filtered.map((entry) => (
+            <WikiListItem key={entry.id} entry={entry} />
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+          该筛选条件下暂无词条
+        </p>
+      )}
+    </div>
+  )
+}
