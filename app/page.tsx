@@ -1,21 +1,10 @@
 import { EmptyState } from '@/components/empty-state'
 import { getDb } from '@/lib/db/client'
+import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 import { listPublishedContent } from '@/lib/queries'
 
 // 内容在请求时读取，构建期不依赖数据库
 export const dynamic = 'force-dynamic'
-
-const COMPASS_DIMENSIONS = [
-  '需求澄清',
-  '商品检索准确性',
-  '价格与优惠计算',
-  '时效与库存真实性',
-  '决策质量',
-  '安全与合规',
-  '多轮与个性化',
-  '链路完成度',
-  '引用可溯源',
-]
 
 async function loadContent() {
   try {
@@ -45,12 +34,12 @@ export default async function HomePage() {
           平台的每一条评分都基于这套维度体系，逐维度给出评分口径与证据。
         </p>
         <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {COMPASS_DIMENSIONS.map((dimension) => (
+          {EVALUATION_DIMENSIONS.map((dimension) => (
             <li
-              key={dimension}
+              key={dimension.id}
               className="rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-700"
             >
-              {dimension}
+              {dimension.name}
             </li>
           ))}
         </ul>

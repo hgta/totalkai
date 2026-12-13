@@ -3,8 +3,8 @@
 - [x] 1.1 在 `lib/db/schema.ts` 为 `content_items` 增加可空元数据字段 `summary` / `tags` / `source` / `dataDate` / `aiGenerated`（含 design 阶段新增的 `demo`）
 - [x] 1.2 新建扩展表 `wiki_entries`、`assistant_profiles`、`review_articles`，含 `content_id` 关联基表与类型专属字段（标签/评分/关联）
 - [x] 1.3 编写增量迁移并验证可重复执行（对照 content-repository 迁移幂等需求）
-- [ ] 1.4 抽取 `lib/evaluation-dimensions.ts`：导出九维度的 id / 名称 / 评分口径 / 证据要求，作为单一真相源
-- [ ] 1.5 修改 `app/page.tsx` 引用共享九维度常量，确认首页视觉不变、构建通过
+- [x] 1.4 抽取 `lib/evaluation-dimensions.ts`：导出九维度的 id / 名称 / 评分口径 / 证据要求，作为单一真相源
+- [x] 1.5 修改 `app/page.tsx` 引用共享九维度常量，确认首页视觉不变、构建通过
 
 ## 2. 查询层与内容组件
 
