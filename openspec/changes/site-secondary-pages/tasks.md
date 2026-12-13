@@ -14,7 +14,7 @@
 - [x] 2.4 新建 `components/content/evidence-card.tsx`（证据卡：来源+数据日期）
 - [x] 2.5 新建 `components/content/score-card.tsx`（九维度评分卡，演示数据标注）
 - [x] 2.6 新建 `components/content/compare-table.tsx`（2–4 助手九维度对比表）
-- [ ] 2.7 实现轻量 Markdown 子集渲染器（标题/列表/链接/加粗），不引入 MDX 依赖
+- [x] 2.7 实现轻量 Markdown 子集渲染器（标题/列表/链接/加粗），不引入 MDX 依赖
 
 ## 3. 评测知识库 /wiki
 
