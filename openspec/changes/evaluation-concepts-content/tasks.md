@@ -28,5 +28,7 @@
 
 ## 6. 全量验证
 
-- [ ] 6.1 运行 lint / typecheck / 全测试 / build 全绿
-- [ ] 6.2 openspec validate 校验 change 产物合规
+- [x] 6.1 运行 lint / typecheck / 全测试 / build 全绿
+- [x] 6.2 openspec validate 校验 change 产物合规
+
+<!-- code review: standard 模式，主会话降级审查（环境无 general-purpose subagent）。结论 Ready to merge：无 Critical/Important 问题；概念真相源单一、seed 与组件同源、默认筛选行为契约有测试锁定、HTTP 冒烟实证前台可见。Note：standalone 部署 DATABASE_PATH 须用绝对路径（已在 commit body 记录）。 -->
