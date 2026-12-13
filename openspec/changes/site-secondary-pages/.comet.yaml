@@ -7,7 +7,7 @@ subagent_dispatch: null
 tdd_mode: tdd
 review_mode: standard
 isolation: branch
-verify_mode: null
+verify_mode: full
 auto_transition: true
 base_ref: 1d09039404413f41920cba4e87f59251fc983cf6
 design_doc: docs/superpowers/specs/2026-12-13-site-secondary-pages-design.md

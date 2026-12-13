@@ -113,10 +113,10 @@ export const assistantScores = sqliteTable('assistant_scores', {
 ```
 
 **Steps:**
-- [ ] **Step 1:** 修改 `lib/db/schema.ts`，在 `contentItems` 定义中加入 6 列；新增 4 张扩展表及索引（数组形式）。
-- [ ] **Step 2:** 运行 `npm run db:generate` 生成增量 SQL；检查 SQL 使用 `ALTER TABLE ... ADD COLUMN`（无 NOT NULL 默认值冲突）。
-- [ ] **Step 3:** 更新 `tests/lib/db/schema.test.ts`：插入最小行验证 6 列可空、扩展表可插入与 slug 唯一约束仍生效。
-- [ ] **Step 4:** 验证幂等：对临时库连续执行两次 `npm run db:migrate`，第二次应无错误、无重复列/表。
+- [x] **Step 1:** 修改 `lib/db/schema.ts`，在 `contentItems` 定义中加入 6 列；新增 4 张扩展表及索引（数组形式）。
+- [x] **Step 2:** 运行 `npm run db:generate` 生成增量 SQL；检查 SQL 使用 `ALTER TABLE ... ADD COLUMN`（无 NOT NULL 默认值冲突）。
+- [x] **Step 3:** 更新 `tests/lib/db/schema.test.ts`：插入最小行验证 6 列可空、扩展表可插入与 slug 唯一约束仍生效。
+- [x] **Step 4:** 验证幂等：对临时库连续执行两次 `npm run db:migrate`，第二次应无错误、无重复列/表。
 
 **验证:** `npm run typecheck` / `npm test` 全绿；`npm run db:migrate` 连跑两次无异常；手动 `sqlite3 data/totalkai.db ".schema"` 确认 6 列与 4 表存在。
 
@@ -148,9 +148,9 @@ export const EVALUATION_DIMENSIONS: readonly EvaluationDimension[] // 9 项，�
 ```
 
 **Steps:**
-- [ ] **Step 1:** 新建 `lib/evaluation-dimensions.ts`，按首页顺序写入 9 个维度，每项含中文 name 与初版 criteria/evidence 文案。
-- [ ] **Step 2:** `app/page.tsx` 删除本地 `COMPASS_DIMENSIONS`，改为 `EVALUATION_DIMENSIONS.map(d => d.name)`。
-- [ ] **Step 3:** 核对首页渲染顺序、key、样式类名未变。
+- [x] **Step 1:** 新建 `lib/evaluation-dimensions.ts`，按首页顺序写入 9 个维度，每项含中文 name 与初版 criteria/evidence 文案。
+- [x] **Step 2:** `app/page.tsx` 删除本地 `COMPASS_DIMENSIONS`，改为 `EVALUATION_DIMENSIONS.map(d => d.name)`。
+- [x] **Step 3:** 核对首页渲染顺序、key、样式类名未变。
 
 **验证:** `npm run typecheck` / `npm run build`；启动 `npm run dev` 对比首页罗盘 9 项名称与顺序，确认视觉无变化。
 
@@ -182,9 +182,9 @@ export async function getAllPublishedContent(db: AppDb): Promise<ContentItem[]> 
 ```
 
 **Steps:**
-- [ ] **Step 1:** 在 `lib/queries.ts` 用 `db.select().from(contentItems).leftJoin(扩展表, eq(contentId, contentItems.id)).where(...)` 实现各入口，统一 `publishedOnly()`。
-- [ ] **Step 2:** 更新 `tests/lib/queries.test.ts` 内存库 CREATE 语句加入新列/新表；补测「wiki 查询含扩展字段」「draft 扩展内容不返回」。
-- [ ] **Step 3:** 确认 34 项既有测试无回归。
+- [x] **Step 1:** 在 `lib/queries.ts` 用 `db.select().from(contentItems).leftJoin(扩展表, eq(contentId, contentItems.id)).where(...)` 实现各入口，统一 `publishedOnly()`。
+- [x] **Step 2:** 更新 `tests/lib/queries.test.ts` 内存库 CREATE 语句加入新列/新表；补测「wiki 查询含扩展字段」「draft 扩展内容不返回」。
+- [x] **Step 3:** 确认 34 项既有测试无回归。
 
 **验证:** `npm test`（含新增断言）/ `npm run typecheck`。
 
@@ -209,9 +209,9 @@ CompareTable({ assistants, dimensions }: { assistants: AssistantProfileView[]; d
 ```
 
 **Steps:**
-- [ ] **Step 1:** 实现 5 个组件，均为服务端可用的纯函数组件，不访问数据库。
-- [ ] **Step 2:** `ScoreCard` / `CompareTable` 用 `EVALUATION_DIMENSIONS` 顺序渲染维度，score 显示 0–100 与口径摘要。
-- [ ] **Step 3:** 演示标注：`demo=true` 显示醒目「演示数据」徽标；无 published 且 demo=false 评分时显示「待真实评测」。
+- [x] **Step 1:** 实现 5 个组件，均为服务端可用的纯函数组件，不访问数据库。
+- [x] **Step 2:** `ScoreCard` / `CompareTable` 用 `EVALUATION_DIMENSIONS` 顺序渲染维度，score 显示 0–100 与口径摘要。
+- [x] **Step 3:** 演示标注：`demo=true` 显示醒目「演示数据」徽标；无 published 且 demo=false 评分时显示「待真实评测」。
 
 **验证:** `npm run typecheck` / `npm run lint`；在页面中临时挂接组件目视检查样式与标识。
 
@@ -241,9 +241,9 @@ export function parseMarkdown(src: string): MarkdownToken[]
 ```
 
 **Steps:**
-- [ ] **Step 1:** `lib/markdown.ts` 解析 `## ` / `### ` / `- ` / `**text**` / `[text](url)`；转义所有 `<`、`>` 为实体；非 http(s) 链接降级为纯文本。
-- [ ] **Step 2:** `components/content/markdown-content.tsx` 将 token 映射为 React 元素，链接带 `target="_blank" rel="noopener noreferrer"`。
-- [ ] **Step 3:** 单测覆盖 XSS 向量：`<script>alert(1)</script>`、`[x](javascript:alert(1))`、`<img onerror=...>`、合法 https 链接。
+- [x] **Step 1:** `lib/markdown.ts` 解析 `## ` / `### ` / `- ` / `**text**` / `[text](url)`；转义所有 `<`、`>` 为实体；非 http(s) 链接降级为纯文本。
+- [x] **Step 2:** `components/content/markdown-content.tsx` 将 token 映射为 React 元素，链接带 `target="_blank" rel="noopener noreferrer"`。
+- [x] **Step 3:** 单测覆盖 XSS 向量：`<script>alert(1)</script>`、`[x](javascript:alert(1))`、`<img onerror=...>`、合法 https 链接。
 
 **验证:** `npx vitest run tests/lib/markdown.test.ts`（断言输出不含可执行标签、javascript: 链接变纯文本）；`npm run typecheck`。
 
@@ -267,9 +267,9 @@ export function filterWikiEntries(entries: WikiEntryView[], scenario?: string, d
 ```
 
 **Steps:**
-- [ ] **Step 1:** 列表页服务端取 `listWikiEntries`，客户端组件按场景 tab（默认「电商导购」）与维度下拉（`EVALUATION_DIMENSIONS`）筛选。
-- [ ] **Step 2:** 详情页用 `getWikiBySlug`（已过滤 published），缺失即 `notFound()`；渲染定义卡、口径卡、证据卡、Markdown 正文、相关词条互链（按 tags 匹配）。
-- [ ] **Step 3:** 单测筛选逻辑；确认 sitemap 后续任务不收录草稿（Task 12）。
+- [x] **Step 1:** 列表页服务端取 `listWikiEntries`，客户端组件按场景 tab（默认「电商导购」）与维度下拉（`EVALUATION_DIMENSIONS`）筛选。
+- [x] **Step 2:** 详情页用 `getWikiBySlug`（已过滤 published），缺失即 `notFound()`；渲染定义卡、口径卡、证据卡、Markdown 正文、相关词条互链（按 tags 匹配）。
+- [x] **Step 3:** 单测筛选逻辑；确认 sitemap 后续任务不收录草稿（Task 12）。
 
 **验证:** `npm test`；手动：草稿 slug 返回 404，切换场景/维度列表正确变化。
 
@@ -290,9 +290,9 @@ AssistantCard({ profile, averageScore }: { profile: AssistantProfileView; averag
 ```
 
 **Steps:**
-- [ ] **Step 1:** 列表页取 `listAssistantProfiles` 渲染卡片；草稿不可见。
-- [ ] **Step 2:** 详情页取 `getAssistantBySlug`（已过滤 published），缺失 `notFound()`；渲染 `getScoresForAssistant` 结果，空态「待真实评测」。
-- [ ] **Step 3:** 预留「加入对比」按钮位（Task 8 的 4.5 补全跳转）。
+- [x] **Step 1:** 列表页取 `listAssistantProfiles` 渲染卡片；草稿不可见。
+- [x] **Step 2:** 详情页取 `getAssistantBySlug`（已过滤 published），缺失 `notFound()`；渲染 `getScoresForAssistant` 结果，空态「待真实评测」。
+- [x] **Step 3:** 预留「加入对比」按钮位（Task 8 的 4.5 补全跳转）。
 
 **验证:** `npm run typecheck`；手动：已发布助手展示评分卡，草稿返回 404。
 
@@ -318,10 +318,10 @@ export function parseCompareIds(raw: string | undefined, publishedSlugs: string[
 ```
 
 **Steps:**
-- [ ] **Step 1:** `lib/compare.ts` 纯函数解析逗号分隔 ids，按已发布 slug 白名单过滤。
-- [ ] **Step 2:** 页面渲染 `CompareTable`，无有效项/不足 2 显示引导（链接回 /assistants）。
-- [ ] **Step 3:** 档案页加「加入对比」入口，跳转 `/compare?ids=<slug>,...`。
-- [ ] **Step 4:** 单测：<2、>4、无效 slug、混合场景；demo 标识断言。
+- [x] **Step 1:** `lib/compare.ts` 纯函数解析逗号分隔 ids，按已发布 slug 白名单过滤。
+- [x] **Step 2:** 页面渲染 `CompareTable`，无有效项/不足 2 显示引导（链接回 /assistants）。
+- [x] **Step 3:** 档案页加「加入对比」入口，跳转 `/compare?ids=<slug>,...`。
+- [x] **Step 4:** 单测：<2、>4、无效 slug、混合场景；demo 标识断言。
 
 **验证:** `npx vitest run tests/lib/compare.test.ts`；手动：`/compare?ids=a,b` 200，`/compare` 显示引导，超 4 取前 4 有提示。
 
@@ -343,9 +343,9 @@ export function parseCompareIds(raw: string | undefined, publishedSlugs: string[
 ```
 
 **Steps:**
-- [ ] **Step 1:** 列表页展示标题/摘要/发布日期，倒序。
-- [ ] **Step 2:** 详情页渲染 Markdown 正文，关联助手渲染为链接，关联维度渲染为 `/wiki?dimension=` 标签。
-- [ ] **Step 3:** 草稿 slug 返回 404。
+- [x] **Step 1:** 列表页展示标题/摘要/发布日期，倒序。
+- [x] **Step 2:** 详情页渲染 Markdown 正文，关联助手渲染为链接，关联维度渲染为 `/wiki?dimension=` 标签。
+- [x] **Step 3:** 草稿 slug 返回 404。
 
 **验证:** `npm run typecheck`；手动：点击关联标签跳转正确，草稿文章 404。
 
@@ -367,8 +367,8 @@ export function parseCompareIds(raw: string | undefined, publishedSlugs: string[
 ```
 
 **Steps:**
-- [ ] **Step 1:** `/methodology` 直接用共享常量渲染 9 项。
-- [ ] **Step 2:** `/about` 写清数据性质与免责声明，明确演示评分不代表真实评测结论。
+- [x] **Step 1:** `/methodology` 直接用共享常量渲染 9 项。
+- [x] **Step 2:** `/about` 写清数据性质与免责声明，明确演示评分不代表真实评测结论。
 
 **验证:** 手动对比 `/methodology` 与首页罗盘名称/顺序一致；`/about` 200 且声明可见。
 
@@ -396,9 +396,9 @@ export const AUTHORITATIVE_SITES: readonly AuthoritativeSite[] = [
 ```
 
 **Steps:**
-- [ ] **Step 1:** 逐个 `curl -I` 验证 4 个外链可达（实施前完成，记录结果）。
-- [ ] **Step 2:** header 去掉 `ready` 禁用逻辑，桌面与移动渲染同一组入口，点击后菜单收起。
-- [ ] **Step 3:** footer 遍历 `AUTHORITATIVE_SITES` 渲染链接，`target="_blank" rel="noopener noreferrer"`。
+- [x] **Step 1:** 逐个 `curl -I` 验证 4 个外链可达（实施前完成，记录结果）。
+- [x] **Step 2:** header 去掉 `ready` 禁用逻辑，桌面与移动渲染同一组入口，点击后菜单收起。
+- [x] **Step 3:** footer 遍历 `AUTHORITATIVE_SITES` 渲染链接，`target="_blank" rel="noopener noreferrer"`。
 
 **验证:** `curl -I` 4 个 URL 均 200/可达；手动检查桌面/移动导航点击与外链 rel 属性、新标签打开。
 
@@ -421,9 +421,9 @@ export const AUTHORITATIVE_SITES: readonly AuthoritativeSite[] = [
 ```
 
 **Steps:**
-- [ ] **Step 1:** 实现 sitemap，含静态路由 + published 动态路由，数据库不可用时降级为仅静态路由。
-- [ ] **Step 2:** 实现 robots 指向 `${SITE_URL}/sitemap.xml`。
-- [ ] **Step 3:** 单测：发布后含 URL、草稿不出现。
+- [x] **Step 1:** 实现 sitemap，含静态路由 + published 动态路由，数据库不可用时降级为仅静态路由。
+- [x] **Step 2:** 实现 robots 指向 `${SITE_URL}/sitemap.xml`。
+- [x] **Step 3:** 单测：发布后含 URL、草稿不出现。
 
 **验证:** `npx vitest run tests/lib/sitemap.test.ts`；手动访问 `/sitemap.xml` 与 `/robots.txt` 返回 200。
 
@@ -448,9 +448,9 @@ export async function publishContent(id: string): Promise<void>   // in-review �
 ```
 
 **Steps:**
-- [ ] **Step 1:** 替换 admin 占位页，按 type 分组列出待审/草稿，展示标题/状态/标签/Markdown 正文渲染/评分。
-- [ ] **Step 2:** 实现 2 个 Server Action，读取当前 status 调 `assertTransition` 后更新 status + updatedAt；非法流转抛错。
-- [ ] **Step 3:** 操作后刷新列表（`revalidatePath('/admin')`）。
+- [x] **Step 1:** 替换 admin 占位页，按 type 分组列出待审/草稿，展示标题/状态/标签/Markdown 正文渲染/评分。
+- [x] **Step 2:** 实现 2 个 Server Action，读取当前 status 调 `assertTransition` 后更新 status + updatedAt；非法流转抛错。
+- [x] **Step 3:** 操作后刷新列表（`revalidatePath('/admin')`）。
 
 **验证:** 手动登录后：草稿可被「提交审核」→ in-review →「发布」→ published；非法流转报错；前台随后可见已发布内容。
 
@@ -475,9 +475,9 @@ export async function publishContent(id: string): Promise<void>   // in-review �
 ```
 
 **Steps:**
-- [ ] **Step 1:** 写脚本插入基表（status=draft）+ 各扩展表 + 演示评分；专业 wiki 用 demo=false，助手评分/文章用 demo=true。
-- [ ] **Step 2:** 用 slug 唯一约束实现幂等：已存在则跳过，重复执行不产生重复行。
-- [ ] **Step 3:** 加 `db:seed` 脚本；确认所有种子都有 dataDate 与 aiGenerated=true（spec：缺标注则以 draft 写入）。
+- [x] **Step 1:** 写脚本插入基表（status=draft）+ 各扩展表 + 演示评分；专业 wiki 用 demo=false，助手评分/文章用 demo=true。
+- [x] **Step 2:** 用 slug 唯一约束实现幂等：已存在则跳过，重复执行不产生重复行。
+- [x] **Step 3:** 加 `db:seed` 脚本；确认所有种子都有 dataDate 与 aiGenerated=true（spec：缺标注则以 draft 写入）。
 
 **验证:** 连续执行 `npm run db:seed` 两次，记录数不增长；查询库确认 18/6/3 与 demo 标记正确。
 
@@ -491,9 +491,9 @@ export async function publishContent(id: string): Promise<void>   // in-review �
 **Files:** 无代码改动（操作任务，依赖 Task 13 + 14）
 
 **Steps:**
-- [ ] **Step 1:** `npm run db:migrate && npm run db:seed`。
-- [ ] **Step 2:** 登录 `/admin`，审核发布首批专业 wiki（demo=false）；助手评分与横评文章保留 draft。
-- [ ] **Step 3:** 前台验证：wiki 列表/详情可见已发布词条；`/assistants/[slug]` 显示「待真实评测」；`/compare` 无真实评分显示引导。
+- [x] **Step 1:** `npm run db:migrate && npm run db:seed`。
+- [x] **Step 2:** 登录 `/admin`，审核发布首批专业 wiki（demo=false）；助手评分与横评文章保留 draft。
+- [x] **Step 3:** 前台验证：wiki 列表/详情可见已发布词条；`/assistants/[slug]` 显示「待真实评测」；`/compare` 无真实评分显示引导。
 
 **验证:** 手工逐页确认发布边界与空态符合 D5。
 
@@ -508,8 +508,8 @@ export async function publishContent(id: string): Promise<void>   // in-review �
 - Create/Update: `tests/lib/wiki-filters.test.ts`, `tests/lib/compare.test.ts`, `tests/lib/markdown.test.ts`, `tests/lib/sitemap.test.ts`, `tests/lib/queries.test.ts`, `tests/lib/db/schema.test.ts`
 
 **Steps:**
-- [ ] **Step 1:** 覆盖 wiki 场景/维度筛选、`/compare` 参数（<2/>4/无效 slug）、草稿按 slug 返回 undefined（404 前置）、sitemap 收录/排除草稿、Markdown XSS 向量。
-- [ ] **Step 2:** 确认 34 项既有测试无回归。
+- [x] **Step 1:** 覆盖 wiki 场景/维度筛选、`/compare` 参数（<2/>4/无效 slug）、草稿按 slug 返回 undefined（404 前置）、sitemap 收录/排除草稿、Markdown XSS 向量。
+- [x] **Step 2:** 确认 34 项既有测试无回归。
 
 **验证:** `npm test` 全绿并统计用例数。
 
@@ -524,9 +524,9 @@ export async function publishContent(id: string): Promise<void>   // in-review �
 - Modify: `README.md`, `DEPLOYMENT.md`（如有新增脚本 `db:seed` 或环境变量说明）
 
 **Steps:**
-- [ ] **Step 1:** 依次运行 `npm run lint`、`npm run typecheck`、`npm test`、`npm run build`，全部通过。
-- [ ] **Step 2:** `npm run dev` 逐页冒烟：11 路由 200、草稿 404、4 外链可达、评分卡/对比表 demo 标识与空态正确。
-- [ ] **Step 3:** README/DEPLOYMENT 补充 seed 脚本与审核流程说明。
+- [x] **Step 1:** 依次运行 `npm run lint`、`npm run typecheck`、`npm test`、`npm run build`，全部通过。
+- [x] **Step 2:** `npm run dev` 逐页冒烟：11 路由 200、草稿 404、4 外链可达、评分卡/对比表 demo 标识与空态正确。
+- [x] **Step 3:** README/DEPLOYMENT 补充 seed 脚本与审核流程说明。
 
 **验证:** 上述四条命令无错误；冒烟清单逐项打勾；文档更新提交。
 
