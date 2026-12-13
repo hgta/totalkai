@@ -1,5 +1,5 @@
 workflow: full
-phase: verify
+phase: archive
 context_compression: off
 build_mode: executing-plans
 build_pause: null
@@ -12,11 +12,11 @@ auto_transition: true
 base_ref: 1d09039404413f41920cba4e87f59251fc983cf6
 design_doc: docs/superpowers/specs/2026-12-13-site-secondary-pages-design.md
 plan: docs/superpowers/plans/2026-12-13-site-secondary-pages.md
-verify_result: pending
-verification_report: null
+verify_result: pass
+verification_report: docs/superpowers/reports/2026-12-13-site-secondary-pages-verify.md
 branch_status: handled
 created_at: 2026-12-12
-verified_at: null
+verified_at: 2026-12-13
 archived: false
 handoff_context: openspec/changes/site-secondary-pages/.comet/handoff/design-context.json
 handoff_hash: 2d4a0d452d08f5a2f0feda56b56f44496ba9a331c10ce0ce4482e08152e621ba
