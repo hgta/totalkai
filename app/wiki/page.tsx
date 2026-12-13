@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   description: '按评测维度、方法、场景与术语分类的中文 AI 评测知识库。',
 }
 
-export default async function WikiPage() {
+export default async function WikiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ dimension?: string }>
+}) {
+  const { dimension } = await searchParams
   let entries: Awaited<ReturnType<typeof listWikiEntries>> = []
   try {
     entries = await listWikiEntries(getDb())
@@ -26,7 +31,7 @@ export default async function WikiPage() {
           按评测维度、评测方法、应用场景与指标术语组织的专业知识，聚焦电商导购、购物决策与售后客服。
         </p>
       </header>
-      <WikiBrowser entries={entries} />
+      <WikiBrowser entries={entries} initialDimension={dimension ?? ''} />
     </div>
   )
 }

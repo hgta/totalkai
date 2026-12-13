@@ -78,6 +78,7 @@ export interface ReviewArticleView {
   slug: string
   title: string
   summary: string | null
+  source: string | null
   dataDate: number | null
   demo: boolean | null
   publishedAt: number | null
@@ -216,6 +217,7 @@ export async function listReviewArticles(db: AppDb): Promise<ReviewArticleView[]
       slug: contentItems.slug,
       title: contentItems.title,
       summary: contentItems.summary,
+      source: contentItems.source,
       dataDate: contentItems.dataDate,
       demo: contentItems.demo,
       publishedAt: contentItems.publishedAt,
@@ -237,6 +239,7 @@ export async function getReviewBySlug(db: AppDb, slug: string): Promise<ReviewAr
       slug: contentItems.slug,
       title: contentItems.title,
       summary: contentItems.summary,
+      source: contentItems.source,
       dataDate: contentItems.dataDate,
       demo: contentItems.demo,
       publishedAt: contentItems.publishedAt,

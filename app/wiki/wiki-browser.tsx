@@ -7,9 +7,15 @@ import { filterWikiEntries, WIKI_SCENARIOS } from '@/lib/wiki-filters'
 import type { WikiEntryView } from '@/lib/queries'
 
 /** 客户端筛选：场景 tab + 维度下拉，基于服务端传入的已发布词条。 */
-export function WikiBrowser({ entries }: { entries: WikiEntryView[] }) {
-  const [scenario, setScenario] = useState<string>('电商导购')
-  const [dimension, setDimension] = useState<string>('')
+export function WikiBrowser({
+  entries,
+  initialDimension = '',
+}: {
+  entries: WikiEntryView[]
+  initialDimension?: string
+}) {
+  const [scenario, setScenario] = useState<string>(initialDimension ? '' : '电商导购')
+  const [dimension, setDimension] = useState<string>(initialDimension)
 
   const filtered = useMemo(
     () => filterWikiEntries(entries, scenario, dimension || undefined),
@@ -22,6 +28,18 @@ export function WikiBrowser({ entries }: { entries: WikiEntryView[] }) {
         <div>
           <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">应用场景</p>
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setScenario('')}
+              aria-pressed={scenario === ''}
+              className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                scenario === ''
+                  ? 'bg-slate-800 text-white'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              全部场景
+            </button>
             {WIKI_SCENARIOS.map((s) => (
               <button
                 key={s}
