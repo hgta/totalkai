@@ -1,4 +1,5 @@
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import type { InferSelectModel } from 'drizzle-orm'
 
 /** 内容类型。后续 change 新增内容类型时需在此登记。 */
 export const CONTENT_TYPES = ['wiki', 'assistant_profile', 'review_article'] as const
@@ -24,9 +25,67 @@ export const contentItems = sqliteTable(
     createdAt: integer('created_at').notNull(),
     updatedAt: integer('updated_at').notNull(),
     publishedAt: integer('published_at'),
+    // 结构化元数据：均为可空，避免影响既有记录与查询。
+    summary: text('summary'),
+    tags: text('tags', { mode: 'json' }).$type<string[]>(),
+    source: text('source'),
+    dataDate: integer('data_date'),
+    aiGenerated: integer('ai_generated', { mode: 'boolean' }),
+    demo: integer('demo', { mode: 'boolean' }),
   },
   (t) => [
     uniqueIndex('content_items_slug_unique').on(t.slug),
     index('content_items_type_status_idx').on(t.type, t.status),
+  ],
+)
+
+/** 内容条目的行类型，供 sitemap 等跨类型场景复用。 */
+export type ContentItem = InferSelectModel<typeof contentItems>
+
+/** 评测知识库词条：四维标签（维度/方法/场景/术语）+ Markdown 正文。 */
+export const wikiEntries = sqliteTable('wiki_entries', {
+  contentId: text('content_id')
+    .primaryKey()
+    .references(() => contentItems.id),
+  dimension: text('dimension'),
+  method: text('method'),
+  scenario: text('scenario'),
+  term: text('term'),
+  body: text('body'),
+})
+
+/** 助手档案：厂商、入口、能力范围等客观信息。 */
+export const assistantProfiles = sqliteTable('assistant_profiles', {
+  contentId: text('content_id')
+    .primaryKey()
+    .references(() => contentItems.id),
+  vendor: text('vendor'),
+  entryUrl: text('entry_url'),
+  capability: text('capability'),
+  summary: text('summary'),
+})
+
+/** 评测文章：正文与关联的助手、维度（存 slug / dim id 数组）。 */
+export const reviewArticles = sqliteTable('review_articles', {
+  contentId: text('content_id')
+    .primaryKey()
+    .references(() => contentItems.id),
+  body: text('body'),
+  relatedAssistants: text('related_assistants', { mode: 'json' }).$type<string[]>(),
+  relatedDimensions: text('related_dimensions', { mode: 'json' }).$type<string[]>(),
+})
+
+/** 助手九维度评分：一维一行，dim_id 引用共享维度常量。 */
+export const assistantScores = sqliteTable(
+  'assistant_scores',
+  {
+    id: text('id').primaryKey(),
+    assistantId: text('assistant_id').references(() => assistantProfiles.contentId),
+    dimId: text('dim_id'),
+    score: integer('score'),
+    evidence: text('evidence'),
+  },
+  (t) => [
+    uniqueIndex('assistant_scores_assistant_dim_unique').on(t.assistantId, t.dimId),
   ],
 )

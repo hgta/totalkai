@@ -1,0 +1,36 @@
+import type { Metadata } from 'next'
+import { CriteriaCard } from '@/components/content/criteria-card'
+import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
+
+export const metadata: Metadata = {
+  title: '评测方法论',
+  description: '九维度评测体系的逐项评分口径与证据要求。',
+}
+
+export default function MethodologyPage() {
+  return (
+    <div>
+      <header className="mb-8">
+        <h1 className="text-2xl font-bold text-slate-900">评测方法论</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          平台的每一条评分都基于以下九个维度，逐维度给出评分口径与证据要求。
+          本页口径与首页评测罗盘、助手评分卡、横向对比完全同源。
+        </p>
+      </header>
+
+      <ol className="space-y-4">
+        {EVALUATION_DIMENSIONS.map((dim, i) => (
+          <li key={dim.id}>
+            <div className="mb-1 flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-xs font-medium text-white">
+                {i + 1}
+              </span>
+              <span className="text-sm font-medium text-slate-500">{dim.id}</span>
+            </div>
+            <CriteriaCard {...dim} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}

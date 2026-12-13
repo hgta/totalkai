@@ -1,0 +1,75 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: '数据说明与免责声明',
+  description: '数据来源、更新机制、审核流程与演示数据声明。',
+}
+
+export default function AboutPage() {
+  return (
+    <div className="prose-slate space-y-8">
+      <header>
+        <h1 className="text-2xl font-bold text-slate-900">数据说明与免责声明</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          totalk.ai 致力于让「评分有依据、数据可溯源」。本页说明本站数据的来源、更新机制与内容性质。
+        </p>
+      </header>
+
+      <Section title="数据来源">
+        <p>
+          本站内容与评分原则上来源于公开可查的权威中文大模型评测体系、厂商公开资料与可复现的实测流程。
+          每条内容标注来源与数据日期，便于回溯核对。页脚列出我们参考的权威评测机构，可前往其官网查看原始榜单与基准。
+        </p>
+      </Section>
+
+      <Section title="数据日期与更新机制">
+        <p>
+          内容条目带有数据日期字段，用于标识该结论所依据信息的时点。评测结论会随模型版本迭代而过时，
+          因此请以数据日期判断结论的时效性；过期内容会被标注或下架。
+        </p>
+      </Section>
+
+      <Section title="内容审核流程">
+        <p>
+          所有内容遵循「草稿 → 待审 → 发布」的状态机流转，只有发布状态的内容对前台可见。
+          AI 生成的种子草稿带有「AI 生成 · 待人工复核」标记，需经人工审核后才可能发布；未发布的草稿前台返回 404，也不进入 sitemap。
+        </p>
+      </Section>
+
+      <Section title="演示数据声明">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+          <p className="text-sm text-amber-900">
+            当前站点部分助手评分与横评文章为演示数据（标注「演示数据」），由 AI 生成用于展示页面与组件形态，
+            不代表真实评测结论，不应作为选购决策依据。真实评分将在完成可复现的实测并人工复核后替换发布。
+            在真实数据就绪前，相关助手的评分卡显示「待真实评测」空态。
+          </p>
+        </div>
+      </Section>
+
+      <Section title="免责声明">
+        <p>
+          本站内容仅供参考，不构成购买建议。购物决策请以商家页面、实际成交价与官方信息为准。
+          对因使用本站信息产生的任何损失，本站不承担责任。若发现内容错误或过时，欢迎通过权威渠道反馈。
+        </p>
+      </Section>
+
+      <p className="text-sm text-slate-500">
+        了解评分口径请见{' '}
+        <Link href="/methodology" className="underline hover:text-slate-700">
+          评测方法论
+        </Link>
+        。
+      </p>
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="mb-2 text-lg font-semibold text-slate-900">{title}</h2>
+      <div className="text-sm leading-relaxed text-slate-700">{children}</div>
+    </section>
+  )
+}
