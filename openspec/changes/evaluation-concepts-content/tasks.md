@@ -11,8 +11,8 @@
 
 ## 3. 修复知识库默认筛选
 
-- [ ] 3.1 修改 `app/wiki/wiki-browser.tsx`：`WIKI_SCENARIOS` 增加「全部」选项并设为默认，默认 `scenario=''` 不按单一场景过滤
-- [ ] 3.2 扩展 `tests/lib/wiki-filters.test.ts`：验证空场景筛选时返回全部词条（含无 scenario 标签的概念词条）
+- [x] 3.1 修改 `app/wiki/wiki-browser.tsx`：`WIKI_SCENARIOS` 增加「全部」选项并设为默认，默认 `scenario=''` 不按单一场景过滤
+- [x] 3.2 扩展 `tests/lib/wiki-filters.test.ts`：验证空场景筛选时返回全部词条（含无 scenario 标签的概念词条）
 
 ## 4. 罗盘与方法论页概念展示
 

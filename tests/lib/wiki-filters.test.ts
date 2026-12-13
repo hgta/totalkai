@@ -28,6 +28,7 @@ const entries: WikiEntryView[] = [
   entry('b', '电商导购', 'decision-quality'),
   entry('c', '售后客服', 'hallucination'),
   entry('d', '购物决策', 'decision-quality'),
+  entry('concept-benchmark-contamination', null, null), // 无 scenario 的概念词条
 ]
 
 describe('wiki 场景常量', () => {
@@ -37,11 +38,16 @@ describe('wiki 场景常量', () => {
 })
 
 describe('wiki 筛选逻辑', () => {
-  it('无筛选返回全部', () => {
-    expect(filterWikiEntries(entries).map((e) => e.id)).toEqual(['a', 'b', 'c', 'd'])
+  it('空场景（默认「全部」）返回全部，含无 scenario 的概念词条', () => {
+    expect(filterWikiEntries(entries, '').map((e) => e.id)).toEqual([
+      'a', 'b', 'c', 'd', 'concept-benchmark-contamination',
+    ])
+    expect(filterWikiEntries(entries, undefined).map((e) => e.id)).toContain(
+      'concept-benchmark-contamination',
+    )
   })
 
-  it('按场景筛选', () => {
+  it('按场景筛选时概念词条（无 scenario）不出现', () => {
     expect(filterWikiEntries(entries, '售后客服').map((e) => e.id)).toEqual(['c'])
   })
 
