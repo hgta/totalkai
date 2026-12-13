@@ -13,6 +13,8 @@ function entry(id: string, scenario: string | null, dimId: string | null): WikiE
     tags: null,
     source: null,
     dataDate: null,
+    aiGenerated: null,
+    demo: null,
     dimId,
     method: null,
     scenario,

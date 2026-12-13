@@ -8,7 +8,8 @@ export function ScoreCard({ scores, demo }: { scores: AssistantScoreView[]; demo
     if (s.dimId && s.score != null) byDim.set(s.dimId, s)
   }
 
-  const hasScores = byDim.size > 0
+  // demo=true 时即使存在演示评分也显示空态，避免误发布后假分数被当成真实结论。
+  const hasScores = !demo && byDim.size > 0
 
   return (
     <div className="rounded-lg border border-slate-200 p-4">
@@ -37,6 +38,7 @@ export function ScoreCard({ scores, demo }: { scores: AssistantScoreView[]; demo
                     <span className="text-xs text-slate-400">未评分</span>
                   )}
                 </div>
+                <p className="mt-1 text-xs text-slate-500">口径：{dim.criteria}</p>
                 {score?.evidence ? (
                   <p className="mt-1 text-xs text-slate-500">证据：{score.evidence}</p>
                 ) : null}

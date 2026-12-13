@@ -58,10 +58,10 @@ export default async function AssistantDetailPage({
             </p>
           </div>
           <Link
-            href={`/compare?ids=${profile.slug}`}
+            href="/compare"
             className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
           >
-            加入对比
+            对比助手
           </Link>
         </div>
       </header>

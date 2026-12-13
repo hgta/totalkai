@@ -55,4 +55,28 @@ describe('种子内容数据', () => {
     expect(professional).toBeDefined()
     if (professional) expect(shouldAutoPublish(professional)).toBe(true)
   })
+
+  it('缺 AI 生成标注时降级为不发布（即使 demo=false）', () => {
+    expect(
+      shouldAutoPublish({ demo: false, aiGenerated: false, dataDate: 20261213, source: 'x' }),
+    ).toBe(false)
+  })
+
+  it('缺数据日期时降级为不发布（即使 demo=false）', () => {
+    expect(
+      shouldAutoPublish({ demo: false, aiGenerated: true, dataDate: 0, source: 'x' }),
+    ).toBe(false)
+  })
+
+  it('缺来源时降级为不发布（即使 demo=false）', () => {
+    expect(
+      shouldAutoPublish({ demo: false, aiGenerated: true, dataDate: 20261213, source: '' }),
+    ).toBe(false)
+  })
+
+  it('标注齐全且非演示时可自动发布', () => {
+    expect(
+      shouldAutoPublish({ demo: false, aiGenerated: true, dataDate: 20261213, source: 'OpenCompass' }),
+    ).toBe(true)
+  })
 })

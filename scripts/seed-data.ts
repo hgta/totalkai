@@ -38,9 +38,18 @@ export interface SeedReview extends SeedBase {
 const SRC = 'AI 生成 · 依据公开评测方法论整理，待人工复核'
 const DATE = 20261213
 
-/** 是否自动发布：仅非演示内容。演示评分/横评需人工替换真实数据后发布。 */
-export function shouldAutoPublish(item: { demo: boolean }): boolean {
-  return !item.demo
+/**
+ * 是否自动发布：仅非演示且标注齐全（aiGenerated + dataDate + source）的内容。
+ * 演示评分/横评需人工替换真实数据后发布；缺标注内容降级留草稿，避免溯源信息缺失的内容误发布。
+ */
+export function shouldAutoPublish(item: {
+  demo: boolean
+  aiGenerated?: boolean
+  dataDate?: number
+  source?: string
+}): boolean {
+  if (item.demo) return false
+  return item.aiGenerated === true && !!item.dataDate && !!item.source
 }
 
 /** 九维度口径词条（9 条）。 */

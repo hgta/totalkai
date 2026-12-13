@@ -63,7 +63,7 @@ function freshDb() {
 function seed(db: ReturnType<typeof freshDb>) {
   db.insert(schema.contentItems)
     .values([
-      { id: 'w1', type: 'wiki', slug: 'pub-wiki', title: '已发布词条', status: 'published', createdAt: 1, updatedAt: 1, publishedAt: 1 },
+      { id: 'w1', type: 'wiki', slug: 'pub-wiki', title: '已发布词条', status: 'published', createdAt: 1, updatedAt: 1, publishedAt: 1, aiGenerated: true, demo: false },
       { id: 'w2', type: 'wiki', slug: 'draft-wiki', title: '草稿词条', status: 'draft', createdAt: 1, updatedAt: 1, publishedAt: null },
       { id: 'a1', type: 'assistant_profile', slug: 'pub-assistant', title: '已发布助手', status: 'published', createdAt: 1, updatedAt: 1, publishedAt: 1 },
       { id: 'a2', type: 'assistant_profile', slug: 'draft-assistant', title: '草稿助手', status: 'draft', createdAt: 1, updatedAt: 1, publishedAt: null },
@@ -145,6 +145,15 @@ describe('扩展表关联查询', () => {
   it('wiki 详情按 slug 返回已发布词条', async () => {
     expect((await getWikiBySlug(db, 'pub-wiki'))?.title).toBe('已发布词条')
     expect(await getWikiBySlug(db, 'draft-wiki')).toBeUndefined()
+  })
+
+  it('wiki 查询带出 aiGenerated/demo 标记（前台 AI 标注回归）', async () => {
+    const fromList = (await listWikiEntries(db))[0]
+    const bySlug = await getWikiBySlug(db, 'pub-wiki')
+    expect(fromList.aiGenerated).toBe(true)
+    expect(fromList.demo).toBe(false)
+    expect(bySlug?.aiGenerated).toBe(true)
+    expect(bySlug?.demo).toBe(false)
   })
 
   it('助手列表含厂商且排除草稿', async () => {

@@ -75,6 +75,8 @@ export interface WikiEntryView {
   tags: string[] | null
   source: string | null
   dataDate: number | null
+  aiGenerated: boolean | null
+  demo: boolean | null
   dimId: string | null
   method: string | null
   scenario: string | null
@@ -132,6 +134,8 @@ export async function listWikiEntries(db: AppDb): Promise<WikiEntryView[]> {
       tags: contentItems.tags,
       source: contentItems.source,
       dataDate: contentItems.dataDate,
+      aiGenerated: contentItems.aiGenerated,
+      demo: contentItems.demo,
       dimId: wikiEntries.dimension,
       method: wikiEntries.method,
       scenario: wikiEntries.scenario,
@@ -156,6 +160,8 @@ export async function getWikiBySlug(db: AppDb, slug: string): Promise<WikiEntryV
       tags: contentItems.tags,
       source: contentItems.source,
       dataDate: contentItems.dataDate,
+      aiGenerated: contentItems.aiGenerated,
+      demo: contentItems.demo,
       dimId: wikiEntries.dimension,
       method: wikiEntries.method,
       scenario: wikiEntries.scenario,

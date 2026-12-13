@@ -23,8 +23,13 @@ import {
   shouldAutoPublish,
 } from './seed-data'
 
-function statusFor(demo: boolean): PublishStatus {
-  return shouldAutoPublish({ demo }) ? 'published' : 'draft'
+function statusFor(entry: {
+  demo: boolean
+  aiGenerated: boolean
+  dataDate: number
+  source: string
+}): PublishStatus {
+  return shouldAutoPublish(entry) ? 'published' : 'draft'
 }
 
 function upsertBase(entry: {
@@ -37,7 +42,7 @@ function upsertBase(entry: {
   demo: boolean
 }, type: ContentType, db: ReturnType<typeof getDb>) {
   const now = Date.now()
-  const status = statusFor(entry.demo)
+  const status = statusFor(entry)
 
   // 已存在则跳过，保证幂等
   const existing = db

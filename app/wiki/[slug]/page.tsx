@@ -87,6 +87,8 @@ export default async function WikiDetailPage({
           <EvidenceCard
             source={entry.source ?? undefined}
             dataDate={entry.dataDate ?? undefined}
+            aiGenerated={entry.aiGenerated === true}
+            demo={entry.demo === true}
           />
           {related.length > 0 ? (
             <section className="rounded-lg border border-slate-200 p-4">

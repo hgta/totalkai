@@ -56,6 +56,23 @@ describe('内容展示组件', () => {
     expect(html).toContain('演示数据')
   })
 
+  it('ScoreCard demo=true 即使有评分也显示待真实评测空态（防假分数误发布）', () => {
+    const scores: AssistantScoreView[] = [
+      { id: 's1', assistantId: 'a1', dimId: EVALUATION_DIMENSIONS[0].id, score: 85, evidence: '演示' },
+    ]
+    const html = renderToStaticMarkup(<ScoreCard scores={scores} demo />)
+    expect(html).toContain('待真实评测')
+    expect(html).not.toContain('>85<')
+  })
+
+  it('ScoreCard 每维度显示评分口径摘要', () => {
+    const scores: AssistantScoreView[] = [
+      { id: 's1', assistantId: 'a1', dimId: EVALUATION_DIMENSIONS[0].id, score: 85, evidence: '实测' },
+    ]
+    const html = renderToStaticMarkup(<ScoreCard scores={scores} demo={false} />)
+    expect(html).toContain(EVALUATION_DIMENSIONS[0].criteria)
+  })
+
   it('ScoreCard 无评分时显示待真实评测空态', () => {
     const html = renderToStaticMarkup(<ScoreCard scores={[]} demo={false} />)
     expect(html).toContain('待真实评测')
