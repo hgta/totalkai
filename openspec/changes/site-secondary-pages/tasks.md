@@ -8,7 +8,7 @@
 
 ## 2. 查询层与内容组件
 
-- [ ] 2.1 扩展 `lib/queries.ts`：按 type 关联扩展表的统一查询入口，保持 `publishedOnly` 过滤
+- [x] 2.1 扩展 `lib/queries.ts`：按 type 关联扩展表的统一查询入口，保持 `publishedOnly` 过滤
 - [ ] 2.2 新建 `components/content/definition-card.tsx`（定义卡：术语+一句话解释）
 - [ ] 2.3 新建 `components/content/criteria-card.tsx`（评分口径卡：维度+口径+证据要求）
 - [ ] 2.4 新建 `components/content/evidence-card.tsx`（证据卡：来源+数据日期）

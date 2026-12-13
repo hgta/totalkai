@@ -1,6 +1,13 @@
-import { and, eq } from 'drizzle-orm'
+import { and, desc, eq } from 'drizzle-orm'
 import type { AppDb } from './db/client'
-import { contentItems, type ContentType } from './db/schema'
+import {
+  assistantProfiles,
+  assistantScores,
+  contentItems,
+  reviewArticles,
+  wikiEntries,
+  type ContentType,
+} from './db/schema'
 
 /**
  * 前台数据访问的唯一入口条件。
@@ -23,6 +30,225 @@ export async function getPublishedBySlug(db: AppDb, slug: string) {
     .select()
     .from(contentItems)
     .where(and(publishedOnly(), eq(contentItems.slug, slug)))
+    .limit(1)
+    .all()
+  return rows[0]
+}
+
+/** 供 sitemap 使用：仅已发布内容。 */
+export async function getAllPublishedContent(db: AppDb) {
+  return db.select().from(contentItems).where(publishedOnly()).all()
+}
+
+/** 基表字段 + wiki 扩展字段的联合视图。 */
+export interface WikiEntryView {
+  id: string
+  type: ContentType
+  slug: string
+  title: string
+  status: string
+  summary: string | null
+  tags: string[] | null
+  source: string | null
+  dataDate: number | null
+  dimId: string | null
+  method: string | null
+  scenario: string | null
+  term: string | null
+  body: string | null
+}
+
+/** 基表字段 + 助手扩展字段的联合视图。 */
+export interface AssistantProfileView {
+  id: string
+  slug: string
+  title: string
+  vendor: string | null
+  entryUrl: string | null
+  capability: string | null
+  summary: string | null
+  source: string | null
+  dataDate: number | null
+  demo: boolean | null
+}
+
+/** 基表字段 + 文章扩展字段的联合视图。 */
+export interface ReviewArticleView {
+  id: string
+  slug: string
+  title: string
+  summary: string | null
+  dataDate: number | null
+  demo: boolean | null
+  publishedAt: number | null
+  body: string | null
+  relatedAssistants: string[] | null
+  relatedDimensions: string[] | null
+}
+
+/** 单个助手的单维度评分。 */
+export interface AssistantScoreView {
+  id: string
+  assistantId: string | null
+  dimId: string | null
+  score: number | null
+  evidence: string | null
+}
+
+export async function listWikiEntries(db: AppDb): Promise<WikiEntryView[]> {
+  return db
+    .select({
+      id: contentItems.id,
+      type: contentItems.type,
+      slug: contentItems.slug,
+      title: contentItems.title,
+      status: contentItems.status,
+      summary: contentItems.summary,
+      tags: contentItems.tags,
+      source: contentItems.source,
+      dataDate: contentItems.dataDate,
+      dimId: wikiEntries.dimension,
+      method: wikiEntries.method,
+      scenario: wikiEntries.scenario,
+      term: wikiEntries.term,
+      body: wikiEntries.body,
+    })
+    .from(contentItems)
+    .leftJoin(wikiEntries, eq(wikiEntries.contentId, contentItems.id))
+    .where(and(publishedOnly(), eq(contentItems.type, 'wiki')))
+    .all()
+}
+
+export async function getWikiBySlug(db: AppDb, slug: string): Promise<WikiEntryView | undefined> {
+  const rows = await db
+    .select({
+      id: contentItems.id,
+      type: contentItems.type,
+      slug: contentItems.slug,
+      title: contentItems.title,
+      status: contentItems.status,
+      summary: contentItems.summary,
+      tags: contentItems.tags,
+      source: contentItems.source,
+      dataDate: contentItems.dataDate,
+      dimId: wikiEntries.dimension,
+      method: wikiEntries.method,
+      scenario: wikiEntries.scenario,
+      term: wikiEntries.term,
+      body: wikiEntries.body,
+    })
+    .from(contentItems)
+    .leftJoin(wikiEntries, eq(wikiEntries.contentId, contentItems.id))
+    .where(and(publishedOnly(), eq(contentItems.type, 'wiki'), eq(contentItems.slug, slug)))
+    .limit(1)
+    .all()
+  return rows[0]
+}
+
+export async function listAssistantProfiles(db: AppDb): Promise<AssistantProfileView[]> {
+  return db
+    .select({
+      id: contentItems.id,
+      slug: contentItems.slug,
+      title: contentItems.title,
+      vendor: assistantProfiles.vendor,
+      entryUrl: assistantProfiles.entryUrl,
+      capability: assistantProfiles.capability,
+      summary: assistantProfiles.summary,
+      source: contentItems.source,
+      dataDate: contentItems.dataDate,
+      demo: contentItems.demo,
+    })
+    .from(contentItems)
+    .leftJoin(assistantProfiles, eq(assistantProfiles.contentId, contentItems.id))
+    .where(and(publishedOnly(), eq(contentItems.type, 'assistant_profile')))
+    .all()
+}
+
+export async function getAssistantBySlug(
+  db: AppDb,
+  slug: string,
+): Promise<AssistantProfileView | undefined> {
+  const rows = await db
+    .select({
+      id: contentItems.id,
+      slug: contentItems.slug,
+      title: contentItems.title,
+      vendor: assistantProfiles.vendor,
+      entryUrl: assistantProfiles.entryUrl,
+      capability: assistantProfiles.capability,
+      summary: assistantProfiles.summary,
+      source: contentItems.source,
+      dataDate: contentItems.dataDate,
+      demo: contentItems.demo,
+    })
+    .from(contentItems)
+    .leftJoin(assistantProfiles, eq(assistantProfiles.contentId, contentItems.id))
+    .where(
+      and(publishedOnly(), eq(contentItems.type, 'assistant_profile'), eq(contentItems.slug, slug)),
+    )
+    .limit(1)
+    .all()
+  return rows[0]
+}
+
+export async function getScoresForAssistant(
+  db: AppDb,
+  contentId: string,
+): Promise<AssistantScoreView[]> {
+  return db
+    .select({
+      id: assistantScores.id,
+      assistantId: assistantScores.assistantId,
+      dimId: assistantScores.dimId,
+      score: assistantScores.score,
+      evidence: assistantScores.evidence,
+    })
+    .from(assistantScores)
+    .where(eq(assistantScores.assistantId, contentId))
+    .all()
+}
+
+export async function listReviewArticles(db: AppDb): Promise<ReviewArticleView[]> {
+  return db
+    .select({
+      id: contentItems.id,
+      slug: contentItems.slug,
+      title: contentItems.title,
+      summary: contentItems.summary,
+      dataDate: contentItems.dataDate,
+      demo: contentItems.demo,
+      publishedAt: contentItems.publishedAt,
+      body: reviewArticles.body,
+      relatedAssistants: reviewArticles.relatedAssistants,
+      relatedDimensions: reviewArticles.relatedDimensions,
+    })
+    .from(contentItems)
+    .leftJoin(reviewArticles, eq(reviewArticles.contentId, contentItems.id))
+    .where(and(publishedOnly(), eq(contentItems.type, 'review_article')))
+    .orderBy(desc(contentItems.publishedAt))
+    .all()
+}
+
+export async function getReviewBySlug(db: AppDb, slug: string): Promise<ReviewArticleView | undefined> {
+  const rows = await db
+    .select({
+      id: contentItems.id,
+      slug: contentItems.slug,
+      title: contentItems.title,
+      summary: contentItems.summary,
+      dataDate: contentItems.dataDate,
+      demo: contentItems.demo,
+      publishedAt: contentItems.publishedAt,
+      body: reviewArticles.body,
+      relatedAssistants: reviewArticles.relatedAssistants,
+      relatedDimensions: reviewArticles.relatedDimensions,
+    })
+    .from(contentItems)
+    .leftJoin(reviewArticles, eq(reviewArticles.contentId, contentItems.id))
+    .where(
+      and(publishedOnly(), eq(contentItems.type, 'review_article'), eq(contentItems.slug, slug)),
+    )
     .limit(1)
     .all()
   return rows[0]
