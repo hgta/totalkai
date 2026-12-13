@@ -6,8 +6,8 @@
 
 ## 2. 知识库概念词条 seed
 
-- [ ] 2.1 在 `scripts/seed-data.ts` 基于概念真相源生成概念类 `SEED_WIKI_CONCEPTS`：slug 用 `concept-<id>`，填 `term`/`method` 标签与 body，标注 `aiGenerated=true` + `dataDate` + `source` + `demo=false`，并入 `SEED_WIKI` 汇总
-- [ ] 2.2 扩展 `tests/scripts/seed-data.test.ts`：断言概念词条存在、标注齐全、`shouldAutoPublish` 判定为 published
+- [x] 2.1 在 `scripts/seed-data.ts` 基于概念真相源生成概念类 `SEED_WIKI_CONCEPTS`：slug 用 `concept-<id>`，填 `term`/`method` 标签与 body，标注 `aiGenerated=true` + `dataDate` + `source` + `demo=false`，并入 `SEED_WIKI` 汇总
+- [x] 2.2 扩展 `tests/scripts/seed-data.test.ts`：断言概念词条存在、标注齐全、`shouldAutoPublish` 判定为 published
 
 ## 3. 修复知识库默认筛选
 

@@ -4,6 +4,8 @@
  * demo=true 的条目仅为演示数据，不自动发布。
  */
 
+import { EVALUATION_CONCEPTS, type ConceptCategory } from '../lib/evaluation-concepts'
+
 export interface SeedBase {
   slug: string
   title: string
@@ -268,6 +270,27 @@ const scenarioEntries: SeedWiki[] = [
   },
 ]
 
+/** 概念分类 → wiki 标签（用 term / method 承载，不设 scenario）。 */
+const CONCEPT_TAG: Record<ConceptCategory, { term?: string; method?: string }> = {
+  benchmark: { term: '评测集' },
+  rubric: { term: '评分量规' },
+  methodology: { method: '评测方法论' },
+  statistics: { term: '指标术语' },
+}
+
+/** 概念类 wiki 词条：由概念真相源生成，正文写入 body，标注齐全直接发布。 */
+const conceptEntries: SeedWiki[] = EVALUATION_CONCEPTS.map((concept) => ({
+  slug: `concept-${concept.id}`,
+  title: concept.name,
+  summary: concept.summary,
+  ...CONCEPT_TAG[concept.category],
+  source: SRC,
+  dataDate: DATE,
+  aiGenerated: true,
+  demo: false,
+  body: concept.body,
+}))
+
 const DEMO_SCORES = (seed: number) => [
   { dimId: 'requirement-clarification', score: 70 + (seed % 4) * 5, evidence: '演示数据' },
   { dimId: 'product-retrieval-accuracy', score: 68 + ((seed + 1) % 5) * 4, evidence: '演示数据' },
@@ -406,6 +429,7 @@ export const SEED_WIKI: readonly SeedWiki[] = [
   ...dimensionEntries,
   ...termEntries,
   ...scenarioEntries,
+  ...conceptEntries,
 ]
 export const SEED_ASSISTANTS: readonly SeedAssistant[] = assistantEntries
 export const SEED_REVIEWS: readonly SeedReview[] = reviewEntries
