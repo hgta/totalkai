@@ -17,6 +17,6 @@ verification_report: docs/superpowers/reports/2026-12-13-site-secondary-pages-ve
 branch_status: handled
 created_at: 2026-12-12
 verified_at: 2026-12-13
-archived: false
+archived: true
 handoff_context: openspec/changes/site-secondary-pages/.comet/handoff/design-context.json
 handoff_hash: 2d4a0d452d08f5a2f0feda56b56f44496ba9a331c10ce0ce4482e08152e621ba
