@@ -46,8 +46,8 @@
 - [x] 7.1 更新 `components/site-header.tsx`：点亮 `/wiki`、`/assistants`、`/reviews`，新增 `/compare`、`/methodology`、`/about` 入口，桌面与移动一致
 - [x] 7.2 新建 `lib/authoritative-sites.ts`：配置 OpenCompass / SuperCLUE / C-Eval / CMMLU（名称/URL/说明），逐个联网验证可达性
 - [x] 7.3 更新 `components/site-footer.tsx`：渲染 4 个权威外链，`target="_blank" rel="noopener noreferrer"`
-- [ ] 7.4 实现 `app/sitemap.ts`：动态收录 published 页面，排除草稿，随内容更新
-- [ ] 7.5 实现 `app/robots.ts`：允许主流爬虫并指向 sitemap
+- [x] 7.4 实现 `app/sitemap.ts`：动态收录 published 页面，排除草稿，随内容更新
+- [x] 7.5 实现 `app/robots.ts`：允许主流爬虫并指向 sitemap
 
 ## 8. AI 种子内容
 

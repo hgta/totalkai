@@ -1,4 +1,5 @@
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import type { InferSelectModel } from 'drizzle-orm'
 
 /** 内容类型。后续 change 新增内容类型时需在此登记。 */
 export const CONTENT_TYPES = ['wiki', 'assistant_profile', 'review_article'] as const
@@ -37,6 +38,9 @@ export const contentItems = sqliteTable(
     index('content_items_type_status_idx').on(t.type, t.status),
   ],
 )
+
+/** 内容条目的行类型，供 sitemap 等跨类型场景复用。 */
+export type ContentItem = InferSelectModel<typeof contentItems>
 
 /** 评测知识库词条：四维标签（维度/方法/场景/术语）+ Markdown 正文。 */
 export const wikiEntries = sqliteTable('wiki_entries', {
