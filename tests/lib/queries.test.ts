@@ -13,7 +13,13 @@ const CREATE_TABLE = `
     status TEXT NOT NULL DEFAULT 'draft',
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL,
-    published_at INTEGER
+    published_at INTEGER,
+    summary TEXT,
+    tags TEXT,
+    source TEXT,
+    data_date INTEGER,
+    ai_generated INTEGER,
+    demo INTEGER
   );
 `
 
