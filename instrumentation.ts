@@ -1,7 +1,8 @@
 /**
- * 应用启动时执行数据库迁移。
- * 服务器只运行 standalone 产物（不含 tsx），因此迁移放在启动期而非部署脚本里。
- * 迁移幂等，重复执行不产生变更；迁移失败会让进程退出，从而被部署健康检查捕获并触发回滚。
+ * 应用启动时执行数据库迁移与种子内容幂等补齐。
+ * 服务器只运行 standalone 产物（不含 tsx），因此迁移与 seed 都放在启动期，
+ * 复用与 `npm run db:seed` 相同的写入函数，避免部署后数据库为空。
+ * 两者幂等；失败会让进程退出，从而被部署健康检查捕获并触发回滚。
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') {
@@ -12,9 +13,13 @@ export async function register() {
   const { migrate } = await import('drizzle-orm/better-sqlite3/migrator')
 
   try {
-    migrate(getDb(), { migrationsFolder: process.env.MIGRATIONS_FOLDER ?? './drizzle' })
+    const db = getDb()
+    migrate(db, { migrationsFolder: process.env.MIGRATIONS_FOLDER ?? './drizzle' })
+    const { runSeed } = await import('./scripts/seed-content')
+    const { created } = runSeed(db)
+    if (created > 0) console.log(`[seed] 启动补齐 ${created} 条内容`)
   } catch (error) {
-    console.error('数据库迁移失败', error)
+    console.error('数据库初始化失败', error)
     throw error
   }
 }
