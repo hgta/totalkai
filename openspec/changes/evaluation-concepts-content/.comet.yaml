@@ -1,5 +1,5 @@
 workflow: full
-phase: verify
+phase: archive
 context_compression: off
 build_mode: executing-plans
 build_pause: null
@@ -12,11 +12,11 @@ auto_transition: true
 base_ref: 473bb792254cd3346ef638c95e5acf361db5658f
 design_doc: docs/superpowers/specs/2026-12-13-evaluation-concepts-content-design.md
 plan: docs/superpowers/plans/2026-12-13-evaluation-concepts-content.md
-verify_result: pending
+verify_result: pass
 verification_report: docs/superpowers/reports/2026-12-13-evaluation-concepts-content-verify.md
-branch_status: pending
+branch_status: handled
 created_at: 2026-12-13
-verified_at: null
+verified_at: 2026-12-14
 archived: false
 handoff_context: openspec/changes/evaluation-concepts-content/.comet/handoff/design-context.json
 handoff_hash: 39473ed15776a198abbefab0ca6ebde882110defda113ea88efcef09e6766069
