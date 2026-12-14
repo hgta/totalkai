@@ -5,8 +5,9 @@
  * 发布边界：专业 wiki（demo=false）直接 published；演示评分/横评（demo=true）留 draft。
  */
 import { randomUUID } from 'node:crypto'
+import { pathToFileURL } from 'node:url'
 import { eq } from 'drizzle-orm'
-import { getDb } from '../lib/db/client'
+import { getDb, type AppDb } from '../lib/db/client'
 import {
   assistantProfiles,
   assistantScores,
@@ -40,7 +41,7 @@ function upsertBase(entry: {
   dataDate: number
   aiGenerated: boolean
   demo: boolean
-}, type: ContentType, db: ReturnType<typeof getDb>) {
+}, type: ContentType, db: AppDb) {
   const now = Date.now()
   const status = statusFor(entry)
 
@@ -77,8 +78,7 @@ function upsertBase(entry: {
   return { id, created: true }
 }
 
-function main() {
-  const db = getDb()
+export function runSeed(db: AppDb): { created: number; skipped: number } {
   let created = 0
   let skipped = 0
 
@@ -142,8 +142,15 @@ function main() {
     created++
   }
 
+  return { created, skipped }
+}
+
+function isDirectRun() {
+  return !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+}
+
+if (isDirectRun()) {
+  const { created, skipped } = runSeed(getDb())
   console.log(`[seed] 完成：新建 ${created} 条，跳过（已存在）${skipped} 条`)
   console.log(`[seed] 说明：demo=false 的专业 wiki 已发布；demo=true 的评分/文章留草稿待审核`)
 }
-
-main()
