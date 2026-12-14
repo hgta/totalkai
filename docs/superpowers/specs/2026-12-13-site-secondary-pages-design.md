@@ -2,6 +2,8 @@
 comet_change: site-secondary-pages
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-13-site-secondary-pages
+status: final
 ---
 
 # Site Secondary Pages — Technical Design

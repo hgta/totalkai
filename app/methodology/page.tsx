@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ConceptSection } from '@/components/content/concept-section'
 import { CriteriaCard } from '@/components/content/criteria-card'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 
@@ -31,6 +32,8 @@ export default function MethodologyPage() {
           </li>
         ))}
       </ol>
+
+      <ConceptSection />
     </div>
   )
 }

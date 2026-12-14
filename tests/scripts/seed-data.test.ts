@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { EVALUATION_CONCEPTS } from '@/lib/evaluation-concepts'
 import {
   SEED_ASSISTANTS,
   SEED_REVIEWS,
@@ -7,8 +8,43 @@ import {
 } from '@/scripts/seed-data'
 
 describe('种子内容数据', () => {
-  it('包含 18 条 wiki 词条', () => {
-    expect(SEED_WIKI).toHaveLength(18)
+  it('包含全部 seed wiki（18 条原有 + 概念词条）', () => {
+    expect(SEED_WIKI).toHaveLength(18 + EVALUATION_CONCEPTS.length)
+  })
+
+  it('概念词条存在且 slug 为 concept-<id>', () => {
+    const concepts = SEED_WIKI.filter((w) => w.slug.startsWith('concept-'))
+    expect(concepts).toHaveLength(EVALUATION_CONCEPTS.length)
+    const expected = EVALUATION_CONCEPTS.map((c) => `concept-${c.id}`)
+    expect(concepts.map((w) => w.slug).sort()).toEqual(expected.sort())
+  })
+
+  it('概念词条与真相源同源：title/summary/body 一致', () => {
+    for (const c of EVALUATION_CONCEPTS) {
+      const w = SEED_WIKI.find((x) => x.slug === `concept-${c.id}`)
+      expect(w).toBeDefined()
+      expect(w!.title).toBe(c.name)
+      expect(w!.summary).toBe(c.summary)
+      expect(w!.body).toBe(c.body)
+    }
+  })
+
+  it('概念词条标注齐全且可直接发布', () => {
+    const concepts = SEED_WIKI.filter((w) => w.slug.startsWith('concept-'))
+    for (const w of concepts) {
+      expect(w.demo).toBe(false)
+      expect(w.aiGenerated).toBe(true)
+      expect(w.dataDate).toBeGreaterThan(0)
+      expect(w.source).toBeTruthy()
+      expect(w.body).toContain('## 定义')
+      expect(w.body).toContain('## 评量口径')
+      expect(shouldAutoPublish(w)).toBe(true)
+    }
+  })
+
+  it('概念词条不带 scenario 标签（由默认「全部」视图保证可见）', () => {
+    const concepts = SEED_WIKI.filter((w) => w.slug.startsWith('concept-'))
+    for (const w of concepts) expect(w.scenario).toBeUndefined()
   })
 
   it('包含 6 个助手档案与 3 篇文章', () => {

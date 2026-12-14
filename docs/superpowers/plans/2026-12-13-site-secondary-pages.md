@@ -1,3 +1,7 @@
+---
+archived-with: 2026-12-13-site-secondary-pages
+status: final
+---
 ﻿---
 change: site-secondary-pages
 design_doc: docs/superpowers/specs/2026-12-13-site-secondary-pages-design.md

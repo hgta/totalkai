@@ -1,4 +1,5 @@
 import { EmptyState } from '@/components/empty-state'
+import { ConceptSection } from '@/components/content/concept-section'
 import { getDb } from '@/lib/db/client'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 import { listPublishedContent } from '@/lib/queries'
@@ -44,6 +45,8 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+
+      <ConceptSection />
 
       <section>
         <h2 className="text-lg font-semibold">最新内容</h2>

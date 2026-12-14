@@ -14,7 +14,8 @@ export function WikiBrowser({
   entries: WikiEntryView[]
   initialDimension?: string
 }) {
-  const [scenario, setScenario] = useState<string>(initialDimension ? '' : '电商导购')
+  // 默认「全部」：scenario='' 不过滤，使无场景标签的概念词条在默认视图可见
+  const [scenario, setScenario] = useState<string>('')
   const [dimension, setDimension] = useState<string>(initialDimension)
 
   const filtered = useMemo(
