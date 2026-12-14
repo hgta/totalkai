@@ -1,3 +1,7 @@
+---
+archived-with: 2026-12-14-evaluation-concepts-content
+status: final
+---
 ﻿---
 change: evaluation-concepts-content
 design-doc: docs/superpowers/specs/2026-12-13-evaluation-concepts-content-design.md

@@ -2,6 +2,8 @@
 comet_change: evaluation-concepts-content
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-14-evaluation-concepts-content
+status: final
 ---
 
 # 评测概念内容补充 — 技术设计

@@ -17,6 +17,6 @@ verification_report: docs/superpowers/reports/2026-12-13-evaluation-concepts-con
 branch_status: handled
 created_at: 2026-12-13
 verified_at: 2026-12-14
-archived: false
+archived: true
 handoff_context: openspec/changes/evaluation-concepts-content/.comet/handoff/design-context.json
 handoff_hash: 39473ed15776a198abbefab0ca6ebde882110defda113ea88efcef09e6766069
