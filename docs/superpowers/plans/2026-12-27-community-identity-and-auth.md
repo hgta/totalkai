@@ -2,6 +2,7 @@
 change: community-identity-and-auth
 design-doc: docs/superpowers/specs/2026-12-27-community-identity-and-auth-design.md
 base-ref: ef0ecddcad1f35977f6df8efe03ec8bc42efec22
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 # 社区身份与认证 实施计划
@@ -61,6 +62,7 @@ base-ref: ef0ecddcad1f35977f6df8efe03ec8bc42efec22
 | `tests/lib/community-verification.test.ts` | 全量验证报告存在性与四条命令/两档视口记录完整性 |
 | `docs/superpowers/reports/2026-12-27-community-identity-and-auth-verify.md` | 全量命令结果与 1280×800 / 375×812 复核记录 |
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 1: 社区身份数据模型、0002 迁移与幂等补表守护（tasks 1.1 + 1.2）
@@ -381,6 +383,7 @@ git add lib/db/schema.ts drizzle/0002_community_identity.sql drizzle/meta/_journ
 git commit -m "feat(community): 新增社区用户与会话表、0002 迁移及幂等补表守护"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 2: 密码哈希与常量时间校验（task 2.1）
@@ -504,6 +507,7 @@ git add lib/community-password.ts tests/lib/community-password.test.ts
 git commit -m "feat(community): 实现 scrypt 加盐密码哈希与常量时间校验"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 3: 输入校验与登录失败限流（task 2.3）
@@ -763,6 +767,7 @@ git add lib/community-validation.ts tests/lib/community-validation.test.ts
 git commit -m "feat(community): 实现社区字段校验与 15 分钟 5 次登录失败限流"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 4: 社区会话与当前用户读取（task 2.2）
@@ -1108,6 +1113,7 @@ git add lib/community-auth.ts tests/lib/community-auth.test.ts
 git commit -m "feat(community): 实现社区会话创建、读取、撤销与最小用户视图"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 5: 徽章四档纯函数（Design Doc §5 / `community-identity` spec）
@@ -1206,6 +1212,7 @@ git add lib/community-badge.ts tests/lib/community-badge.test.ts
 git commit -m "feat(community): 新增四档社区徽章纯函数并预留贡献数接口"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 6: 注册/登录 Server Actions 与表单页面（task 3.1）
@@ -1687,6 +1694,7 @@ git add "app/(community)/actions.ts" app/register/page.tsx app/login/page.tsx te
 git commit -m "feat(community): 实现注册登录登出 Server Actions 与 useActionState 表单"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 7: 根布局透传、登出入口与 SiteHeader 登录态（task 3.2）
@@ -1995,6 +2003,7 @@ git add components/site-header.tsx app/layout.tsx tests/components/site-header.t
 git commit -m "feat(community): 根布局服务端透传登录态并接入全局导航用户菜单"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 8: `/members/[username]` 个人主页（task 3.3）
@@ -2161,6 +2170,7 @@ git add "app/members/[username]/page.tsx" tests/app/members-page.test.tsx
 git commit -m "feat(community): 新增个人主页与确定性头像、初始徽章展示"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 9: 权限隔离回归与禁用会话清理加固（task 4.1）
@@ -2328,6 +2338,7 @@ git add lib/community-auth.ts tests/lib/community-isolation.test.ts
 git commit -m "fix(community): 禁用用户读取时即时清理会话并补齐权限隔离回归"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Task 10: 全量验证与响应式/安全复核（task 4.2）
@@ -2409,6 +2420,7 @@ git add tests/lib/community-verification.test.ts docs/superpowers/reports/2026-1
 git commit -m "test(community): 完成全量验证、响应式复核与上线备份记录"
 ```
 
+archived-with: 2026-12-27-community-identity-and-auth
 ---
 
 ## Self-Review（对照 Design Doc 与 delta spec）

@@ -2,6 +2,8 @@
 comet_change: community-identity-and-auth
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-27-community-identity-and-auth
+status: final
 ---
 
 # 社区身份与认证 · 技术设计
