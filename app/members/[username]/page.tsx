@@ -1,0 +1,61 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { CoverArt } from '@/components/visuals/cover-art'
+import { findActiveUserByUsername } from '@/lib/community-auth'
+import { computeCommunityBadge, type CommunityBadgeTone } from '@/lib/community-badge'
+
+const BADGE_TONE_CLASS: Record<CommunityBadgeTone, string> = {
+  ink: 'bg-brand-ink text-ink-inverse',
+  teal: 'bg-brand-teal text-ink-inverse',
+  amber: 'bg-brand-amber text-ink-inverse',
+  coral: 'bg-brand-coral text-ink-inverse',
+}
+
+interface MemberPageProps {
+  params: Promise<{ username: string }>
+}
+
+function formatRegisterDate(createdAt: number): string {
+  return new Date(createdAt).toISOString().slice(0, 10)
+}
+
+export async function generateMetadata({ params }: MemberPageProps): Promise<Metadata> {
+  const { username } = await params
+  const user = await findActiveUserByUsername(username)
+  return { title: user ? `${user.nickname} (@${user.username})` : '成员不存在' }
+}
+
+export default async function MemberProfilePage({ params }: MemberPageProps) {
+  const { username } = await params
+  const user = await findActiveUserByUsername(username)
+  if (!user) {
+    notFound()
+  }
+  // 尚无贡献统计表，固定以 0 展示初始徽章；后续互动变更传入已审核通过的有效贡献数。
+  const badge = computeCommunityBadge(0)
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6">
+      <Link href="/" className="inline-flex min-h-11 items-center text-body-sm font-medium text-brand-indigo focus-ring">
+        ← 返回首页
+      </Link>
+      <section className="overflow-hidden rounded-panel border border-surface-border bg-surface-card shadow-card">
+        <div className="h-40 sm:h-48">
+          <CoverArt seed={user.avatarSeed} label={`${user.nickname} 的确定性头像标识`} />
+        </div>
+        <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-display font-semibold text-ink-primary">{user.nickname}</h1>
+            <span className="text-body-sm text-ink-muted">@{user.username}</span>
+            <span className={`inline-flex min-h-11 items-center rounded-pill px-4 text-xs font-semibold ${BADGE_TONE_CLASS[badge.tone]}`}>
+              Lv.{badge.level} · {badge.label}
+            </span>
+          </div>
+          <p className="mt-4 text-body-sm text-ink-secondary">{user.bio || '这位成员还没有填写简介。'}</p>
+          <p className="mt-4 text-body-sm text-ink-muted">加入日期：{formatRegisterDate(user.createdAt)}</p>
+        </div>
+      </section>
+    </div>
+  )
+}
