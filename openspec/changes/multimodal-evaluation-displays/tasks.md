@@ -21,4 +21,4 @@
 ## 4. 验证与回归
 
 - [x] 4.1 补充组件/查询测试覆盖色阶、数值等价物、草稿隔离与示例预览标注
-- [ ] 4.2 运行 `npm test`、`npm run typecheck`、`npm run lint`，并复核 375px 矩阵横向滚动与图形可访问性
+- [x] 4.2 运行 `npm test`、`npm run typecheck`、`npm run lint`，并复核 375px 矩阵横向滚动与图形可访问性
