@@ -1,0 +1,179 @@
+import Link from 'next/link'
+import { ConceptSection } from '@/components/content/concept-section'
+import { EditorialCard } from '@/components/content/editorial-card'
+import { EmptyState } from '@/components/empty-state'
+import { CoverArt, coverToneForIndex } from '@/components/visuals/cover-art'
+import { CONCEPT_CATEGORIES } from '@/lib/evaluation-concepts'
+import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
+import { contentItemHref } from '@/lib/content-href'
+import type { ContentItem } from '@/lib/db/schema'
+
+export interface EditorialHomeProps {
+  publishedCount: number
+  items: ContentItem[]
+}
+
+const TYPE_LABEL: Record<ContentItem['type'], string> = {
+  wiki: '评测词条',
+  assistant_profile: '助手档案',
+  review_article: '评测文章',
+}
+
+const BAND_TONE: Record<ReturnType<typeof coverToneForIndex>, string> = {
+  indigo: 'bg-brand-indigo',
+  teal: 'bg-brand-teal',
+  amber: 'bg-brand-amber',
+  coral: 'bg-brand-coral',
+  ink: 'bg-brand-ink',
+}
+
+export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
+  const stats = [
+    { value: EVALUATION_DIMENSIONS.length, label: '评测维度', tone: 'text-brand-indigo' },
+    { value: publishedCount, label: '已发布词条', tone: 'text-brand-teal' },
+    { value: CONCEPT_CATEGORIES.length, label: '类核心概念', tone: 'text-brand-amber' },
+  ]
+
+  return (
+    <div className="space-y-14">
+      <section className="editorial-hero editorial-grid overflow-hidden rounded-panel shadow-hero">
+        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+          <div className="lg:col-span-7">
+            <p className="inline-flex rounded-pill bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-ink-inverse">
+              前沿数据编辑部 · 中文 AI 购物助手评测
+            </p>
+            <h1 className="mt-5 text-hero font-semibold text-white">
+              中文 AI 购物助手评测平台
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-ink-inverse/90">
+              totalk.ai 聚焦「AI 购物助手怎么评」与「评出来是什么」：沉淀评测方法论与指标解读，
+              维护 AI 购物助手档案与评分卡，并提供可复核的横向对比与深度评测文章。
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/wiki"
+                className="inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-semibold text-white shadow-card hover:bg-brand-teal focus-ring"
+              >
+                进入评测知识库
+              </Link>
+              <Link
+                href="/methodology"
+                className="inline-flex min-h-11 items-center rounded-card border border-white/30 px-5 text-sm font-medium text-white hover:bg-white/10 focus-ring"
+              >
+                查看九维度口径
+              </Link>
+            </div>
+          </div>
+          <div className="h-56 overflow-hidden rounded-card border border-white/20 shadow-hero lg:col-span-5 lg:h-72">
+            <CoverArt seed="hero-compass" tone="ink" label="评测罗盘主视觉图形" />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-px border-t border-white/15 bg-white/10 sm:grid-cols-3">
+          {stats.map((stat) => (
+            <div key={stat.label} className="bg-brand-ink px-6 py-5 text-center">
+              <p className={`text-display font-semibold ${stat.tone}`}>{stat.value}</p>
+              <p className="mt-1 text-body-sm text-ink-inverse/80">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-display font-semibold text-ink-primary">评测罗盘（九维度）</h2>
+            <p className="mt-2 text-body-sm text-ink-secondary">
+              平台的每一条评分都基于这套维度体系，逐维度给出评分口径与证据。
+            </p>
+          </div>
+          <Link href="/methodology" className="inline-flex min-h-11 items-center text-sm font-medium text-brand-indigo hover:underline focus-ring">
+            查看完整评分口径 →
+          </Link>
+        </div>
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {EVALUATION_DIMENSIONS.map((dimension, index) => {
+            const tone = coverToneForIndex(index)
+            return (
+              <li
+                key={dimension.id}
+                className="overflow-hidden rounded-card border border-surface-border bg-surface-card shadow-card transition-shadow hover:shadow-lift"
+              >
+                <Link
+                  href={`/wiki?dimension=${dimension.id}`}
+                  className="block h-full focus-ring"
+                >
+                  <div className={`h-1.5 w-full ${BAND_TONE[tone]}`} />
+                  <div className="p-5">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-ink text-xs font-semibold text-white">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="text-base font-semibold text-ink-primary">{dimension.name}</h3>
+                    </div>
+                    <p className="mt-3 line-clamp-3 text-body-sm text-ink-secondary">
+                      {dimension.criteria}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <ConceptSection />
+
+      <section>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-display font-semibold text-ink-primary">最新内容</h2>
+            <p className="mt-2 text-body-sm text-ink-secondary">
+              仅展示通过人工审核并已发布的词条、档案与评测文章。
+            </p>
+          </div>
+          <Link href="/reviews" className="inline-flex min-h-11 items-center text-sm font-medium text-brand-indigo hover:underline focus-ring">
+            浏览全部评测文章 →
+          </Link>
+        </div>
+        <div className="mt-6">
+          {items.length === 0 ? (
+            <EmptyState
+              title="还没有已发布的内容"
+              description="内容需经人工审核后才会出现在这里。"
+            />
+          ) : (
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((item, index) => (
+                <li key={item.id}>
+                  <EditorialCard
+                    href={contentItemHref(item)}
+                    title={item.title}
+                    summary={item.summary}
+                    category={TYPE_LABEL[item.type]}
+                    meta={`${TYPE_LABEL[item.type]} · /${item.slug}`}
+                    seed={`content-${item.slug}`}
+                    tone={coverToneForIndex(index)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section className="rounded-panel border border-surface-border bg-editorial-glow p-6 sm:p-8">
+        <h2 className="text-section font-semibold text-ink-primary">发布与审核说明</h2>
+        <p className="mt-2 text-body-sm text-ink-secondary">
+          本站内容遵循「草稿 → 待审 → 发布」状态机，仅已发布内容对前台可见；
+          每条结论标注来源与数据日期，确保评分有依据、数据可溯源。
+        </p>
+        <Link
+          href="/about"
+          className="mt-4 inline-flex min-h-11 items-center rounded-card bg-brand-ink px-4 text-sm font-medium text-white hover:bg-brand-indigo focus-ring"
+        >
+          查看数据说明与免责声明
+        </Link>
+      </section>
+    </div>
+  )
+}
