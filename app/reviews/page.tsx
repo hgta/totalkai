@@ -43,7 +43,13 @@ export default async function ReviewsPage() {
                 title={a.title}
                 summary={a.summary}
                 category="评测文章"
-                meta={a.publishedAt ? formatDate(a.publishedAt) : undefined}
+                meta={
+                  a.publishedAt ? (
+                    <time dateTime={new Date(a.publishedAt).toISOString()}>
+                      {formatDate(a.publishedAt)}
+                    </time>
+                  ) : undefined
+                }
                 seed={`review-${a.slug}`}
                 tone="coral"
               />

@@ -48,4 +48,27 @@ describe('EditorialCard 图文卡片', () => {
     expect(html).not.toMatch(/#[0-9a-fA-F]{6}\b/)
     expect(html).toContain('text-ink-inverse')
   })
+
+  it('标题链接热区拉伸至整张卡片，并保留 focus-ring 与 hover 效果', () => {
+    const html = renderToStaticMarkup(
+      <EditorialCard href="/reviews/a" title="A" category="文章" seed="a" />,
+    )
+    expect(html).toContain('<article class="group relative')
+    expect(html).toContain('after:absolute after:inset-0')
+    expect(html).toContain('focus-ring')
+    expect(html).toContain('hover:text-brand-indigo')
+  })
+
+  it('meta 支持 ReactNode，以便渲染 <time> 语义标签', () => {
+    const html = renderToStaticMarkup(
+      <EditorialCard
+        href="/reviews/a"
+        title="A"
+        category="文章"
+        meta={<time dateTime="2026-12-27T00:00:00.000Z">2026-12-27</time>}
+        seed="a"
+      />,
+    )
+    expect(html).toContain('<time dateTime="2026-12-27T00:00:00.000Z">2026-12-27</time>')
+  })
 })

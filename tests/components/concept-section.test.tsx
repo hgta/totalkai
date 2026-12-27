@@ -36,4 +36,11 @@ describe('ConceptSection 核心概念区块', () => {
       expect(html.indexOf(flat[i - 1].name)).toBeLessThan(html.indexOf(flat[i].name))
     }
   })
+
+  it('概念链接热区覆盖整张卡片，点击区域不小于 44px', () => {
+    const html = renderToStaticMarkup(<ConceptSection />)
+    expect(html).toContain('<li class="relative')
+    expect(html).toContain('after:absolute after:inset-0')
+    expect(html).toContain('focus-ring')
+  })
 })

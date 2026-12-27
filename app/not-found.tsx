@@ -11,7 +11,7 @@ export default function NotFound() {
       <p className="mt-2 text-body-sm text-ink-secondary">页面不存在，或内容尚未发布。</p>
       <Link
         href="/"
-        className="mt-6 inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-medium text-white shadow-card hover:bg-brand-ink focus-ring"
+        className="mt-6 inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-medium text-ink-inverse shadow-card hover:bg-brand-ink focus-ring"
       >
         返回首页
       </Link>

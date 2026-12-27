@@ -35,11 +35,11 @@ export function ConceptSection() {
             {grouped[cat.id].map((concept) => (
               <li
                 key={concept.id}
-                className="rounded-card border border-surface-border bg-surface-card p-4 shadow-card transition-shadow hover:shadow-lift"
+                className="relative rounded-card border border-surface-border bg-surface-card p-4 shadow-card transition-shadow hover:shadow-lift"
               >
                 <Link
                   href={`/wiki/concept-${concept.id}`}
-                  className="text-sm font-semibold text-ink-primary hover:text-brand-indigo hover:underline focus-ring"
+                  className="text-sm font-semibold text-ink-primary hover:text-brand-indigo hover:underline focus-ring after:absolute after:inset-0"
                 >
                   {concept.name}
                 </Link>

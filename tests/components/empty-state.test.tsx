@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { EmptyState } from '@/components/empty-state'
@@ -19,5 +21,12 @@ describe('EmptyState 图形空态', () => {
     const html = renderToStaticMarkup(<EmptyState title="暂无数据" />)
     expect(html).toContain('暂无数据')
     expect(html).toContain('role="img"')
+  })
+
+  it('404 页面返回首页按钮使用 ink-inverse token，不使用 text-white', () => {
+    const sourcePath = fileURLToPath(new URL('../../app/not-found.tsx', import.meta.url))
+    const source = readFileSync(sourcePath, 'utf8')
+    expect(source).not.toContain('text-white')
+    expect(source).toContain('text-ink-inverse')
   })
 })

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { CoverArt, type CoverTone } from '@/components/visuals/cover-art'
 
@@ -6,7 +7,7 @@ export interface EditorialCardProps {
   title: string
   summary?: string | null
   category: string
-  meta?: string
+  meta?: ReactNode
   seed: string
   tone?: CoverTone
 }
@@ -29,7 +30,7 @@ export function EditorialCard({
   tone = 'indigo',
 }: EditorialCardProps) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-card border border-surface-border bg-surface-card shadow-card transition-shadow hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-surface-border bg-surface-card shadow-card transition-shadow hover:shadow-lift">
       <div className="relative h-40 w-full overflow-hidden sm:h-44">
         <CoverArt seed={seed} tone={tone} label={`${category}封面：${title}`} />
         <span
@@ -40,7 +41,7 @@ export function EditorialCard({
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-base font-semibold leading-snug text-ink-primary">
-          <Link href={href} className="focus-ring hover:text-brand-indigo hover:underline">
+          <Link href={href} className="focus-ring hover:text-brand-indigo hover:underline after:absolute after:inset-0">
             {title}
           </Link>
         </h3>

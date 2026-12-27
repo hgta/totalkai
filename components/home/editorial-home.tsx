@@ -29,9 +29,9 @@ const BAND_TONE: Record<ReturnType<typeof coverToneForIndex>, string> = {
 
 export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
   const stats = [
-    { value: EVALUATION_DIMENSIONS.length, label: '评测维度', tone: 'text-brand-indigo' },
-    { value: publishedCount, label: '已发布词条', tone: 'text-brand-teal' },
-    { value: CONCEPT_CATEGORIES.length, label: '类核心概念', tone: 'text-brand-amber' },
+    { value: EVALUATION_DIMENSIONS.length, label: '评测维度', tone: 'text-brand-indigoLight' },
+    { value: publishedCount, label: '已发布词条', tone: 'text-brand-tealLight' },
+    { value: CONCEPT_CATEGORIES.length, label: '类核心概念', tone: 'text-brand-coralLight' },
   ]
 
   return (

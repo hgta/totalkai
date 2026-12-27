@@ -56,7 +56,7 @@ export default function AboutPage() {
 
       <p className="text-sm text-ink-muted">
         了解评分口径请见{' '}
-        <Link href="/methodology" className="underline hover:text-brand-indigo">
+        <Link href="/methodology" className="inline-flex min-h-11 items-center underline hover:text-brand-indigo">
           评测方法论
         </Link>
         。

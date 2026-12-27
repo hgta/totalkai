@@ -29,8 +29,10 @@ body {
   }
 }
 
-a:focus-visible,
-button:focus-visible,
-select:focus-visible {
-  @apply outline-2 outline-brand-indigo outline-offset-2;
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-brand-indigo outline-offset-2;
+  }
 }
