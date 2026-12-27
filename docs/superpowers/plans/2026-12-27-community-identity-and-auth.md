@@ -2174,7 +2174,7 @@ git commit -m "feat(community): 新增个人主页与确定性头像、初始徽
 - Consumes: Task 1–8 的全部产出；既有 `lib/admin-session.ts`、`app/admin/(protected)/layout.tsx`、`lib/queries.ts`。
 - Produces: 权限隔离回归测试、Spec Patch 文本断言，以及 `getCurrentUser()` 对禁用用户会话的即时失效能力（`lib/community-auth.ts` 接口签名不变）。`lib/admin-session.ts` 与 `lib/queries.ts` 一字不改。
 
-- [ ] **Step 1: 写失败的隔离、禁用会话清理与 Spec Patch 测试**
+- [x] **Step 1: 写失败的隔离、禁用会话清理与 Spec Patch 测试**
 
 ```ts
 // tests/lib/community-isolation.test.ts
@@ -2294,12 +2294,12 @@ describe('社区身份与管理员权限隔离', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-isolation.test.ts`
 Expected: FAIL（仅「禁用用户读取时立即删除残留会话」失败：断言 `community_sessions` 为 0 行但实际仍有 1 行，其余 4 项通过）。
 
-- [ ] **Step 3: 最小实现（禁用用户同步删除会话）**
+- [x] **Step 3: 最小实现（禁用用户同步删除会话）**
 
 在 `lib/community-auth.ts` 的 `getCurrentUser` 中，把过期判断与禁用判断合并为同一清理分支：
 
@@ -2311,17 +2311,17 @@ Expected: FAIL（仅「禁用用户读取时立即删除残留会话」失败：
   return toUserView(row)
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-isolation.test.ts`
 Expected: PASS（5 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/community-auth.test.ts tests/lib/admin-session.test.ts tests/lib/draft-isolation.test.ts tests/app/community-actions.test.ts && npm run typecheck`
 Expected: PASS（会话、管理员 HMAC 与草稿隔离基线全绿；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-auth.ts tests/lib/community-isolation.test.ts
