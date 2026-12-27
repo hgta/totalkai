@@ -2,6 +2,7 @@
 change: multimodal-evaluation-displays
 design-doc: docs/superpowers/specs/2026-12-27-multimodal-evaluation-displays-design.md
 base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 # 评测数据多模态展示 实施计划
@@ -65,6 +66,7 @@ base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae
 | `tests/lib/visual-data.test.ts`、`tests/lib/sample-preview.test.ts`、`tests/lib/visual-channel.test.ts`、`tests/lib/draft-isolation.test.ts` | 新增：分档边界、归一化、最优项并列、示例常量、通道切换、草稿隔离 |
 | `tests/components/preview-badge.test.tsx`、`dimension-radar.test.tsx`、`score-matrix.test.tsx`、`ranking-card.test.tsx`、`dimension-map.test.tsx`、`data-story-card.test.tsx`、`visual-components.test.tsx` | 新增：组件可访问性、数值等价物、色阶、徽标、响应式与 token 守护 |
 
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 ### Task 1: 视图模型、预览徽标与九维度雷达（对应 tasks.md 1.1）
@@ -617,6 +619,7 @@ git add components/visuals/score-matrix.tsx tests/components/score-matrix.test.t
 git commit -m "feat: 新增带色阶与最优项标注的响应式对比矩阵"
 ```
 
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 ### Task 3: 榜单卡片与九维度关系图谱（对应 tasks.md 1.3）
@@ -1002,6 +1005,7 @@ git add components/visuals/data-story-card.tsx tests/components/data-story-card.
 git commit -m "feat: 新增与概念卡同源的图文数据故事卡"
 ```
 
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 ### Task 5: 静态示例预览数据（对应 tasks.md 2.1）
@@ -1133,6 +1137,7 @@ git add lib/sample-preview.ts tests/lib/sample-preview.test.ts
 git commit -m "feat: 新增与数据库完全隔离的静态示例预览数据"
 ```
 
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 ### Task 6: 真实/示例通道选择与徽标门禁（对应 tasks.md 2.2）
@@ -1696,6 +1701,7 @@ git add components/content/compare-table.tsx app/compare/page.tsx tests/componen
 git commit -m "feat: 对比页接入可视化矩阵与示例预览引导"
 ```
 
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 ### Task 9: 首页「评测洞察」主区与数据故事卡（对应 tasks.md 3.2）
@@ -2834,6 +2840,7 @@ git add tests/components/visual-gates.test.tsx
 git commit -m "test: 补充零依赖、草稿隔离与响应式交付门禁并全量验证"
 ```
 
+archived-with: 2026-12-27-multimodal-evaluation-displays
 ---
 
 ## 自检清单（交付前逐项核对）

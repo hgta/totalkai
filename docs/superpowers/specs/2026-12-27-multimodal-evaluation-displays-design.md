@@ -2,6 +2,8 @@
 comet_change: multimodal-evaluation-displays
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-27-multimodal-evaluation-displays
+status: final
 ---
 
 # 评测数据多模态展示 · 技术设计
