@@ -3,38 +3,54 @@ import { AUTHORITATIVE_SITES } from '@/lib/authoritative-sites'
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-slate-200">
-      <div className="mx-auto w-full max-w-5xl px-4 py-8 text-sm text-slate-500">
-        <div className="grid gap-8 sm:grid-cols-2">
-          <div>
-            <p className="font-medium text-slate-700">totalk.ai</p>
-            <p className="mt-2">中文 AI 购物助手评测知识与内容平台</p>
-            <p className="mt-1">评测数据均标注来源与数据日期，结论可复核。</p>
-            <p className="mt-3 text-xs">
-              <Link href="/about" className="underline hover:text-slate-700">
+    <footer className="mt-16 bg-brand-ink text-ink-inverse">
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-display font-semibold tracking-tight">
+              totalk<span className="text-brand-coralLight">.ai</span>
+            </p>
+            <p className="mt-3 text-body-sm text-ink-inverse/90">
+              中文 AI 购物助手评测知识与内容平台
+            </p>
+            <p className="mt-1 text-body-sm text-ink-inverse/75">
+              评测数据均标注来源与数据日期，结论可复核。
+            </p>
+            <p className="mt-5 text-sm">
+              <Link
+                href="/about"
+                className="inline-flex min-h-11 items-center rounded-lg border border-ink-inverse/25 px-3 text-ink-inverse underline-offset-4 hover:bg-ink-inverse/10 hover:underline focus-ring"
+              >
                 数据说明与免责声明
               </Link>
             </p>
           </div>
 
-          <div>
-            <h2 className="font-medium text-slate-700">权威中文评测站</h2>
-            <ul className="mt-3 space-y-3">
+          <div className="lg:col-span-7">
+            <h2 className="text-section font-semibold text-ink-inverse">权威中文评测站</h2>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {AUTHORITATIVE_SITES.map((site) => (
-                <li key={site.url}>
+                <li
+                  key={site.url}
+                  className="rounded-card border border-ink-inverse/15 bg-ink-inverse/5 p-4"
+                >
                   <a
                     href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-700 underline hover:text-slate-900"
+                    className="inline-flex min-h-11 items-center font-medium text-ink-inverse underline-offset-4 hover:underline focus-ring"
                   >
                     {site.name} ↗
                   </a>
-                  <p className="mt-0.5 text-xs text-slate-500">{site.description}</p>
+                  <p className="mt-1 text-body-sm text-ink-inverse/75">{site.description}</p>
                 </li>
               ))}
             </ul>
           </div>
+        </div>
+
+        <div className="mt-10 border-t border-ink-inverse/15 pt-6 text-body-sm text-ink-inverse/70">
+          totalk.ai · 中文 AI 购物助手评测平台
         </div>
       </div>
     </footer>
