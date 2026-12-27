@@ -113,11 +113,8 @@ export async function getCurrentUser(ctx: CommunityAuthContext = {}): Promise<Co
   if (!row) {
     return null
   }
-  if (row.expiresAt <= now) {
+  if (row.expiresAt <= now || row.status !== 'active') {
     db.delete(communitySessions).where(eq(communitySessions.tokenHash, tokenHash)).run()
-    return null
-  }
-  if (row.status !== 'active') {
     return null
   }
   return toUserView(row)
