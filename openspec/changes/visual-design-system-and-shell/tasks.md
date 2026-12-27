@@ -2,7 +2,7 @@
 
 - [x] 1.1 在 `tailwind.config.ts` 扩展「前沿数据编辑部」色板（墨蓝/靛蓝/青绿/琥珀/珊瑚）、字体尺度、圆角与阴影 token
 - [x] 1.2 更新 `app/globals.css`：全局排版基线、渐变与网格纹理工具类、focus 环与 AA 对比度校验
-- [ ] 1.3 新增 `components/visuals/cover-art.tsx`（按维度或 slug 确定性生成的本地 SVG/渐变封面，含 `role="img"` 与 `aria-label`）
+- [x] 1.3 新增 `components/visuals/cover-art.tsx`（按维度或 slug 确定性生成的本地 SVG/渐变封面，含 `role="img"` 与 `aria-label`）
 
 ## 2. 全局外壳升级
 

@@ -275,7 +275,7 @@ git commit -m "feat(visual): 建立前沿数据编辑部设计 token 与全局�
 - Consumes: Task 1 的 `brand.*` 色板与 `rounded-card` token；`lib/` 不引入 React。
 - Produces: `export type CoverTone = 'indigo' | 'teal' | 'amber' | 'coral' | 'ink'`；`export interface CoverArtProps { seed: string; tone?: CoverTone; label?: string; className?: string }`；`export function CoverArt(props: CoverArtProps): JSX.Element`（纯服务端组件）；`export function coverToneForIndex(index: number): CoverTone`（供九维度/四类概念按顺序稳定取色）。后续 Task 5、6、7 复用。
 
-- [ ] **Step 1: 写失败的组件测试**
+- [x] **Step 1: 写失败的组件测试**
 
 ```tsx
 // tests/components/cover-art.test.tsx
@@ -319,12 +319,12 @@ describe('CoverArt 本地 SVG 封面', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/cover-art.test.tsx`
 Expected: FAIL（`Cannot find module '@/components/visuals/cover-art'`）。
 
-- [ ] **Step 3: 实现 CoverArt**
+- [x] **Step 3: 实现 CoverArt**
 
 ```tsx
 // components/visuals/cover-art.tsx
@@ -436,12 +436,12 @@ export function CoverArt({ seed, tone, label, className = '' }: CoverArtProps) {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/components/cover-art.test.tsx`
 Expected: PASS（5 tests）。
 
-- [ ] **Step 5: 全量回归并提交**
+- [x] **Step 5: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（125 + 3 + 5 = 133 项）。
