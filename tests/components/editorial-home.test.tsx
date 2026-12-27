@@ -1,0 +1,62 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { EditorialHome } from '@/components/home/editorial-home'
+import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
+import type { ContentItem } from '@/lib/db/schema'
+
+const sampleItem: ContentItem = {
+  id: 'c1',
+  type: 'wiki',
+  slug: 'concept-benchmark-composition',
+  title: '评测集构成',
+  status: 'published',
+  createdAt: 0,
+  updatedAt: 0,
+  publishedAt: 0,
+  summary: '由任务样本、期望输出、评分标准与元数据四部分构成。',
+  tags: null,
+  source: null,
+  dataDate: null,
+  aiGenerated: null,
+  demo: null,
+}
+
+describe('EditorialHome 首页编辑部版式', () => {
+  it('空库时数据带显示 0、九维度与空态，且不抛错', () => {
+    const html = renderToStaticMarkup(<EditorialHome publishedCount={0} items={[]} />)
+    expect(html).toContain('中文 AI 购物助手评测平台')
+    expect(html).toContain('评测罗盘（九维度）')
+    expect(html).toContain('还没有已发布的内容')
+    expect(html).toContain('内容需经人工审核后才会出现在这里。')
+    expect(html).toContain('>0<')
+    expect(html).not.toContain('>32<')
+    for (const dim of EVALUATION_DIMENSIONS) expect(html).toContain(dim.name)
+    expect(html).toContain('href="/methodology"')
+    expect(html).toContain('href="/about"')
+  })
+
+  it('有已发布内容时以图文卡片呈现，数据概览带随数量变化', () => {
+    const html = renderToStaticMarkup(
+      <EditorialHome publishedCount={7} items={[sampleItem]} />,
+    )
+    expect(html).toContain('>7<')
+    expect(html).toContain('>9<')
+    expect(html).toContain('>4<')
+    expect(html).toContain('href="/wiki/concept-benchmark-composition"')
+    expect(html).toContain('评测集构成')
+    expect(html).toContain('role="img"')
+    expect(html).not.toContain('还没有已发布的内容')
+  })
+
+  it('颜色仅来自 theme.extend 的 ink-inverse 系列，不使用内置白色工具类或字面色值', () => {
+    const sourcePath = fileURLToPath(new URL('../../components/home/editorial-home.tsx', import.meta.url))
+    const source = readFileSync(sourcePath, 'utf8')
+    expect(source).not.toContain('text-white')
+    expect(source).not.toContain('bg-white')
+    expect(source).not.toContain('border-white')
+    expect(source).not.toMatch(/#[0-9a-fA-F]{6}\b/)
+    expect(source).toContain('text-ink-inverse')
+  })
+})

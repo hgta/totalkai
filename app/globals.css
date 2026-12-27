@@ -7,5 +7,32 @@
 }
 
 body {
-  @apply bg-white text-slate-900 antialiased;
+  @apply bg-surface-canvas text-ink-primary antialiased;
+}
+
+::selection {
+  @apply bg-brand-indigo/20 text-ink-primary;
+}
+
+@layer utilities {
+  .editorial-grid {
+    background-size: 32px 32px;
+    @apply bg-editorial-grid;
+  }
+
+  .editorial-hero {
+    @apply bg-editorial-hero text-ink-inverse;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas;
+  }
+}
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-brand-indigo outline-offset-2;
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "change": "visual-design-system-and-shell",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "db020ada86a621581c92e124befc10de38800da4491e8d7ccc2ff5312e3a05b4",
+  "files": [
+    { "path": "openspec/changes/visual-design-system-and-shell/proposal.md", "sha256": "2adf47f452a6c3526f2d4a48685811472c266374c7fd4ce57b3a3f13d72ff5f0" },
+    { "path": "openspec/changes/visual-design-system-and-shell/design.md", "sha256": "67cf20156b8839429c73815b9ee6a154abd81d46a8f143d3b3021ef185d1ff77" },
+    { "path": "openspec/changes/visual-design-system-and-shell/tasks.md", "sha256": "eba3e5f0555c8ad94ffaf740b60392a89f64a1215f9308d061b020ccb960a0ab" },
+    { "path": "openspec/changes/visual-design-system-and-shell/specs/site-navigation/spec.md", "sha256": "b47933de0475090e30d3a7d96a4d20977fd9111fce5b65bf87837fdf1ce400fb" },
+    { "path": "openspec/changes/visual-design-system-and-shell/specs/site-shell/spec.md", "sha256": "29467eac739bffcb5ee4a3c4834e639b4703a9e798fd2deb010af1ced603a21f" },
+    { "path": "openspec/changes/visual-design-system-and-shell/specs/visual-design-system/spec.md", "sha256": "619fe68761a95d323a7d9bdab6936e7873259a8ad6f2bf394b0092d83a556f81" }
+  ]
+}

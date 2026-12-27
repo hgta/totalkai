@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="prose-slate space-y-8">
-      <header>
-        <h1 className="text-2xl font-bold text-slate-900">数据说明与免责声明</h1>
-        <p className="mt-2 text-sm text-slate-600">
+    <div className="space-y-8">
+      <header className="rounded-panel border border-surface-border bg-surface-card p-6 sm:p-8">
+        <h1 className="text-display font-semibold text-ink-primary">数据说明与免责声明</h1>
+        <p className="mt-2 text-body-sm text-ink-secondary">
           totalk.ai 致力于让「评分有依据、数据可溯源」。本页说明本站数据的来源、更新机制与内容性质。
         </p>
       </header>
@@ -54,9 +54,9 @@ export default function AboutPage() {
         </p>
       </Section>
 
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-ink-muted">
         了解评分口径请见{' '}
-        <Link href="/methodology" className="underline hover:text-slate-700">
+        <Link href="/methodology" className="inline-flex min-h-11 items-center underline hover:text-brand-indigo">
           评测方法论
         </Link>
         。
@@ -68,8 +68,8 @@ export default function AboutPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 text-lg font-semibold text-slate-900">{title}</h2>
-      <div className="text-sm leading-relaxed text-slate-700">{children}</div>
+      <h2 className="mb-2 text-section font-semibold text-ink-primary">{title}</h2>
+      <div className="text-body-sm leading-relaxed text-ink-secondary">{children}</div>
     </section>
   )
 }

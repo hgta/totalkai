@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { EditorialCard } from '@/components/content/editorial-card'
 import { EvidenceCard } from '@/components/content/evidence-card'
+import { EmptyState } from '@/components/empty-state'
 import { getDb } from '@/lib/db/client'
 import { listReviewArticles } from '@/lib/queries'
 
@@ -27,29 +28,31 @@ export default async function ReviewsPage() {
   }
 
   return (
-    <div>
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">评测文章</h1>
-        <p className="mt-2 text-sm text-slate-600">专业评测与实测报告，按发布日期排列。</p>
+    <div className="space-y-8">
+      <header className="rounded-panel border border-surface-border bg-surface-card p-6 sm:p-8">
+        <h1 className="text-display font-semibold text-ink-primary">评测文章</h1>
+        <p className="mt-2 text-body-sm text-ink-secondary">专业评测与实测报告，按发布日期排列。</p>
       </header>
 
       {articles.length > 0 ? (
-        <ul className="space-y-4">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (
-            <li key={a.id} className="rounded-lg border border-slate-200 p-4">
-              <Link href={`/reviews/${a.slug}`} className="block">
-                <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-base font-semibold text-slate-900 hover:underline">
-                    {a.title}
-                  </h2>
-                  {a.publishedAt ? (
-                    <time className="shrink-0 text-xs text-slate-500">
+            <li key={a.id} className="space-y-3">
+              <EditorialCard
+                href={`/reviews/${a.slug}`}
+                title={a.title}
+                summary={a.summary}
+                category="评测文章"
+                meta={
+                  a.publishedAt ? (
+                    <time dateTime={new Date(a.publishedAt).toISOString()}>
                       {formatDate(a.publishedAt)}
                     </time>
-                  ) : null}
-                </div>
-                {a.summary ? <p className="mt-2 text-sm text-slate-600">{a.summary}</p> : null}
-              </Link>
+                  ) : undefined
+                }
+                seed={`review-${a.slug}`}
+                tone="coral"
+              />
               {a.demo ? (
                 <div className="mt-3">
                   <EvidenceCard demo aiGenerated />
@@ -59,9 +62,7 @@ export default async function ReviewsPage() {
           ))}
         </ul>
       ) : (
-        <p className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
-          暂无已发布的评测文章
-        </p>
+        <EmptyState title="暂无已发布的评测文章" />
       )}
     </div>
   )
