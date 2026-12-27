@@ -56,4 +56,22 @@ describe('前沿数据编辑部设计 token', () => {
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5)
     }
   })
+
+  it('所有正文前景色在浅色表面上均满足 WCAG AA（≥ 4.5:1）', () => {
+    const foregrounds = [
+      ...Object.entries(extend.colors.brand),
+      ...Object.entries(extend.colors.ink).filter(([name]) => name !== 'inverse'),
+    ]
+    const backgrounds = Object.entries(extend.colors.surface)
+      .filter(([name]) => name !== 'border')
+
+    for (const [fgName, fg] of foregrounds) {
+      for (const [bgName, bg] of backgrounds) {
+        expect(
+          contrast(fg, bg),
+          `${fgName} (${fg}) on surface.${bgName} (${bg})`,
+        ).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  })
 })

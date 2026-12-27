@@ -10,7 +10,7 @@ export default {
           inkDeep: '#071326',
           indigo: '#3B5BDB',
           teal: '#0B7285',
-          amber: '#B45309',
+          amber: '#9A4608',
           coral: '#C2410C',
         },
         surface: {
@@ -48,7 +48,7 @@ export default {
         'editorial-hero':
           'radial-gradient(circle at 82% 18%, rgba(59, 91, 219, 0.45), transparent 42%), radial-gradient(circle at 12% 88%, rgba(11, 114, 133, 0.35), transparent 46%), linear-gradient(135deg, #0B1B33 0%, #071326 100%)',
         'editorial-glow':
-          'linear-gradient(90deg, rgba(59, 91, 219, 0.12), rgba(11, 114, 133, 0.10), rgba(180, 83, 9, 0.08))',
+          'linear-gradient(90deg, rgba(59, 91, 219, 0.12), rgba(11, 114, 133, 0.10), rgba(154, 70, 8, 0.08))',
       },
     },
   },
