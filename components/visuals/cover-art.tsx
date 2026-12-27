@@ -1,4 +1,5 @@
 import type { JSX } from 'react'
+import tailwindConfig from '../../tailwind.config'
 
 export type CoverTone = 'indigo' | 'teal' | 'amber' | 'coral' | 'ink'
 
@@ -11,12 +12,14 @@ export interface CoverArtProps {
 
 const TONES: readonly CoverTone[] = ['indigo', 'teal', 'amber', 'coral', 'ink']
 
+const { brand, ink } = tailwindConfig.theme.extend.colors
+
 const PALETTE: Record<CoverTone, readonly [string, string, string]> = {
-  indigo: ['#0B1B33', '#3B5BDB', '#91A7FF'],
-  teal: ['#0B2B3A', '#0B7285', '#66D9E8'],
-  amber: ['#2A1B0B', '#B45309', '#FCC419'],
-  coral: ['#2B140E', '#C2410C', '#FFA94D'],
-  ink: ['#071326', '#2B4570', '#748FFC'],
+  indigo: [brand.inkDeep, brand.indigo, ink.inverse],
+  teal: [brand.inkDeep, brand.teal, ink.inverse],
+  amber: [brand.inkDeep, brand.amber, ink.inverse],
+  coral: [brand.inkDeep, brand.coral, ink.inverse],
+  ink: [brand.inkDeep, brand.ink, ink.inverse],
 }
 
 /** 确定性 FNV-1a 哈希：同一 seed 始终得到相同几何构图与渐变色。 */
@@ -48,7 +51,7 @@ export function CoverArt({ seed, tone, label, className = '' }: CoverArtProps): 
       aria-label={accessibleLabel}
       viewBox="0 0 640 360"
       preserveAspectRatio="xMidYMid slice"
-      className={`block h-full w-full ${className}`}
+      className={`block h-full w-full rounded-card ${className}`}
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">

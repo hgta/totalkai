@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { CoverArt, coverToneForIndex } from '@/components/visuals/cover-art'
@@ -34,5 +36,12 @@ describe('CoverArt 本地 SVG 封面', () => {
     expect(coverToneForIndex(0)).toBe('indigo')
     expect(coverToneForIndex(2)).toBe('amber')
     expect(coverToneForIndex(5)).toBe('indigo')
+  })
+
+  it('色值仅来自 tailwind.config.ts，且使用 rounded-card 圆角', () => {
+    const sourcePath = fileURLToPath(new URL('../../components/visuals/cover-art.tsx', import.meta.url))
+    expect(readFileSync(sourcePath, 'utf8')).not.toMatch(/#[0-9a-fA-F]{6}\b/)
+    const html = renderToStaticMarkup(<CoverArt seed="wiki-1" tone="amber" />)
+    expect(html).toContain('rounded-card')
   })
 })
