@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { getCurrentUser } from '@/lib/community-auth'
+import { getCurrentUser, type CommunityUserView } from '@/lib/community-auth'
 import './globals.css'
 
 const siteUrl = process.env.SITE_URL ?? 'https://totalk.ai'
@@ -24,7 +24,13 @@ export const metadata: Metadata = {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const user = await getCurrentUser()
+  let user: CommunityUserView | null = null
+  try {
+    user = await getCurrentUser()
+  } catch (error) {
+    // 仅兜底会话读取异常，避免数据库故障时所有匿名页面整体 500；其它渲染错误照常抛出。
+    console.error('读取社区登录态失败，降级为匿名访问', error)
+  }
   return (
     <html lang="zh-CN">
       <body className="flex min-h-screen flex-col">

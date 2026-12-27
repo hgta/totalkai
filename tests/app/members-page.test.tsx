@@ -43,6 +43,23 @@ describe('/members/[username] 个人主页', () => {
     expect(html).not.toContain('scrypt$')
   })
 
+  it('注册日期按 Asia/Shanghai 输出，东八区凌晨不偏移到 UTC 前一天', async () => {
+    // UTC 2026-12-26 17:30 = 北京时间 2026-12-27 01:30
+    mock.user = { ...USER, createdAt: Date.UTC(2026, 11, 26, 17, 30) }
+    const earlyMorningHtml = renderToStaticMarkup(
+      await MemberProfilePage({ params: Promise.resolve({ username: 'alice_01' }) }),
+    )
+    expect(earlyMorningHtml).toContain('2026-12-27')
+    expect(earlyMorningHtml).not.toContain('2026-12-26')
+
+    // UTC 2026-12-27 16:30 = 北京时间 2026-12-28 00:30
+    mock.user = { ...USER, createdAt: Date.UTC(2026, 11, 27, 16, 30) }
+    const nextDayHtml = renderToStaticMarkup(
+      await MemberProfilePage({ params: Promise.resolve({ username: 'alice_01' }) }),
+    )
+    expect(nextDayHtml).toContain('2026-12-28')
+  })
+
   it('generateMetadata 使用昵称，未知用户返回不存在标题', async () => {
     const meta = await generateMetadata({ params: Promise.resolve({ username: 'alice_01' }) }) as Metadata
     expect(meta.title).toContain('爱丽丝')

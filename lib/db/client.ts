@@ -10,6 +10,7 @@ function createClient() {
   mkdirSync(dirname(DATABASE_PATH), { recursive: true })
   const sqlite = new Database(DATABASE_PATH)
   sqlite.pragma('journal_mode = WAL')
+  sqlite.pragma('foreign_keys = ON')
   return drizzle(sqlite, { schema })
 }
 

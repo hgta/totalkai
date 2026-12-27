@@ -16,8 +16,18 @@ interface MemberPageProps {
   params: Promise<{ username: string }>
 }
 
+const REGISTER_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
+/** 按站点时区（Asia/Shanghai）输出 YYYY-MM-DD，避免东八区凌晨按 UTC 偏移到前一天。 */
 function formatRegisterDate(createdAt: number): string {
-  return new Date(createdAt).toISOString().slice(0, 10)
+  const parts = REGISTER_DATE_FORMATTER.formatToParts(new Date(createdAt))
+  const valueOf = (type: 'year' | 'month' | 'day') => parts.find((part) => part.type === type)?.value ?? ''
+  return `${valueOf('year')}-${valueOf('month')}-${valueOf('day')}`
 }
 
 export async function generateMetadata({ params }: MemberPageProps): Promise<Metadata> {

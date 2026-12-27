@@ -28,8 +28,8 @@ const registerSchema = z.object({
   password: passwordSchema,
 })
 const loginSchema = z.object({
-  account: z.string().trim().toLowerCase().min(1, '请输入账号'),
-  password: z.string().min(1, '请输入密码'),
+  account: z.string().trim().toLowerCase().min(1, '请输入账号').max(EMAIL_MAX_LENGTH, '账号不超过 254 个字符'),
+  password: z.string().min(1, '请输入密码').max(PASSWORD_MAX_LENGTH, '密码不超过 128 位'),
 })
 
 export type RegisterInput = z.infer<typeof registerSchema>
@@ -71,8 +71,11 @@ export function parseLoginInput(raw: { account?: unknown; password?: unknown }):
 
 export { bioSchema }
 
+export const LOGIN_FAILURES_MAX_KEYS = 5000
+
 /**
  * 登录失败限流：进程内 Map，按「客户端标识 + 规范化账号」记录最近失败时间戳。
+ * 每次读写时惰性清理窗口外条目，并在 key 数超出上限时淘汰最旧条目，避免随机客户端标识造成内存无界增长。
  * 限制：仅适用于单实例部署；多实例部署时须替换为共享存储（如 SQLite/Redis）。
  */
 const LOGIN_FAILURES = new Map<string, number[]>()
@@ -81,14 +84,46 @@ export function loginAttemptKey(clientId: string, account: string): string {
   return `${clientId}::${account.trim().toLowerCase()}`
 }
 
-function recentFailures(key: string, now: number): number[] {
-  const hits = (LOGIN_FAILURES.get(key) ?? []).filter((t) => now - t < LOGIN_WINDOW_MS)
-  if (hits.length === 0) {
-    LOGIN_FAILURES.delete(key)
-  } else {
-    LOGIN_FAILURES.set(key, hits)
+/** 清扫所有已完全过期的 key；最新一次失败仍在窗口内时整组保留，单 key 的旧时间戳在读取该 key 时再裁剪。 */
+function pruneExpiredFailures(now: number): void {
+  for (const [key, hits] of LOGIN_FAILURES) {
+    const latest = hits[hits.length - 1]
+    if (latest !== undefined && now - latest < LOGIN_WINDOW_MS) {
+      continue
+    }
+    const fresh = hits.filter((t) => now - t < LOGIN_WINDOW_MS)
+    if (fresh.length === 0) {
+      LOGIN_FAILURES.delete(key)
+    } else {
+      LOGIN_FAILURES.set(key, fresh)
+    }
   }
-  return hits
+}
+
+function trimFailures(key: string, hits: number[], now: number): number[] {
+  const fresh = hits.filter((t) => now - t < LOGIN_WINDOW_MS)
+  if (fresh.length === 0) {
+    LOGIN_FAILURES.delete(key)
+  } else if (fresh.length !== hits.length) {
+    LOGIN_FAILURES.set(key, fresh)
+  }
+  return fresh
+}
+
+function recentFailures(key: string, now: number): number[] {
+  pruneExpiredFailures(now)
+  return trimFailures(key, LOGIN_FAILURES.get(key) ?? [], now)
+}
+
+/** 超出 key 上限时按 Map 插入顺序淘汰最旧条目。 */
+function evictOverflow(): void {
+  while (LOGIN_FAILURES.size > LOGIN_FAILURES_MAX_KEYS) {
+    const oldest = LOGIN_FAILURES.keys().next().value
+    if (oldest === undefined) {
+      break
+    }
+    LOGIN_FAILURES.delete(oldest)
+  }
 }
 
 export function isLoginRateLimited(key: string, now: number = Date.now()): boolean {
@@ -99,10 +134,21 @@ export function recordLoginFailure(key: string, now: number = Date.now()): void 
   const hits = recentFailures(key, now)
   hits.push(now)
   LOGIN_FAILURES.set(key, hits)
+  evictOverflow()
 }
 
 export function clearLoginFailures(key: string): void {
   LOGIN_FAILURES.delete(key)
+}
+
+/** 仅供测试读取指定 key 在当前窗口内的失败次数。 */
+export function getLoginFailureCountForTests(key: string, now: number = Date.now()): number {
+  return recentFailures(key, now).length
+}
+
+/** 仅供测试读取当前限流表 key 数量。 */
+export function getLoginFailuresSizeForTests(): number {
+  return LOGIN_FAILURES.size
 }
 
 export function resetLoginFailuresForTests(): void {

@@ -53,7 +53,7 @@ export function RegisterForm({ action, initialState }: RegisterFormProps) {
             {pending ? '提交中…' : '创建账号'}
           </button>
         </form>
-        <p className="mt-6 text-body-sm text-ink-secondary">已有账号？<Link href="/login" className="font-medium text-brand-indigo focus-ring">去登录</Link></p>
+        <p className="mt-6 text-body-sm text-ink-secondary">已有账号？<Link href="/login" className="inline-flex min-h-11 items-center font-medium text-brand-indigo focus-ring">去登录</Link></p>
       </section>
     </div>
   )
