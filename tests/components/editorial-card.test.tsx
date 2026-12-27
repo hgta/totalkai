@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { EditorialCard } from '@/components/content/editorial-card'
@@ -29,5 +31,21 @@ describe('EditorialCard 图文卡片', () => {
       <EditorialCard href="/reviews/a" title="A" category="文章" seed="a" />,
     )
     expect(html.match(/<p /g)).toBeNull()
+  })
+
+  it('分类色带颜色仅来自 theme.extend 的 text-ink-inverse，不使用 text-white 或字面色值', () => {
+    const sourcePath = fileURLToPath(new URL('../../components/content/editorial-card.tsx', import.meta.url))
+    const source = readFileSync(sourcePath, 'utf8')
+    expect(source).not.toContain('text-white')
+    expect(source).not.toMatch(/#[0-9a-fA-F]{6}\b/)
+    expect(source).toContain('text-ink-inverse')
+
+    // CoverArt 的 SVG 色值取自 tailwind.config.ts；这里仅检查卡片自身标记。
+    const html = renderToStaticMarkup(
+      <EditorialCard href="/reviews/a" title="A" category="文章" seed="a" />,
+    ).replace(/<svg[\s\S]*?<\/svg>/g, '')
+    expect(html).not.toContain('text-white')
+    expect(html).not.toMatch(/#[0-9a-fA-F]{6}\b/)
+    expect(html).toContain('text-ink-inverse')
   })
 })

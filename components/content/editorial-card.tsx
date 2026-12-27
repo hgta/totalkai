@@ -33,7 +33,7 @@ export function EditorialCard({
       <div className="relative h-40 w-full overflow-hidden sm:h-44">
         <CoverArt seed={seed} tone={tone} label={`${category}封面：${title}`} />
         <span
-          className={`absolute bottom-0 left-0 inline-flex min-h-8 items-center px-3 text-xs font-semibold text-white ${BAND_TONE[tone]}`}
+          className={`absolute bottom-0 left-0 inline-flex min-h-8 items-center px-3 text-xs font-semibold text-ink-inverse ${BAND_TONE[tone]}`}
         >
           {category}
         </span>
