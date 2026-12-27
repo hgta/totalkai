@@ -10,7 +10,7 @@ isolation: null
 verify_mode: null
 auto_transition: true
 base_ref: 51d581fe81c7eb5d365374497493c4707a95aee6
-design_doc: null
+design_doc: docs/superpowers/specs/2026-12-27-multimodal-evaluation-displays-design.md
 plan: null
 verify_result: pending
 verification_report: null
@@ -18,3 +18,5 @@ branch_status: pending
 created_at: 2026-12-27
 verified_at: null
 archived: false
+handoff_context: openspec/changes/multimodal-evaluation-displays/.comet/handoff/design-context.json
+handoff_hash: 63e048ad9b1090d47e42331c8e9297bc7a731e3ad0696d332d3c1e7aaa40d225

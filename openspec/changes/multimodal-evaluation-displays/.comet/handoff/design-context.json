@@ -1,0 +1,16 @@
+{
+  "change": "multimodal-evaluation-displays",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "63e048ad9b1090d47e42331c8e9297bc7a731e3ad0696d332d3c1e7aaa40d225",
+  "files": [
+    { "path": "openspec/changes/multimodal-evaluation-displays/proposal.md", "sha256": "c7240e46b74edf570a32470936a1a7bd098ae2e742f4f68986033fb05511d0e9" },
+    { "path": "openspec/changes/multimodal-evaluation-displays/design.md", "sha256": "53dfbea00606dcbcd5958fcceb54bc892f1d24b6ff516d3c172573bf63d89479" },
+    { "path": "openspec/changes/multimodal-evaluation-displays/tasks.md", "sha256": "3b77f2c3811984e0d30a8d77b5913c92e27a5fd8c48aae06ce70be94d0b1c5cc" },
+    { "path": "openspec/changes/multimodal-evaluation-displays/specs/assistant-comparison/spec.md", "sha256": "a9ce6f4fe547f102ae4f93083621e5afd322c1aaa307999514059c686ddd027e" },
+    { "path": "openspec/changes/multimodal-evaluation-displays/specs/evaluation-concepts/spec.md", "sha256": "b258429dd9bd100e2e8eb7a1d5d3f3cb3383005803070b5925f1c44745248834" },
+    { "path": "openspec/changes/multimodal-evaluation-displays/specs/multimodal-evaluation-displays/spec.md", "sha256": "d4835eb2070cb00842b937a2568c40a17df5edc8e9bffb5fcdad61c2778b5a78" }
+  ]
+}
