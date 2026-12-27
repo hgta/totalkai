@@ -1120,7 +1120,7 @@ git commit -m "feat(community): 实现社区会话创建、读取、撤销与最
 - Consumes: 无（纯函数，`tone` 取 `tailwind.config.ts` `theme.extend.colors.brand` 既有色名子集）。
 - Produces: `CommunityBadgeTone = 'ink' | 'teal' | 'amber' | 'coral'`、`CommunityBadge { label: string; level: number; tone: CommunityBadgeTone }`、`computeCommunityBadge(contributionCount: number): CommunityBadge`。Task 8 的个人主页固定以 `0` 调用，展示「新成员」。
 
-- [ ] **Step 1: 写失败的徽章边界测试**
+- [x] **Step 1: 写失败的徽章边界测试**
 
 ```ts
 // tests/lib/community-badge.test.ts
@@ -1151,12 +1151,12 @@ describe('徽章档位纯函数', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-badge.test.ts`
 Expected: FAIL（`Cannot find module '@/lib/community-badge'`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/community-badge.ts
@@ -1189,17 +1189,17 @@ export function computeCommunityBadge(contributionCount: number): CommunityBadge
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-badge.test.ts`
 Expected: PASS（2 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/design-tokens.test.ts && npm run typecheck`
 Expected: PASS（徽章 tone 色名均属于既有设计 token；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-badge.ts tests/lib/community-badge.test.ts
