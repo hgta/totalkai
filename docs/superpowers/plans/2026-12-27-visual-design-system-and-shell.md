@@ -2,6 +2,7 @@
 change: visual-design-system-and-shell
 design-doc: docs/superpowers/specs/2026-12-27-visual-design-system-and-shell-design.md
 base-ref: 51d581fe81c7eb5d365374497493c4707a95aee6
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 # 视觉设计系统与全站外壳升级 实施计划
@@ -27,6 +28,7 @@ base-ref: 51d581fe81c7eb5d365374497493c4707a95aee6
 - 保留 `SiteFooter` 4 个权威外链与 `target="_blank" rel="noopener noreferrer"`；`SiteHeader` 的 `NAV_ITEMS` 7 个跳转目标一字不改。
 - 每个 Task 完成后提交一次，commit message 用中文说明设计意图；不修改 `package.json`、POM 或构建配置。
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## File Structure（本次变更）
@@ -60,6 +62,7 @@ base-ref: 51d581fe81c7eb5d365374497493c4707a95aee6
 | `tests/components/empty-state.test.tsx` | 新增：图形示意与引导文案 |
 | `tests/components/editorial-home.test.tsx` | 新增：动态数据带、九维度、图文卡与空态 |
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 1: 设计系统地基（tasks 1.1 + 1.2）
@@ -263,6 +266,7 @@ git add tailwind.config.ts app/globals.css tests/lib/design-tokens.test.ts
 git commit -m "feat(visual): 建立前沿数据编辑部设计 token 与全局样式基线"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 2: 本地确定性 SVG 封面组件（tasks 1.3）
@@ -451,6 +455,7 @@ git add components/visuals/cover-art.tsx tests/components/cover-art.test.tsx
 git commit -m "feat(visual): 新增确定性本地 SVG 封面组件与测试"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 3: 全局吸顶导航（tasks 2.1）
@@ -627,6 +632,7 @@ git add components/site-header.tsx tests/components/site-header.test.tsx
 git commit -m "feat(visual): 升级深墨蓝吸顶导航与当前路由高亮"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 4: 分层页脚与宽屏根布局（tasks 2.2 + 2.3）
@@ -765,6 +771,7 @@ git add components/site-footer.tsx app/layout.tsx tests/components/site-footer.t
 git commit -m "feat(visual): 分层页脚与 max-w-7xl 宽屏响应式主容器"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 5: 图文卡片模板与内容链接映射（tasks 3.2）
@@ -931,6 +938,7 @@ git add components/content/editorial-card.tsx lib/content-href.ts tests/componen
 git commit -m "feat(visual): 新增图文卡片模板与内容路由映射"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 6: 空态与 404 视觉化（tasks 3.3）
@@ -1038,6 +1046,7 @@ git add components/empty-state.tsx app/not-found.tsx tests/components/empty-stat
 git commit -m "feat(visual): 空态与 404 增加本地图形示意与引导"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 7: 首页编辑部版式（tasks 3.1）
@@ -1392,6 +1401,7 @@ git add components/home/editorial-home.tsx app/page.tsx components/content/conce
 git commit -m "feat(visual): 首页升级为品牌 Hero、动态数据概览带与图文内容卡"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 8: 二级页面视觉统一（tasks 3.4）
@@ -1466,6 +1476,7 @@ git add app/wiki/page.tsx app/wiki/wiki-browser.tsx app/assistants/page.tsx app/
 git commit -m "feat(visual): 二级页面与共享卡片套用编辑部设计 token"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Task 9: 全量验证与视觉回归（tasks 4.1 + 4.2）
@@ -1515,6 +1526,7 @@ git status --short
 git commit -m "chore(visual): 完成视觉回归与 1280/375 视口校准"
 ```
 
+archived-with: 2026-12-27-visual-design-system-and-shell
 ---
 
 ## Self-Review（对照 spec 与 delta spec）

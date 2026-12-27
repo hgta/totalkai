@@ -2,6 +2,8 @@
 comet_change: visual-design-system-and-shell
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-27-visual-design-system-and-shell
+status: final
 ---
 
 # 视觉设计系统与全站外壳升级 · 技术设计
