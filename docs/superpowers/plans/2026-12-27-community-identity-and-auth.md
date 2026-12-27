@@ -1221,7 +1221,7 @@ git commit -m "feat(community): 新增四档社区徽章纯函数并预留贡献
 - Consumes: Task 2 `hashPassword` / `verifyPassword`，Task 3 `parseRegisterInput` / `parseLoginInput` / `loginAttemptKey` / `isLoginRateLimited` / `recordLoginFailure` / `clearLoginFailures`，Task 4 `createSession` / `getCurrentUser` / `setCommunitySessionCookie` / `COMMUNITY_SESSION_COOKIE`，Task 1 `communityUsers`。
 - Produces: `CommunityFormState`、`INITIAL_COMMUNITY_FORM_STATE`、`LOGIN_GENERIC_ERROR = '账号或密码错误'`、`registerAction`、`loginAction`、`logoutAction`（`app/(community)/actions.ts`）。Task 7 消费 `logoutAction`；Task 6 页面消费 `registerAction` / `loginAction`。
 
-- [ ] **Step 1: 写失败的 Actions 与表单测试**
+- [x] **Step 1: 写失败的 Actions 与表单测试**
 
 ```ts
 // tests/app/community-actions.test.ts
@@ -1411,12 +1411,12 @@ describe('注册与登录表单可访问性', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/community-actions.test.ts tests/app/community-forms.test.tsx`
 Expected: FAIL（`Cannot find module '@/app/(community)/actions'` 与 `@/app/register/page`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // app/(community)/actions.ts
@@ -1670,17 +1670,17 @@ export default function LoginPage() {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/app/community-actions.test.ts tests/app/community-forms.test.tsx`
 Expected: PASS（5 + 2 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/community-auth.test.ts tests/lib/community-validation.test.ts tests/lib/admin-session.test.ts && npm run typecheck`
 Expected: PASS（核心与管理员鉴权回归全绿；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add "app/(community)/actions.ts" app/register/page.tsx app/login/page.tsx tests/app/community-actions.test.ts tests/app/community-forms.test.tsx
