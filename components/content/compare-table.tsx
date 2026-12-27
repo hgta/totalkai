@@ -1,56 +1,33 @@
-import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
-import type { AssistantProfileView } from '@/lib/queries'
+import Link from 'next/link'
+import { ScoreMatrix } from '@/components/visuals/score-matrix'
+import { SAMPLE_PREVIEW_SERIES } from '@/lib/sample-preview'
+import type { VisualSeries } from '@/lib/visual-data'
 
-/** 横向对比表：2–4 个助手按九维度并排展示，demo 显式标注。 */
-export function CompareTable({
-  assistants,
-  scoresByAssistant,
-  demoFlags,
-}: {
-  assistants: AssistantProfileView[]
-  scoresByAssistant: Record<string, Record<string, number>>
-  demoFlags?: Record<string, boolean>
-}) {
-  const anyDemo = assistants.some((a) => demoFlags?.[a.id])
+export interface CompareTableProps {
+  series: VisualSeries[]
+  preview: boolean
+  guide?: boolean
+}
 
+/** 横向对比表：委托 ScoreMatrix；示例态展示静态示例矩阵与选择引导，不渲染空矩阵。 */
+export function CompareTable({ series, preview, guide = false }: CompareTableProps) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200">
-      {anyDemo ? (
-        <div className="border-b border-slate-200 bg-amber-50 px-4 py-2 text-xs font-medium text-amber-800">
-          演示数据 · 评分不代表真实评测结论
+    <div className="space-y-4">
+      {preview && guide ? (
+        <div className="rounded-card border border-dashed border-surface-border bg-surface-subtle p-6 text-center">
+          <p className="text-body-sm text-ink-secondary">请至少选择 2 个已发布的助手进行对比。</p>
+          <Link
+            href="/assistants"
+            className="mt-4 inline-flex min-h-11 items-center rounded-card bg-brand-ink px-4 text-sm font-medium text-ink-inverse hover:bg-brand-indigo focus-ring"
+          >
+            去选择助手
+          </Link>
         </div>
       ) : null}
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50">
-          <tr>
-            <th scope="col" className="px-4 py-3 text-left font-semibold text-slate-700">
-              评测维度
-            </th>
-            {assistants.map((a) => (
-              <th key={a.id} scope="col" className="px-4 py-3 text-left font-semibold text-slate-700">
-                {a.title}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {EVALUATION_DIMENSIONS.map((dim) => (
-            <tr key={dim.id}>
-              <th scope="row" className="px-4 py-3 text-left font-medium text-slate-700">
-                {dim.name}
-              </th>
-              {assistants.map((a) => {
-                const value = scoresByAssistant[a.id]?.[dim.id]
-                return (
-                  <td key={a.id} className="px-4 py-3 text-slate-800">
-                    {value != null ? value : '—'}
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ScoreMatrix
+        series={preview ? [...SAMPLE_PREVIEW_SERIES] : series}
+        preview={preview}
+      />
     </div>
   )
 }
