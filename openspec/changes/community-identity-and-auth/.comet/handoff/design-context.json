@@ -1,0 +1,15 @@
+{
+  "change": "community-identity-and-auth",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "12b2bb44bdae912fac30eac879ea3d189440884a38fcabd04eba5baaa2854d02",
+  "files": [
+    { "path": "openspec/changes/community-identity-and-auth/proposal.md", "sha256": "125fcb254a764b5463ee46c28b025c284c508360e3d3bef9955bef836a1cd8ea" },
+    { "path": "openspec/changes/community-identity-and-auth/design.md", "sha256": "3316e46ed6f00d6f0c61cdbbfbaa4997016fd092f8e9a004030e1101f15f2852" },
+    { "path": "openspec/changes/community-identity-and-auth/tasks.md", "sha256": "d9076a758d010a24cf66a7ea947a9d34a6b1c5e958c7c254159665aa1cf3c75f" },
+    { "path": "openspec/changes/community-identity-and-auth/specs/community-identity/spec.md", "sha256": "954aefcf9ce75434727a3f7e757ed082013198cd4440d988d241432c74bd2abc" },
+    { "path": "openspec/changes/community-identity-and-auth/specs/site-navigation/spec.md", "sha256": "65c39e38e2aed3c9a781298d0408fcb1489f48fad28dc051112167fce07323c5" }
+  ]
+}
