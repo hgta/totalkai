@@ -80,7 +80,7 @@ base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae
 - Consumes: `EVALUATION_DIMENSIONS`、`DIMENSION_BY_ID`（`@/lib/evaluation-dimensions`）；`tailwind.config.ts` 的 `theme.extend.colors`。
 - Produces: `VisualSeries { label: string; scores: Record<string, number | null> }`、`ScoreBand = 'low' | 'mid' | 'high' | 'excellent'`、`VisualRow { dimId: string; name: string; order: number; values: (number | null)[]; bands: (ScoreBand | null)[]; bestIndices: number[] }`、`VisualData { preview: boolean; series: VisualSeries[]; rows: VisualRow[]; averages: (number | undefined)[] }`、`scoreBand(score: number): ScoreBand`、`buildVisualData(series: VisualSeries[], options: { preview: boolean }): VisualData`、`PREVIEW_LABEL`、`PreviewBadge`、`DimensionRadar({ series, title, preview })`。后续全部任务复用这些签名。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```ts
 // tests/lib/visual-data.test.ts
@@ -205,12 +205,12 @@ describe('DimensionRadar 九维度雷达', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/lib/visual-data.test.ts tests/components/dimension-radar.test.tsx`
 Expected: FAIL，出现 `Failed to resolve import "@/lib/visual-data"` 与 `Failed to resolve import "@/components/visuals/dimension-radar"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/visual-data.ts
@@ -444,12 +444,12 @@ export function DimensionRadar({ series, title, preview }: DimensionRadarProps):
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/lib/visual-data.test.ts tests/components/dimension-radar.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 两个新测试文件全绿；`npm test` 全量绿（基线 20 文件 / 125 项 + 本次新增）；`typecheck`、`lint`、`build` 均退出码 0。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add lib/visual-data.ts components/visuals/preview-badge.tsx components/visuals/dimension-radar.tsx tests/lib/visual-data.test.ts tests/components/dimension-radar.test.tsx
@@ -466,7 +466,7 @@ git commit -m "feat: 新增九维度视图模型、示例预览徽标与 SVG 雷
 - Consumes: `buildVisualData`、`BAND_STYLE`、`VisualSeries`（`@/lib/visual-data`）、`PreviewBadge`（`@/components/visuals/preview-badge`）、`EVALUATION_DIMENSIONS` 顺序。
 - Produces: `ScoreMatrix({ series, preview }: { series: VisualSeries[]; preview: boolean })`，供 Task 8 的 `CompareTable` 与首页/示例预览复用。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/score-matrix.test.tsx
@@ -532,12 +532,12 @@ describe('ScoreMatrix 对比矩阵', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/score-matrix.test.tsx`
 Expected: FAIL，出现 `Failed to resolve import "@/components/visuals/score-matrix"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // components/visuals/score-matrix.tsx
@@ -605,12 +605,12 @@ export function ScoreMatrix({ series, preview }: ScoreMatrixProps): JSX.Element 
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/score-matrix.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add components/visuals/score-matrix.tsx tests/components/score-matrix.test.tsx
@@ -631,7 +631,7 @@ git commit -m "feat: 新增带色阶与最优项标注的响应式对比矩阵"
 - Consumes: `buildVisualData`、`VisualSeries`、`BAND_COLORS`（`@/lib/visual-data`）、`EVALUATION_DIMENSIONS`（`@/lib/evaluation-dimensions`）、`coverToneForIndex`（`@/components/visuals/cover-art`）、`tailwind.config.ts` 色板、`PreviewBadge`。
 - Produces: `RankingCard({ series, preview })`、`DimensionMap()`。后续首页、对比页与方法论页直接引用。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/ranking-card.test.tsx
@@ -706,12 +706,12 @@ describe('DimensionMap 维度关系图谱', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/ranking-card.test.tsx tests/components/dimension-map.test.tsx`
 Expected: FAIL，出现 `Failed to resolve import "@/components/visuals/ranking-card"` 与 `Failed to resolve import "@/components/visuals/dimension-map"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // components/visuals/ranking-card.tsx
@@ -855,12 +855,12 @@ export function DimensionMap(): JSX.Element {
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/ranking-card.test.tsx tests/components/dimension-map.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add components/visuals/ranking-card.tsx components/visuals/dimension-map.tsx tests/components/ranking-card.test.tsx tests/components/dimension-map.test.tsx
@@ -877,7 +877,7 @@ git commit -m "feat: 新增综合分榜单卡与九维度关系图谱"
 - Consumes: `CoverArt`、`coverToneForIndex`、`type CoverTone`（`@/components/visuals/cover-art`）、`EditorialCard` 的类名约定（`relative`、`after:absolute after:inset-0`、`text-ink-inverse`、`bg-surface-card`、`rounded-card`、`border-surface-border`、`shadow-card`）。
 - Produces: `DataStoryCard({ href, title, summary, category, metric, seed, tone })`，供 Task 9 首页「评测洞察」使用，与 `ConceptSection` 约定同源视觉。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/data-story-card.test.tsx
@@ -923,12 +923,12 @@ describe('DataStoryCard 图文数据故事卡', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/data-story-card.test.tsx`
 Expected: FAIL，出现 `Failed to resolve import "@/components/visuals/data-story-card"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // components/visuals/data-story-card.tsx
@@ -990,12 +990,12 @@ export function DataStoryCard({
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/data-story-card.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add components/visuals/data-story-card.tsx tests/components/data-story-card.test.tsx
@@ -1014,7 +1014,7 @@ git commit -m "feat: 新增与概念卡同源的图文数据故事卡"
 - Consumes: `type VisualSeries`（`@/lib/visual-data`，仅类型导入）、`EVALUATION_DIMENSIONS`（纯常量，无数据库依赖）。
 - Produces: `SAMPLE_PREVIEW_SERIES: readonly VisualSeries[]`（3 个中性虚构序列，九维度齐全，0–100 分，覆盖四个色阶；不写入任何内容表，不在 sitemap、官方评分聚合中出现）。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```ts
 // tests/lib/sample-preview.test.ts
@@ -1059,12 +1059,12 @@ describe('示例预览静态常量', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/lib/sample-preview.test.ts`
 Expected: FAIL，出现 `Failed to resolve import "@/lib/sample-preview"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/sample-preview.ts
@@ -1121,12 +1121,12 @@ export const SAMPLE_PREVIEW_SERIES: readonly VisualSeries[] = Object.freeze([
 ])
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/lib/sample-preview.test.ts && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add lib/sample-preview.ts tests/lib/sample-preview.test.ts
@@ -1146,7 +1146,7 @@ git commit -m "feat: 新增与数据库完全隔离的静态示例预览数据"
 - Consumes: `SAMPLE_PREVIEW_SERIES`（`@/lib/sample-preview`）、`DIMENSION_BY_ID`（`@/lib/evaluation-dimensions`）、`PREVIEW_LABEL` 与 `PreviewBadge`（`@/components/visuals/preview-badge`）。
 - Produces: `selectVisualChannel(assistants: ChannelAssistant[], scoresById: Record<string, ChannelScoreRow[]>): VisualChannel`，其中 `VisualChannel { preview: boolean; series: VisualSeries[] }`。`preview === true` 时 `series` 即 `SAMPLE_PREVIEW_SERIES`；`preview === false` 时 `series` 只含非 demo 的已发布助手真实分。**所有调用方必须把 `channel.preview` 显式传给可视化组件以驱动 `PreviewBadge`。**
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```ts
 // tests/lib/visual-channel.test.ts
@@ -1230,12 +1230,12 @@ describe('示例预览徽标与 sitemap 隔离', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/lib/visual-channel.test.ts tests/components/preview-badge.test.tsx`
 Expected: FAIL，出现 `Failed to resolve import "@/lib/visual-channel"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/visual-channel.ts
@@ -1298,12 +1298,12 @@ export function selectVisualChannel(
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/lib/visual-channel.test.ts tests/components/preview-badge.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add lib/visual-channel.ts tests/lib/visual-channel.test.ts tests/components/preview-badge.test.tsx
@@ -1320,7 +1320,7 @@ git commit -m "feat: 新增真实/示例通道选择与示例预览徽标门禁"
 - Consumes: `publishedOnly()` 系列查询函数（`listPublishedContent`、`listAssistantProfiles`、`getAssistantBySlug`、`getScoresForAssistant`、`getAllPublishedContent`）、`selectVisualChannel`、`SEED_ASSISTANTS`、`SEED_REVIEWS`、`EVALUATION_DIMENSIONS`。
 - Produces: `loadPublishedVisualData(db: AppDb): Promise<PublishedVisualData>`，其中 `PublishedVisualData extends VisualChannel { publishedAssistants: AssistantProfileView[]; scoresById: Record<string, AssistantScoreView[]> }`。所有可视化页面统一通过它读取已发布数据，杜绝绕过 `publishedOnly()`；以内存 SQLite 库副本（6 份草稿助手档案 + 54 条 demo 评分 + 3 篇草稿文章）守护「草稿不可见 → 发布 2 个助手后自动切换真实通道」。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```ts
 // tests/lib/draft-isolation.test.ts
@@ -1459,12 +1459,12 @@ describe('草稿助手与 demo 评分严格隔离', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/lib/draft-isolation.test.ts`
 Expected: FAIL，出现 `Failed to resolve import "@/lib/visual-page-data"`。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/visual-page-data.ts
@@ -1492,12 +1492,12 @@ export async function loadPublishedVisualData(db: AppDb): Promise<PublishedVisua
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/lib/draft-isolation.test.ts && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add lib/visual-page-data.ts tests/lib/draft-isolation.test.ts
@@ -1515,7 +1515,7 @@ git commit -m "feat: 统一已发布可视化数据入口并补充草稿隔离�
 - Consumes: `ScoreMatrix`（`@/components/visuals/score-matrix`）、`SAMPLE_PREVIEW_SERIES`（`@/lib/sample-preview`）、`loadPublishedVisualData`（`@/lib/visual-page-data`）、`parseCompareIds`（`@/lib/compare`）、`VisualSeries`（`@/lib/visual-data`）。
 - Produces: `CompareTable({ series, preview, guide }: { series: VisualSeries[]; preview: boolean; guide?: boolean })`；`app/compare/page.tsx` 保留 `parseCompareIds`、截断与忽略提示，不足 2 个有效已发布助手或仅 demo 评分时显示示例矩阵 + `PreviewBadge` + `/assistants` 引导，不再渲染空矩阵。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/compare-table.test.tsx
@@ -1567,12 +1567,12 @@ describe('CompareTable 可视化对比矩阵', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/compare-table.test.tsx`
 Expected: FAIL，出现 `AssertionError: expected '<div class="overflow-x-auto rounded-lg ...'` 不包含 `最优`（旧裸数字表尚未接入 `ScoreMatrix`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // components/content/compare-table.tsx
@@ -1684,12 +1684,12 @@ export default async function ComparePage({
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/compare-table.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add components/content/compare-table.tsx app/compare/page.tsx tests/components/compare-table.test.tsx
@@ -1709,7 +1709,7 @@ git commit -m "feat: 对比页接入可视化矩阵与示例预览引导"
 - Consumes: `DimensionRadar`（`@/components/visuals/dimension-radar`）、`RankingCard`（`@/components/visuals/ranking-card`）、`DataStoryCard`（`@/components/visuals/data-story-card`）、`SAMPLE_PREVIEW_SERIES`（`@/lib/sample-preview`）、`loadPublishedVisualData`（`@/lib/visual-page-data`）、`VisualSeries`（`@/lib/visual-data`）、`contentItemHref`。
 - Produces: `EditorialHome` 新增可选 props `visualSeries?: VisualSeries[]`、`preview?: boolean`（默认 `SAMPLE_PREVIEW_SERIES` 与 `true`，保持既有测试兼容）；`app/page.tsx` 显式传入 `preview={visual.preview}` 与 `visualSeries={visual.series}`。插入位置为九维度罗盘之后、`<ConceptSection />` 之前；`3` 张 `DataStoryCard` 来自 `items.slice(0, 3)` 真实已发布内容，无已发布内容时该子区留空或显示图形空态。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/editorial-insight.test.tsx
@@ -1775,12 +1775,12 @@ describe('首页评测洞察主区', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/editorial-insight.test.tsx`
 Expected: FAIL，出现 `AssertionError: expected '...' to contain '评测洞察'`（首页尚未插入该主区）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // app/page.tsx
@@ -1897,12 +1897,12 @@ export function EditorialHome({
       </section>
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/editorial-insight.test.tsx tests/components/editorial-home.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试与既有 `editorial-home.test.tsx` 全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add app/page.tsx components/home/editorial-home.tsx tests/components/editorial-insight.test.tsx
@@ -1920,7 +1920,7 @@ git commit -m "feat: 首页新增评测洞察雷达、榜单与数据故事卡"
 - Consumes: `DimensionMap`（`@/components/visuals/dimension-map`）、`CoverArt`、`coverToneForIndex`（`@/components/visuals/cover-art`）、`CONCEPT_CATEGORIES`、`groupByCategory`（`@/lib/evaluation-concepts`）、`EVALUATION_DIMENSIONS`。
 - Produces: 方法论页在口径列表前展示 `DimensionMap`，保留 `CriteriaCard` 与 `ConceptSection` 的具体口径与顺序；`ConceptSection` 升级为与 `DataStoryCard` 同源的封面、分类色带与整卡热区，且保持 `tests/components/concept-section.test.tsx` 全部断言（分组/顺序/名称/摘要/`href` / `relative` / `after:absolute after:inset-0` / `focus-ring`）。OpenSpec `evaluation-concepts` delta 的「数据故事卡与概念卡同源」场景在 base-ref 已存在，本任务负责实现。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/methodology-visual.test.tsx
@@ -1974,12 +1974,12 @@ describe('方法论维度图谱与概念卡同源图文', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/methodology-visual.test.tsx`
 Expected: FAIL，出现 `AssertionError: expected false to be true` 于方法论页 `<DimensionMap />` 断言，以及概念卡封面/色带断言。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // app/methodology/page.tsx
@@ -2100,12 +2100,12 @@ export function ConceptSection() {
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/methodology-visual.test.tsx tests/components/concept-section.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试与既有 `concept-section.test.tsx` 全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add app/methodology/page.tsx components/content/concept-section.tsx tests/components/methodology-visual.test.tsx
@@ -2126,7 +2126,7 @@ git commit -m "feat: 方法论页新增维度图谱并统一概念卡图文视�
 - Consumes: `loadPublishedVisualData`（`@/lib/visual-page-data`）、`DimensionRadar`（`@/components/visuals/dimension-radar`）、`RankingCard`（`@/components/visuals/ranking-card`）、`scoreBand`、`BAND_STYLE`（`@/lib/visual-data`）、`computeAverageScore`（`@/lib/score-utils`）、`getAssistantBySlug`、`getScoresForAssistant`（`@/lib/queries`）。
 - Produces: 档案库页与详情页复用同一套雷达/榜单版式，发布后无需改版式即可切换真实数据；`ScoreCard`、`EvidenceCard`、`AssistantCard` 全部收敛到编辑部 token，保留 `tests/components/content-cards.test.tsx` 全部断言。
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 ```tsx
 // tests/components/assistants-visual.test.tsx
@@ -2195,12 +2195,12 @@ describe('助手档案可视化与 token 收敛', () => {
 })
 ```
 
-- [ ] **Step 2: 运行失败测试确认红**
+- [x] **Step 2: 运行失败测试确认红**
 
 Run: `npx vitest run tests/components/assistants-visual.test.tsx`
 Expected: FAIL，出现 `AssertionError: expected '...' to contain 'border-surface-border'`（ScoreCard/EvidenceCard 仍是旧 slate 色板）与档案库页断言失败。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // components/content/assistant-card.tsx
@@ -2550,12 +2550,12 @@ export default async function AssistantDetailPage({
 }
 ```
 
-- [ ] **Step 4: 运行失败测试确认绿 + 全量验证**
+- [x] **Step 4: 运行失败测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/assistants-visual.test.tsx tests/components/content-cards.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新测试与既有 `content-cards.test.tsx` 全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add components/content/assistant-card.tsx components/content/score-card.tsx components/content/evidence-card.tsx app/assistants/page.tsx "app/assistants/[slug]/page.tsx" tests/components/assistants-visual.test.tsx
@@ -2572,12 +2572,12 @@ git commit -m "feat: 助手档案页接入雷达与榜单并收敛编辑部 toke
 - Consumes: 全部 5 类组件、`EVALUATION_DIMENSIONS`、`BAND_COLORS`、`SERIES_COLORS`、`tailwind.config.ts`、`SEED_ASSISTANTS`、`SAMPLE_PREVIEW_SERIES`、`publishedOnly()` 系列函数。
 - Produces: 无新增生产代码；统一守护色阶边界、数值等价物、草稿隔离、示例预览标注、九维度顺序、sticky/`overflow-x-auto`、AA token 与整卡热区。
 
-- [ ] **Step 1: 运行失败测试命令确认红（回归文件尚未创建）**
+- [x] **Step 1: 运行失败测试命令确认红（回归文件尚未创建）**
 
 Run: `npx vitest run tests/components/visual-components.test.tsx`
 Expected: FAIL，输出 `No test files found`。
 
-- [ ] **Step 2: 写回归测试**
+- [x] **Step 2: 写回归测试**
 
 ```tsx
 // tests/components/visual-components.test.tsx
@@ -2714,16 +2714,16 @@ describe('可视化组件族综合回归', () => {
   })
 ```
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 本任务为纯回归补充，不新增生产代码；Task 1–11 的实现应使上述断言全绿。若有断言失败，按失败信息在对应组件/页面范围内修正，不绕过或删除断言。
 
-- [ ] **Step 4: 运行测试确认绿 + 全量验证**
+- [x] **Step 4: 运行测试确认绿 + 全量验证**
 
 Run: `npx vitest run tests/components/visual-components.test.tsx tests/lib/queries.test.ts && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 新增与既有测试全绿；全量测试、typecheck、lint、build 全绿。
 
-- [ ] **Step 5: 提交建议（仅文案，不执行）**
+- [x] **Step 5: 提交建议（仅文案，不执行）**
 
 ```bash
 git add tests/components/visual-components.test.tsx tests/lib/queries.test.ts
@@ -2739,12 +2739,12 @@ git commit -m "test: 补全色阶、可访问性、草稿隔离与示例预览�
 - Consumes: `npm test` / `npm run typecheck` / `npm run lint` / `npm run build`、既有 4 条页面路由与组件源码、`tailwind.config.ts`、`base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae`。
 - Produces: 零新增依赖与草稿隔离的静态门禁测试；1280×800 与 375×812 视觉/可访问性复核结论；不执行任何 git commit/push。
 
-- [ ] **Step 1: 运行失败测试命令确认红（门禁文件尚未创建）**
+- [x] **Step 1: 运行失败测试命令确认红（门禁文件尚未创建）**
 
 Run: `npx vitest run tests/components/visual-gates.test.tsx`
 Expected: FAIL，输出 `No test files found`。
 
-- [ ] **Step 2: 写门禁测试**
+- [x] **Step 2: 写门禁测试**
 
 ```tsx
 // tests/components/visual-gates.test.tsx
@@ -2817,7 +2817,7 @@ describe('多模态展示交付门禁', () => {
 })
 ```
 
-- [ ] **Step 3: 全量验证命令与人工视觉复核**
+- [x] **Step 3: 全量验证命令与人工视觉复核**
 
 Run: `npx vitest run tests/components/visual-gates.test.tsx && npm test && npm run typecheck && npm run lint && npm run build`
 Expected: 全部门禁与全量测试绿；`typecheck`、`lint`、`build` 退出码 0；`build` 不依赖数据库（页面均为 `force-dynamic`）。
@@ -2827,7 +2827,7 @@ Expected: 全部门禁与全量测试绿；`typecheck`、`lint`、`build` 退出
 2. 在含 6 份草稿助手档案 + 54 条 demo 评分 + 3 篇草稿文章的库副本上复核首页与 `/compare`：页面仅显示「示例预览 · 非真实评测结论」+ `/about` 链接与 `/assistants` 引导，不出现草稿标题与分数；`/sitemap.xml` 不含示例助手名。
 3. 核对 `git status --short`、`git diff --stat`、`git diff --name-only`：确认没有改动 `.comet.yaml`、`package.json`、`package-lock.json`、`lib/db/schema.ts`、`scripts/seed-data.ts`、数据库文件或前端编译产物（`static/`、`dist/`）。
 
-- [ ] **Step 4: 提交建议（仅文案，不执行）**
+- [x] **Step 4: 提交建议（仅文案，不执行）**
 
 ```bash
 git add tests/components/visual-gates.test.tsx
@@ -2838,11 +2838,11 @@ git commit -m "test: 补充零依赖、草稿隔离与响应式交付门禁并�
 
 ## 自检清单（交付前逐项核对）
 
-- [ ] `openspec/changes/multimodal-evaluation-displays/tasks.md` 13 项任务与 Task 1–13 一一映射（1.1→T1、1.2→T2、1.3→T3、1.4→T4、2.1→T5、2.2→T6、2.3→T7、3.1→T8、3.2→T9、3.3→T10、3.4→T11、4.1→T12、4.2→T13）。
-- [ ] 0–100 分制与 `<60` / `60–74` / `75–89` / `≥90` 色阶在 `lib/visual-data.ts` 单点实现，所有可视化均带数值文本。
-- [ ] `lib/sample-preview.ts` 纯静态冻结常量、无 db 导入；`PreviewBadge` 文案与 `/about` 链接一致；示例位不进入 sitemap。
-- [ ] 查询层只调用 `publishedOnly()` 系列；`selectVisualChannel` 要求「已发布助手 ≥ 2 且存在非 demo 已发布评分」才切真实通道。
-- [ ] 未修改 `.comet.yaml`，未执行 git commit/push，未编写任何实现代码，只产出本计划文件。
+- [x] `openspec/changes/multimodal-evaluation-displays/tasks.md` 13 项任务与 Task 1–13 一一映射（1.1→T1、1.2→T2、1.3→T3、1.4→T4、2.1→T5、2.2→T6、2.3→T7、3.1→T8、3.2→T9、3.3→T10、3.4→T11、4.1→T12、4.2→T13）。
+- [x] 0–100 分制与 `<60` / `60–74` / `75–89` / `≥90` 色阶在 `lib/visual-data.ts` 单点实现，所有可视化均带数值文本。
+- [x] `lib/sample-preview.ts` 纯静态冻结常量、无 db 导入；`PreviewBadge` 文案与 `/about` 链接一致；示例位不进入 sitemap。
+- [x] 查询层只调用 `publishedOnly()` 系列；`selectVisualChannel` 要求「已发布助手 ≥ 2 且存在非 demo 已发布评分」才切真实通道。
+- [x] 未修改 `.comet.yaml`，未执行 git commit/push，未编写任何实现代码，只产出本计划文件。
 
 ## 执行交接
 
