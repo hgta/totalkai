@@ -15,6 +15,22 @@ base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae
 
 **Tech Stack:** Next.js 15.5.28 App Router / React 19 / TypeScript strict / Tailwind CSS 3.4.17 / Vitest 2.1（`renderToStaticMarkup`、`environment: 'node'`）/ npm scripts（`npm test`、`npm run typecheck`、`npm run lint`、`npm run build`）。零新增运行时依赖。
 
+## 任务进度清单
+
+- [x] Task 1: 视图模型、预览徽标与九维度雷达（对应 tasks.md 1.1）
+- [ ] Task 2: 色阶对比矩阵（对应 tasks.md 1.2）
+- [ ] Task 3: 榜单卡片与九维度关系图谱（对应 tasks.md 1.3）
+- [ ] Task 4: 图文数据故事卡（对应 tasks.md 1.4）
+- [ ] Task 5: 静态示例预览数据（对应 tasks.md 2.1）
+- [ ] Task 6: 真实/示例通道选择与徽标门禁（对应 tasks.md 2.2）
+- [ ] Task 7: 草稿隔离数据入口与发布后自动切换回归（对应 tasks.md 2.3）
+- [ ] Task 8: 对比页接入可视化矩阵与示例预览（对应 tasks.md 3.1）
+- [ ] Task 9: 首页「评测洞察」主区与数据故事卡（对应 tasks.md 3.2）
+- [ ] Task 10: 方法论页维度图谱与同源概念卡（对应 tasks.md 3.3）
+- [ ] Task 11: 助手档案页容器与评分卡收敛（对应 tasks.md 3.4）
+- [ ] Task 12: 综合组件与查询回归测试（对应 tasks.md 4.1）
+- [ ] Task 13: 全量验证、门禁与视觉复核（对应 tasks.md 4.2）
+
 ## Global Constraints
 
 - 工作目录：`D:\vip\AI\code\totalkai`；基线提交 `263fda8f288440f4728d6639e4fee05cad1f2dae`；Node ≥ 20，TypeScript strict，禁止 `any`；注释、文档与 commit message 用简体中文。
