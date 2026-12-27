@@ -13,7 +13,7 @@
 ## 3. 首页与通用组件视觉化
 
 - [ ] 3.1 重构 `app/page.tsx`：Hero 主视觉、数据概览带、九维度彩色卡片、精选内容图文卡与审核说明区
-- [ ] 3.2 新增 `components/content/editorial-card.tsx` 图文卡片模板，供首页与二级列表页复用
+- [x] 3.2 新增 `components/content/editorial-card.tsx` 图文卡片模板，供首页与二级列表页复用
 - [ ] 3.3 升级 `components/empty-state.tsx` 与 `app/not-found.tsx`：带图形示意与明确引导
 - [ ] 3.4 二级页面（`/wiki`、`/assistants`、`/reviews`、`/methodology`、`/about`）套用新卡片与容器视觉，不改内容与路由
 

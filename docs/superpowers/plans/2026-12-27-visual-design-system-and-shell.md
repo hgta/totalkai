@@ -778,7 +778,7 @@ git commit -m "feat(visual): 分层页脚与 max-w-7xl 宽屏响应式主容器"
 - Consumes: Task 2 的 `CoverArt` / `CoverTone`；`lib/db/schema.ts` 的 `ContentType`；`app/globals.css` 的 `.focus-ring`。
 - Produces: `export interface EditorialCardProps { href: string; title: string; summary?: string | null; category: string; meta?: string; seed: string; tone?: CoverTone }`；`export function EditorialCard(props: EditorialCardProps)`；`export function contentItemHref(item: { type: ContentType; slug: string }): string`。Task 7 与 Task 8 复用。
 
-- [ ] **Step 1: 写失败的测试**
+- [x] **Step 1: 写失败的测试**
 
 ```tsx
 // tests/components/editorial-card.test.tsx
@@ -831,12 +831,12 @@ describe('contentItemHref 内容路由映射', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/editorial-card.test.tsx tests/lib/content-href.test.ts`
 Expected: FAIL（模块不存在）。
 
-- [ ] **Step 3: 实现 contentItemHref**
+- [x] **Step 3: 实现 contentItemHref**
 
 ```ts
 // lib/content-href.ts
@@ -854,7 +854,7 @@ export function contentItemHref(item: { type: ContentType; slug: string }): stri
 }
 ```
 
-- [ ] **Step 4: 实现 EditorialCard**
+- [x] **Step 4: 实现 EditorialCard**
 
 ```tsx
 // components/content/editorial-card.tsx
@@ -916,12 +916,12 @@ export function EditorialCard({
 }
 ```
 
-- [ ] **Step 5: 运行测试确认通过**
+- [x] **Step 5: 运行测试确认通过**
 
 Run: `npm test -- tests/components/editorial-card.test.tsx tests/lib/content-href.test.ts`
 Expected: PASS（2 + 1 = 3 tests）。
 
-- [ ] **Step 6: 全量回归并提交**
+- [x] **Step 6: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（141 项）。
