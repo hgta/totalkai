@@ -16,7 +16,7 @@
 - [x] 3.1 重构 `components/content/compare-table.tsx` 与 `app/compare/page.tsx`，接入可视化矩阵与示例预览
 - [x] 3.2 升级 `app/page.tsx`：基于 32 条已发布 wiki 构建分类图谱、维度可视化与精选图文数据故事卡
 - [x] 3.3 升级 `app/methodology/page.tsx` 与 `components/content/concept-section.tsx`：维度口径图形化呈现，保持与首页同源
-- [ ] 3.4 升级 `app/assistants/page.tsx` 与 `[slug]/page.tsx` 的展示容器，使发布后无需改版式即可显示雷达与榜单
+- [x] 3.4 升级 `app/assistants/page.tsx` 与 `[slug]/page.tsx` 的展示容器，使发布后无需改版式即可显示雷达与榜单
 
 ## 4. 验证与回归
 
