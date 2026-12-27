@@ -6,7 +6,7 @@
 
 ## 2. 全局外壳升级
 
-- [ ] 2.1 重构 `components/site-header.tsx`：深墨蓝吸顶导航、品牌标识、当前位置提示、移动端抽屉菜单
+- [x] 2.1 重构 `components/site-header.tsx`：深墨蓝吸顶导航、品牌标识、当前位置提示、移动端抽屉菜单
 - [ ] 2.2 重构 `components/site-footer.tsx`：分层版式，保留 4 个权威评测站外链与安全属性
 - [ ] 2.3 调整 `app/layout.tsx` 主容器为宽屏响应式栅格，保持 SEO 元数据与 404 语义
 

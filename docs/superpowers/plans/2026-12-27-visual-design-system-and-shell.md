@@ -463,7 +463,7 @@ git commit -m "feat(visual): 新增确定性本地 SVG 封面组件与测试"
 - Consumes: Task 1 的 `brand-ink` / `ink-inverse` / `surface-border` token；`NAV_ITEMS` 7 项保持原样。
 - Produces: `export function SiteHeader()`；吸顶类名 `sticky top-0 z-40`；桌面/移动导航均带 `aria-current="page"` 当前路由高亮；移动端按钮保留 `aria-label="切换导航菜单"` 与 `aria-expanded`。
 
-- [ ] **Step 1: 写失败的导航测试**
+- [x] **Step 1: 写失败的导航测试**
 
 ```tsx
 // tests/components/site-header.test.tsx
@@ -500,12 +500,12 @@ describe('SiteHeader 吸顶品牌导航', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/site-header.test.tsx`
 Expected: FAIL（`sticky top-0 z-40` 与 `aria-current="page"` 缺失）。
 
-- [ ] **Step 3: 重构 SiteHeader**
+- [x] **Step 3: 重构 SiteHeader**
 
 ```tsx
 'use client'
@@ -612,12 +612,12 @@ export function SiteHeader() {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/components/site-header.test.tsx`
 Expected: PASS（3 tests）。
 
-- [ ] **Step 5: 全量回归并提交**
+- [x] **Step 5: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（136 项）。
