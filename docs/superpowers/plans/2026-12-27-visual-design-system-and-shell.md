@@ -1405,12 +1405,12 @@ git commit -m "feat(visual): 首页升级为品牌 Hero、动态数据概览带�
 - Consumes: Task 1 token；Task 5 `EditorialCard`；Task 6 `EmptyState`；Task 7 `CONCEPT_BAND` 色带思路。
 - Produces: 二级页面统一页头容器 `rounded-panel border border-surface-border bg-surface-card p-6 sm:p-8`，无路由、metadata、查询条件与可见文案变化。
 
-- [ ] **Step 1: 先跑既有组件测试建立基线**
+- [x] **Step 1: 先跑既有组件测试建立基线**
 
 Run: `npm test -- tests/components/content-cards.test.tsx tests/components/concept-section.test.tsx tests/lib/wiki-filters.test.ts`
 Expected: PASS（9 + 4 + 全部筛选测试）。
 
-- [ ] **Step 2: 统一 5 个二级页面的页头与空态**
+- [x] **Step 2: 统一 5 个二级页面的页头与空态**
 
 对下列文件只替换外壳类名与空态容器，保留 `metadata`、`dynamic = 'force-dynamic'`、`searchParams`、数据读取与 try/catch 降级：
 
@@ -1444,19 +1444,19 @@ Expected: PASS（9 + 4 + 全部筛选测试）。
 - `app/methodology/page.tsx`：同样页头；序号徽标 `bg-slate-800 text-white` 改为 `bg-brand-ink text-white`，`<ol>` 容器加 `space-y-4`。
 - `app/about/page.tsx`：同样页头与 `Section` 标题/正文 token；「演示数据声明」提示框保留 `border-amber-200 bg-amber-50 text-amber-900` 与全部原文（该警示语义优先于色板统一）。
 
-- [ ] **Step 3: 升级共享内容卡片与筛选控件**
+- [x] **Step 3: 升级共享内容卡片与筛选控件**
 
 - `components/content/criteria-card.tsx`：容器改为 `rounded-card border border-surface-border bg-surface-card p-5 shadow-card`，标题 `text-ink-primary`，小标签 `text-brand-ink`，正文 `text-ink-secondary`；`name` / `criteria` / `evidence` 文案与 `EvaluationDimension` 解构签名不变。
 - `components/content/wiki-list-item.tsx`：容器加 `rounded-card border-surface-border bg-surface-card shadow-card transition-shadow hover:shadow-lift`；标签 `bg-surface-subtle text-ink-secondary`；标题 `text-ink-primary`、摘要 `text-ink-secondary`；保留 `href={`/wiki/${entry.slug}`}`、`line-clamp-2` 与全部标签文本。
 - `components/content/assistant-card.tsx`：容器同 `wiki-list-item`；评分徽标 `bg-slate-800 text-white` 改为 `bg-brand-ink text-white`；厂商/摘要改 `text-ink-muted` / `text-ink-secondary`；`href={`/assistants/${profile.slug}`}` 与 `averageScore` 展示不变。
 - `app/wiki/wiki-browser.tsx`：选中态 `bg-slate-800 text-white` 改为 `bg-brand-ink text-white`，未选中态 `border-surface-border bg-surface-card text-ink-secondary hover:bg-surface-subtle`；`<select>` 改为 `border-surface-border bg-surface-card text-ink-primary`；所有按钮补 `min-h-11`；保留 `aria-pressed`、`id="wiki-dimension"`、`WIKI_SCENARIOS` 与 `EVALUATION_DIMENSIONS` 遍历顺序。
 
-- [ ] **Step 4: 运行测试确认语义未破坏**
+- [x] **Step 4: 运行测试确认语义未破坏**
 
 Run: `npm test -- tests/components/content-cards.test.tsx tests/components/concept-section.test.tsx tests/lib/wiki-filters.test.ts`
 Expected: PASS（原有断言全绿，无文案或链接回归）。
 
-- [ ] **Step 5: 全量回归并提交**
+- [x] **Step 5: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（145 项，无新增失败）。
