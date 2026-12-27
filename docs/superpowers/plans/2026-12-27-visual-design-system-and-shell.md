@@ -1052,7 +1052,7 @@ git commit -m "feat(visual): 空态与 404 增加本地图形示意与引导"
 - Consumes: Task 1 token；Task 2 `CoverArt` / `coverToneForIndex`；Task 5 `EditorialCard` / `contentItemHref`；Task 6 `EmptyState`；`lib/evaluation-dimensions.ts` 的 `EVALUATION_DIMENSIONS`（9 项）；`lib/evaluation-concepts.ts` 的 `CONCEPT_CATEGORIES`（4 类）；`lib/db/schema.ts` 的 `ContentItem`。
 - Produces: `export interface EditorialHomeProps { publishedCount: number; items: ContentItem[] }` 与 `export function EditorialHome(props: EditorialHomeProps)`；`app/page.tsx` 保持 `export const dynamic = 'force-dynamic'` 与 `loadContent()` 异常降级 `[]`，传 `publishedCount={items.length}`。
 
-- [ ] **Step 1: 写失败的首页展示层测试**
+- [x] **Step 1: 写失败的首页展示层测试**
 
 ```tsx
 // tests/components/editorial-home.test.tsx
@@ -1108,12 +1108,12 @@ describe('EditorialHome 首页编辑部版式', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/editorial-home.test.tsx`
 Expected: FAIL（模块不存在）。
 
-- [ ] **Step 3: 实现 EditorialHome**
+- [x] **Step 3: 实现 EditorialHome**
 
 ```tsx
 // components/home/editorial-home.tsx
@@ -1298,7 +1298,7 @@ export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
 }
 ```
 
-- [ ] **Step 4: 瘦身 app/page.tsx**
+- [x] **Step 4: 瘦身 app/page.tsx**
 
 ```tsx
 // app/page.tsx
@@ -1324,7 +1324,7 @@ export default async function HomePage() {
 }
 ```
 
-- [ ] **Step 5: 概念区块套用新视觉 token（保留文案、顺序与链接）**
+- [x] **Step 5: 概念区块套用新视觉 token（保留文案、顺序与链接）**
 
 只替换 `components/content/concept-section.tsx` 的标题与卡片类名，不改 `CONCEPT_CATEGORIES` / `groupByCategory()` 遍历顺序、`concept.name` / `concept.summary` / `href={`/wiki/concept-${concept.id}`}`：
 
@@ -1377,12 +1377,12 @@ const CONCEPT_BAND: Record<ReturnType<typeof coverToneForIndex>, string> = {
 }
 ```
 
-- [ ] **Step 6: 运行测试确认通过**
+- [x] **Step 6: 运行测试确认通过**
 
 Run: `npm test -- tests/components/editorial-home.test.tsx tests/components/concept-section.test.tsx`
 Expected: PASS（2 + 4 = 6 tests，既有概念分组/顺序/链接断言全绿）。
 
-- [ ] **Step 7: 全量回归并提交**
+- [x] **Step 7: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（145 项）。
