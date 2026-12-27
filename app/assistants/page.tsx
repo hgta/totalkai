@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import { AssistantCard } from '@/components/content/assistant-card'
 import { EmptyState } from '@/components/empty-state'
+import { DimensionRadar } from '@/components/visuals/dimension-radar'
+import { RankingCard } from '@/components/visuals/ranking-card'
 import { getDb } from '@/lib/db/client'
-import { getScoresForAssistant, listAssistantProfiles } from '@/lib/queries'
 import { computeAverageScore } from '@/lib/score-utils'
+import { SAMPLE_PREVIEW_SERIES } from '@/lib/sample-preview'
+import { loadPublishedVisualData, type PublishedVisualData } from '@/lib/visual-page-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,16 +16,14 @@ export const metadata: Metadata = {
 }
 
 export default async function AssistantsPage() {
-  let profiles: Awaited<ReturnType<typeof listAssistantProfiles>> = []
-  const scoresByProfile = new Map<string, Awaited<ReturnType<typeof getScoresForAssistant>>>()
+  let visual: PublishedVisualData = {
+    preview: true,
+    series: [...SAMPLE_PREVIEW_SERIES],
+    publishedAssistants: [],
+    scoresById: {},
+  }
   try {
-    const db = getDb()
-    profiles = await listAssistantProfiles(db)
-    await Promise.all(
-      profiles.map(async (p) => {
-        scoresByProfile.set(p.id, await getScoresForAssistant(db, p.id))
-      }),
-    )
+    visual = await loadPublishedVisualData(getDb())
   } catch {
     // 数据库不可用降级为空列表
   }
@@ -36,13 +37,18 @@ export default async function AssistantsPage() {
         </p>
       </header>
 
-      {profiles.length > 0 ? (
+      <section className="grid gap-5 lg:grid-cols-2">
+        <DimensionRadar series={visual.series} title="九维度评分雷达" preview={visual.preview} />
+        <RankingCard series={visual.series} preview={visual.preview} />
+      </section>
+
+      {visual.publishedAssistants.length > 0 ? (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {profiles.map((p) => (
+          {visual.publishedAssistants.map((p) => (
             <AssistantCard
               key={p.id}
               profile={p}
-              averageScore={computeAverageScore(scoresByProfile.get(p.id) ?? [])}
+              averageScore={p.demo === true ? undefined : computeAverageScore(visual.scoresById[p.id] ?? [])}
             />
           ))}
         </ul>
