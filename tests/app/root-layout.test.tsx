@@ -18,7 +18,10 @@ vi.mock('@/lib/community-auth', () => ({
   },
 }))
 vi.mock('@/app/(community)/actions', () => ({ logoutAction: async () => {} }))
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+vi.mock('next/navigation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('next/navigation')>()
+  return { ...actual, usePathname: () => '/' }
+})
 
 import RootLayout from '@/app/layout'
 
@@ -64,6 +67,21 @@ describe('根布局服务端登录态透传', () => {
       expect(html).toContain('关于页内容')
       expect(consoleError).toHaveBeenCalled()
       expect(consoleError.mock.calls.some((args) => args.includes(error))).toBe(true)
+    } finally {
+      consoleError.mockRestore()
+    }
+  })
+
+  it('Next 控制流异常时原样抛出，不降级匿名也不记录错误', async () => {
+    const error = Object.assign(new Error('Dynamic server usage: Route / used `cookies`'), {
+      digest: 'DYNAMIC_SERVER_USAGE',
+    })
+    mock.error = error
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      await expect(RootLayout({ children: <div>关于页内容</div> })).rejects.toBe(error)
+      expect(mock.calls).toBe(1)
+      expect(consoleError).not.toHaveBeenCalled()
     } finally {
       consoleError.mockRestore()
     }

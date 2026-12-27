@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { unstable_rethrow } from 'next/navigation'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { getCurrentUser, type CommunityUserView } from '@/lib/community-auth'
@@ -28,6 +29,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   try {
     user = await getCurrentUser()
   } catch (error) {
+    // 先原样抛出 Next 控制流异常（动态渲染、redirect、notFound 等），避免被匿名降级吞掉。
+    unstable_rethrow(error)
     // 仅兜底会话读取异常，避免数据库故障时所有匿名页面整体 500；其它渲染错误照常抛出。
     console.error('读取社区登录态失败，降级为匿名访问', error)
   }
