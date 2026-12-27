@@ -3,14 +3,21 @@ import { ConceptSection } from '@/components/content/concept-section'
 import { EditorialCard } from '@/components/content/editorial-card'
 import { EmptyState } from '@/components/empty-state'
 import { CoverArt, coverToneForIndex } from '@/components/visuals/cover-art'
+import { DataStoryCard } from '@/components/visuals/data-story-card'
+import { DimensionRadar } from '@/components/visuals/dimension-radar'
+import { RankingCard } from '@/components/visuals/ranking-card'
 import { CONCEPT_CATEGORIES } from '@/lib/evaluation-concepts'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 import { contentItemHref } from '@/lib/content-href'
 import type { ContentItem } from '@/lib/db/schema'
+import { SAMPLE_PREVIEW_SERIES } from '@/lib/sample-preview'
+import type { VisualSeries } from '@/lib/visual-data'
 
 export interface EditorialHomeProps {
   publishedCount: number
   items: ContentItem[]
+  visualSeries?: VisualSeries[]
+  preview?: boolean
 }
 
 const TYPE_LABEL: Record<ContentItem['type'], string> = {
@@ -27,7 +34,12 @@ const BAND_TONE: Record<ReturnType<typeof coverToneForIndex>, string> = {
   ink: 'bg-brand-ink',
 }
 
-export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
+export function EditorialHome({
+  publishedCount,
+  items,
+  visualSeries = [...SAMPLE_PREVIEW_SERIES],
+  preview = true,
+}: EditorialHomeProps) {
   const stats = [
     { value: EVALUATION_DIMENSIONS.length, label: '评测维度', tone: 'text-brand-indigoLight' },
     { value: publishedCount, label: '已发布词条', tone: 'text-brand-tealLight' },
@@ -119,6 +131,45 @@ export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
             )
           })}
         </ul>
+      </section>
+
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-display font-semibold text-ink-primary">评测洞察</h2>
+            <p className="mt-2 text-body-sm text-ink-secondary">
+              以九维度图形、色阶矩阵与图文数据故事呈现评测结论，数值与色彩并重。
+            </p>
+          </div>
+          <Link href="/compare" className="inline-flex min-h-11 items-center text-sm font-medium text-brand-indigo hover:underline focus-ring">
+            进入横向对比 →
+          </Link>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <DimensionRadar
+            series={visualSeries}
+            title="九维度评分雷达"
+            preview={preview}
+          />
+          <RankingCard series={visualSeries} preview={preview} />
+        </div>
+        {items.length > 0 ? (
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {items.slice(0, 3).map((item, index) => (
+              <li key={item.id}>
+                <DataStoryCard
+                  href={contentItemHref(item)}
+                  title={item.title}
+                  summary={item.summary}
+                  category={TYPE_LABEL[item.type]}
+                  metric="九维度 · 0–100 分"
+                  seed={`story-${item.slug}`}
+                  tone={coverToneForIndex(index)}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </section>
 
       <ConceptSection />
