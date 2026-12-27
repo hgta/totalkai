@@ -1477,27 +1477,27 @@ git commit -m "feat(visual): 二级页面与共享卡片套用编辑部设计 to
 - Consumes: Task 1–8 的全部产出。
 - Produces: 三条验证命令全绿 + 1280px / 375px 视口的人工复核结论。
 
-- [ ] **Step 1: 运行单元测试**
+- [x] **Step 1: 运行单元测试**
 
 Run: `npm test`
 Expected: PASS（28 个测试文件、145 项测试；基线 20 文件 125 项 + 新增 8 文件 20 项，0 failed）。
 
-- [ ] **Step 2: 运行类型检查**
+- [x] **Step 2: 运行类型检查**
 
 Run: `npm run typecheck`
 Expected: PASS（`tsc --noEmit` 退出码 0，无类型错误）。
 
-- [ ] **Step 3: 运行 Lint**
+- [x] **Step 3: 运行 Lint**
 
 Run: `npm run lint`
 Expected: PASS（`next lint` 无 error / warning）。
 
-- [ ] **Step 4: 构建产物验证（可选但推荐）**
+- [x] **Step 4: 构建产物验证（可选但推荐）**
 
 Run: `npm run build`
 Expected: PASS（Next.js 生产构建成功；仅本地/CI 执行，不在服务器执行）。
 
-- [ ] **Step 5: 1280px 与 375px 视口人工复核**
+- [x] **Step 5: 1280px 与 375px 视口人工复核**
 
 Run: `npm run dev`，然后访问 `http://localhost:3000/`、`/wiki`、`/assistants`、`/reviews`、`/methodology`、`/about` 与任一不存在的路径（如 `/not-exist`），在浏览器 DevTools 分别切换 1280×800 与 375×812 视口，逐项核对：
 
@@ -1508,7 +1508,7 @@ Run: `npm run dev`，然后访问 `http://localhost:3000/`、`/wiki`、`/assista
 - 对比度：正文、标签、按钮符合 AA（≥ 4.5:1），交互元素高度 ≥ 44px；观察并记录强调色饱和度与字号尺度，若需微调仅改 `tailwind.config.ts` 色值后重跑 Task 1 对比度测试与 Step 1–3。
 - 无外链图片请求：DevTools Network 面板过滤 `img` 与 `http`，确认页面无外部图片/CDN 请求。
 
-- [ ] **Step 6: 提交验证记录（如有微调）**
+- [x] **Step 6: 提交验证记录（如有微调）**
 
 ```bash
 git status --short

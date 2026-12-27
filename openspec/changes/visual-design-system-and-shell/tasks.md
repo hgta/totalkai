@@ -19,5 +19,5 @@
 
 ## 4. 验证与回归
 
-- [ ] 4.1 运行 `npm test`、`npm run typecheck`、`npm run lint` 并确认无新增失败
-- [ ] 4.2 在 1280px 与 375px 视口截图复核首页、导航与空态，确认无横向溢出、文字对比度达标
+- [x] 4.1 运行 `npm test`、`npm run typecheck`、`npm run lint` 并确认无新增失败
+- [x] 4.2 在 1280px 与 375px 视口截图复核首页、导航与空态，确认无横向溢出、文字对比度达标
