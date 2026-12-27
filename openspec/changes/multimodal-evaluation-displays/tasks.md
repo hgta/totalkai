@@ -2,7 +2,7 @@
 
 - [x] 1.1 新增 `components/visuals/dimension-radar.tsx`：基于 `EVALUATION_DIMENSIONS` 的九维度 SVG 雷达/条形图，含 `<title>` 与数值列表等价物
 - [x] 1.2 新增 `components/visuals/score-matrix.tsx`：带色阶、最优项高亮与数值文本的对比矩阵，移动端首列固定、其余可横向滚动
-- [ ] 1.3 新增 `components/visuals/ranking-card.tsx` 与 `components/visuals/dimension-map.tsx`：榜单卡片与维度关系图谱
+- [x] 1.3 新增 `components/visuals/ranking-card.tsx` 与 `components/visuals/dimension-map.tsx`：榜单卡片与维度关系图谱
 - [ ] 1.4 新增 `components/visuals/data-story-card.tsx`：封面图 + 数据指标 + 摘要的图文叙事卡
 
 ## 2. 示例预览与草稿隔离
