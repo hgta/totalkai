@@ -24,7 +24,7 @@ base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae
 - [x] Task 5: 静态示例预览数据（对应 tasks.md 2.1）
 - [x] Task 6: 真实/示例通道选择与徽标门禁（对应 tasks.md 2.2）
 - [x] Task 7: 草稿隔离数据入口与发布后自动切换回归（对应 tasks.md 2.3）
-- [ ] Task 8: 对比页接入可视化矩阵与示例预览（对应 tasks.md 3.1）
+- [x] Task 8: 对比页接入可视化矩阵与示例预览（对应 tasks.md 3.1）
 - [ ] Task 9: 首页「评测洞察」主区与数据故事卡（对应 tasks.md 3.2）
 - [ ] Task 10: 方法论页维度图谱与同源概念卡（对应 tasks.md 3.3）
 - [ ] Task 11: 助手档案页容器与评分卡收敛（对应 tasks.md 3.4）
