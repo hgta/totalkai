@@ -130,7 +130,7 @@ export async function loginAction(
 
   clearLoginFailures(key)
   await setCommunitySessionCookie(createSession(user.id, { db }))
-  return { status: 'idle' }
+  redirect('/')
 }
 
 /** 每个写操作重新校验会话，删除服务端会话并清除 Cookie。 */

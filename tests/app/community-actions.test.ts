@@ -110,9 +110,12 @@ describe('社区注册/登录/登出 Server Actions', () => {
     expect(blocked.message).toBe(LOGIN_GENERIC_ERROR)
     expect(cookieStore.has(COMMUNITY_SESSION_COOKIE)).toBe(false)
 
-    // 不同客户端不受影响；成功登录清除计数
-    const otherState = await loginAction(INITIAL_COMMUNITY_FORM_STATE, form({ account: 'alice_01', password: VALID.password }))
-    expect(otherState.message).toBeUndefined()
+    // 不同客户端不受影响；成功登录设置会话 Cookie、清除计数并跳转首页
+    const redirectTo = await runRedirect(() =>
+      loginAction(INITIAL_COMMUNITY_FORM_STATE, form({ account: 'alice_01', password: VALID.password })),
+    )
+    expect(redirectTo).toBe('/')
+    expect(cookieStore.has(COMMUNITY_SESSION_COOKIE)).toBe(true)
   })
 
   it('登出删除服务端会话并清除 Cookie，之后读取当前用户为 null', async () => {
