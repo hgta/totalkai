@@ -89,3 +89,47 @@ export const assistantScores = sqliteTable(
     uniqueIndex('assistant_scores_assistant_dim_unique').on(t.assistantId, t.dimId),
   ],
 )
+
+export const COMMUNITY_USER_STATUSES = ['active', 'disabled'] as const
+export type CommunityUserStatus = (typeof COMMUNITY_USER_STATUSES)[number]
+
+/** 社区用户：邮箱与用户名唯一，密码仅存 scrypt 哈希，不参与公开内容查询。 */
+export const communityUsers = sqliteTable(
+  'community_users',
+  {
+    id: text('id').primaryKey(),
+    email: text('email').notNull(),
+    username: text('username').notNull(),
+    nickname: text('nickname').notNull(),
+    passwordHash: text('password_hash').notNull(),
+    avatarSeed: text('avatar_seed').notNull(),
+    bio: text('bio').notNull().default(''),
+    status: text('status').$type<CommunityUserStatus>().notNull().default('active'),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('community_users_email_unique').on(t.email),
+    uniqueIndex('community_users_username_unique').on(t.username),
+  ],
+)
+
+/** 社区会话：只存 token 的 SHA-256 哈希，外键级联删除。 */
+export const communitySessions = sqliteTable(
+  'community_sessions',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => communityUsers.id, { onDelete: 'cascade' }),
+    expiresAt: integer('expires_at').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [
+    index('community_sessions_user_idx').on(t.userId),
+    index('community_sessions_expires_idx').on(t.expiresAt),
+  ],
+)
+
+export type CommunityUserRow = InferSelectModel<typeof communityUsers>
+export type CommunitySessionRow = InferSelectModel<typeof communitySessions>

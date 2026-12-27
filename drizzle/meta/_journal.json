@@ -15,6 +15,13 @@
       "when": 1797117868143,
       "tag": "0001_aspiring_morg",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798377600000,
+      "tag": "0002_community_identity",
+      "breakpoints": true
     }
   ]
 }
