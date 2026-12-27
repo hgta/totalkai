@@ -2007,7 +2007,7 @@ git commit -m "feat(community): 根布局服务端透传登录态并接入全局
 - Consumes: Task 4 `findActiveUserByUsername(username, db?)` → `CommunityUserView | null`，Task 5 `computeCommunityBadge(0)`，既有 `CoverArt`（`components/visuals/cover-art.tsx`）。
 - Produces: `MemberProfilePage` 与 `generateMetadata`（默认导出与命名导出）；公开页面仅展示昵称、`@username`、确定性 `CoverArt`、`bio`、徽章/等级与注册日期。
 
-- [ ] **Step 1: 写失败的个人主页测试**
+- [x] **Step 1: 写失败的个人主页测试**
 
 ```tsx
 // tests/app/members-page.test.tsx
@@ -2072,12 +2072,12 @@ describe('/members/[username] 个人主页', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/members-page.test.tsx`
 Expected: FAIL（`Cannot find module '@/app/members/[username]/page'`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // app/members/[username]/page.tsx
@@ -2144,17 +2144,17 @@ export default async function MemberProfilePage({ params }: MemberPageProps) {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/app/members-page.test.tsx`
 Expected: PASS（3 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/community-badge.test.ts tests/components/cover-art.test.tsx tests/lib/draft-isolation.test.ts && npm run typecheck`
 Expected: PASS（徽章与 `CoverArt` 既有测试全绿；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add "app/members/[username]/page.tsx" tests/app/members-page.test.tsx
