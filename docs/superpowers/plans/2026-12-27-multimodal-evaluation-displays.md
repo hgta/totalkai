@@ -18,7 +18,7 @@ base-ref: 263fda8f288440f4728d6639e4fee05cad1f2dae
 ## 任务进度清单
 
 - [x] Task 1: 视图模型、预览徽标与九维度雷达（对应 tasks.md 1.1）
-- [ ] Task 2: 色阶对比矩阵（对应 tasks.md 1.2）
+- [x] Task 2: 色阶对比矩阵（对应 tasks.md 1.2）
 - [ ] Task 3: 榜单卡片与九维度关系图谱（对应 tasks.md 1.3）
 - [ ] Task 4: 图文数据故事卡（对应 tasks.md 1.4）
 - [ ] Task 5: 静态示例预览数据（对应 tasks.md 2.1）
