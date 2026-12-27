@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { AssistantCard } from '@/components/content/assistant-card'
+import { EmptyState } from '@/components/empty-state'
 import { getDb } from '@/lib/db/client'
 import { getScoresForAssistant, listAssistantProfiles } from '@/lib/queries'
 import { computeAverageScore } from '@/lib/score-utils'
@@ -27,16 +28,16 @@ export default async function AssistantsPage() {
   }
 
   return (
-    <div>
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">助手档案库</h1>
-        <p className="mt-2 text-sm text-slate-600">
+    <div className="space-y-8">
+      <header className="rounded-panel border border-surface-border bg-surface-card p-6 sm:p-8">
+        <h1 className="text-display font-semibold text-ink-primary">助手档案库</h1>
+        <p className="mt-2 text-body-sm text-ink-secondary">
           厂商、入口与能力范围等客观信息，以及基于九维度体系的评分档案。
         </p>
       </header>
 
       {profiles.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profiles.map((p) => (
             <AssistantCard
               key={p.id}
@@ -46,9 +47,7 @@ export default async function AssistantsPage() {
           ))}
         </ul>
       ) : (
-        <p className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
-          暂无已发布的助手档案
-        </p>
+        <EmptyState title="暂无已发布的助手档案" />
       )}
     </div>
   )

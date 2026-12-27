@@ -24,10 +24,10 @@ export default async function WikiPage({
   }
 
   return (
-    <div>
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">评测知识库</h1>
-        <p className="mt-2 text-sm text-slate-600">
+    <div className="space-y-8">
+      <header className="rounded-panel border border-surface-border bg-surface-card p-6 sm:p-8">
+        <h1 className="text-display font-semibold text-ink-primary">评测知识库</h1>
+        <p className="mt-2 text-body-sm text-ink-secondary">
           按评测维度、评测方法、应用场景与指标术语组织的专业知识，聚焦电商导购、购物决策与售后客服。
         </p>
       </header>

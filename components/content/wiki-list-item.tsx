@@ -6,21 +6,21 @@ import { DIMENSION_BY_ID } from '@/lib/evaluation-dimensions'
 export function WikiListItem({ entry }: { entry: WikiEntryView }) {
   const dimName = entry.dimId ? DIMENSION_BY_ID[entry.dimId]?.name : null
   return (
-    <li className="rounded-lg border border-slate-200 p-4 transition-colors hover:border-slate-300">
+    <li className="rounded-card border border-surface-border bg-surface-card p-4 shadow-card transition-shadow hover:shadow-lift">
       <Link href={`/wiki/${entry.slug}`} className="block">
-        <h3 className="text-base font-semibold text-slate-900 hover:underline">{entry.title}</h3>
+        <h3 className="text-base font-semibold text-ink-primary hover:underline">{entry.title}</h3>
         {entry.summary ? (
-          <p className="mt-1 line-clamp-2 text-sm text-slate-600">{entry.summary}</p>
+          <p className="mt-1 line-clamp-2 text-body-sm text-ink-secondary">{entry.summary}</p>
         ) : null}
         <div className="mt-2 flex flex-wrap gap-2 text-xs">
           {entry.scenario ? (
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{entry.scenario}</span>
+            <span className="rounded bg-surface-subtle px-2 py-0.5 text-ink-secondary">{entry.scenario}</span>
           ) : null}
           {dimName ? (
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{dimName}</span>
+            <span className="rounded bg-surface-subtle px-2 py-0.5 text-ink-secondary">{dimName}</span>
           ) : null}
           {entry.method ? (
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{entry.method}</span>
+            <span className="rounded bg-surface-subtle px-2 py-0.5 text-ink-secondary">{entry.method}</span>
           ) : null}
         </div>
       </Link>

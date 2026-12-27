@@ -27,16 +27,16 @@ export function WikiBrowser({
     <div>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <div>
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">应用场景</p>
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-muted">应用场景</p>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setScenario('')}
               aria-pressed={scenario === ''}
-              className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+              className={`min-h-11 rounded-card px-3 py-1.5 text-sm transition-colors ${
                 scenario === ''
-                  ? 'bg-slate-800 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'bg-brand-ink text-ink-inverse'
+                  : 'border border-surface-border bg-surface-card text-ink-secondary hover:bg-surface-subtle'
               }`}
             >
               全部场景
@@ -47,10 +47,10 @@ export function WikiBrowser({
                 type="button"
                 onClick={() => setScenario(s)}
                 aria-pressed={scenario === s}
-                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                className={`min-h-11 rounded-card px-3 py-1.5 text-sm transition-colors ${
                   scenario === s
-                    ? 'bg-slate-800 text-white'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'bg-brand-ink text-ink-inverse'
+                    : 'border border-surface-border bg-surface-card text-ink-secondary hover:bg-surface-subtle'
                 }`}
               >
                 {s}
@@ -59,14 +59,14 @@ export function WikiBrowser({
           </div>
         </div>
         <div>
-          <label htmlFor="wiki-dimension" className="mb-2 block text-xs font-medium uppercase tracking-wide text-slate-500">
+          <label htmlFor="wiki-dimension" className="mb-2 block text-xs font-medium uppercase tracking-wide text-ink-muted">
             评测维度
           </label>
           <select
             id="wiki-dimension"
             value={dimension}
             onChange={(e) => setDimension(e.target.value)}
-            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+            className="min-h-11 rounded-card border border-surface-border bg-surface-card px-3 py-1.5 text-sm text-ink-primary"
           >
             <option value="">全部维度</option>
             {EVALUATION_DIMENSIONS.map((d) => (
@@ -78,7 +78,7 @@ export function WikiBrowser({
         </div>
       </div>
 
-      <p className="mb-3 text-sm text-slate-500">共 {filtered.length} 条词条</p>
+      <p className="mb-3 text-sm text-ink-muted">共 {filtered.length} 条词条</p>
       {filtered.length > 0 ? (
         <ul className="space-y-3">
           {filtered.map((entry) => (
@@ -86,7 +86,7 @@ export function WikiBrowser({
           ))}
         </ul>
       ) : (
-        <p className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+        <p className="rounded-panel border border-dashed border-surface-border p-8 text-center text-body-sm text-ink-muted">
           该筛选条件下暂无词条
         </p>
       )}
