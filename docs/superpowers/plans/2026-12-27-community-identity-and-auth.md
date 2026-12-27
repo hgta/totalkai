@@ -393,7 +393,7 @@ git commit -m "feat(community): 新增社区用户与会话表、0002 迁移及�
 - Consumes: Node 内置 `node:crypto`（`randomBytes`、`scrypt`、`timingSafeEqual`）与 `node:util`（`promisify`）。
 - Produces: `hashPassword(plain: string): Promise<string>` 与 `verifyPassword(plain: string, stored: string): Promise<boolean>`；存储格式 `scrypt$<saltHex>$<hashHex>`（16 字节盐、`N=16384, r=8, p=1, keylen=64`）。Task 6 的注册/登录 Actions 消费这两个函数。
 
-- [ ] **Step 1: 写失败的密码哈希测试**
+- [x] **Step 1: 写失败的密码哈希测试**
 
 ```ts
 // tests/lib/community-password.test.ts
@@ -443,12 +443,12 @@ describe('社区密码 scrypt 哈希', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-password.test.ts`
 Expected: FAIL（`Cannot find module '@/lib/community-password'`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/community-password.ts
@@ -487,17 +487,17 @@ export async function verifyPassword(plain: string, stored: string): Promise<boo
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-password.test.ts`
 Expected: PASS（5 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/admin-session.test.ts && npm run typecheck`
 Expected: PASS（管理员密码校验未受影响；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-password.ts tests/lib/community-password.test.ts
