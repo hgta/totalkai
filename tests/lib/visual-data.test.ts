@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import tailwindConfig from '@/tailwind.config'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
-import { buildVisualData, scoreBand, BAND_COLORS, SERIES_COLORS } from '@/lib/visual-data'
+import { buildVisualData, scoreBand, BAND_COLORS, BAND_STYLE, SERIES_COLORS, visualSeriesKeys } from '@/lib/visual-data'
 import type { VisualSeries } from '@/lib/visual-data'
 
 const ids = EVALUATION_DIMENSIONS.map((d) => d.id)
@@ -51,6 +51,34 @@ describe('视觉数据视图模型', () => {
     const a = series('甲', [60, 80, null, null, null, null, null, null, null])
     const b = series('乙', [null, null, null, null, null, null, null, null, null])
     expect(buildVisualData([a, b], { preview: false }).averages).toEqual([70, undefined])
+  })
+
+  it('BAND_STYLE 四档底色与数值文本对比度均满足 WCAG AA 且与矩阵口径一致', () => {
+    expect(BAND_STYLE.low.bg).toBe('bg-brand-coral/5')
+    const { brand, surface } = tailwindConfig.theme.extend.colors
+    const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+    const luminance = (rgb: number[]) => rgb.map((v) => {
+      const s = v / 255
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    }).reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0)
+    for (const band of ['low', 'mid', 'high', 'excellent'] as const) {
+      const alpha = Number(BAND_STYLE[band].bg.split('/')[1]) / 100
+      const colorName = BAND_STYLE[band].text.replace('text-brand-', '') as keyof typeof brand
+      const fg = channels(brand[colorName])
+      const card = channels(surface.card)
+      const bg = fg.map((v, i) => v * alpha + card[i] * (1 - alpha))
+      const [hi, lo] = [luminance(fg), luminance(bg)].sort((x, y) => y - x)
+      expect((hi + 0.05) / (lo + 0.05), `${band} 对比度`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('序列 key 优先使用 id，重名无 id 时以索引兜底避免重复', () => {
+    expect(visualSeriesKeys([
+      { id: 'a1', label: '同名助手', scores: {} },
+      { id: 'a2', label: '同名助手', scores: {} },
+      { label: '同名助手', scores: {} },
+      { label: '同名助手', scores: {} },
+    ])).toEqual(['a1', 'a2', '同名助手', '同名助手-3'])
   })
 
   it('越界分数归一化为 null，不补零', () => {

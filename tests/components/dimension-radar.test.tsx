@@ -29,6 +29,44 @@ describe('DimensionRadar 九维度雷达', () => {
     )
   })
 
+  it('缺失维度不生成圆心顶点、不跨越缺口连线，且标记未评分轴位', () => {
+    const values: (number | null)[] = [80, null, 90, 70, null, null, null, null, null]
+    const partial: VisualSeries[] = [{
+      label: '缺分甲',
+      scores: Object.fromEntries(ids.map((id, i) => [id, values[i] ?? null])),
+    }]
+    const html = renderToStaticMarkup(
+      <DimensionRadar series={partial} title="缺分雷达" preview={false} />,
+    )
+    const pointAt = (index: number, ratio: number) => {
+      const angle = -Math.PI / 2 + (2 * Math.PI * index) / values.length
+      const round = (n: number) => Math.round(n * 100) / 100
+      return `${round(240 + 145 * ratio * Math.cos(angle))},${round(210 + 145 * ratio * Math.sin(angle))}`
+    }
+
+    const polylines = [...html.matchAll(/<polyline[^>]*points="([^"]+)"/g)].map((m) =>
+      m[1].split(' ').map((p) => p.split(',').map(Number)),
+    )
+    // 有效分连续段仅 2→3，孤立有效点 0 以实心点呈现；绝无跨越缺失维度 1 的连线
+    const expectedSegment = [pointAt(2, 0.9), pointAt(3, 0.7)].join(' ')
+    expect(polylines).toHaveLength(1)
+    expect(polylines[0].map((p) => p.join(','))).toEqual(
+      expectedSegment.split(' ').map((s) => s.split(',').map(Number)).map((p) => p.join(',')),
+    )
+    for (const line of polylines) {
+      for (const [x, y] of line) {
+        expect(Math.hypot(x - 240, y - 210)).toBeGreaterThan(1)
+      }
+    }
+    expect(html).toContain(`cx="${Number(pointAt(0, 0.8).split(',')[0])}"`)
+    // 6 个缺失轴位以空心圆标记，且图例给出「未评分 / 缺失」注记
+    const hollowMarkers = html.match(/<circle[^>]*fill="none"/g) ?? []
+    expect(hollowMarkers).toHaveLength(6)
+    expect(html).toContain('未评分 / 缺失')
+    // 文本等价物仍保留「—」
+    expect(html).toContain('缺分甲 —')
+  })
+
   it('preview=true 时强制显示示例预览徽标并链接 /about', () => {
     const html = renderToStaticMarkup(
       <DimensionRadar series={series} title="示例雷达" preview />,

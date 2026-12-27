@@ -39,16 +39,16 @@ export default async function ComparePage({
   )
   const preview = !parsed.ok || visual.preview || selectedHasDemo
 
-  const selectedLabels = new Set(
+  const selectedIds = new Set(
     parsed.ok
       ? visual.publishedAssistants
           .filter((p) => parsed.ids.includes(p.slug))
-          .map((p) => p.title)
+          .map((p) => p.id)
       : [],
   )
   const series = preview || !parsed.ok
     ? visual.series
-    : visual.series.filter((s) => selectedLabels.has(s.label))
+    : visual.series.filter((s) => s.id != null && selectedIds.has(s.id))
 
   return (
     <div className="space-y-6">

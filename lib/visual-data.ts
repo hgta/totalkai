@@ -2,8 +2,21 @@ import tailwindConfig from '../tailwind.config'
 import { EVALUATION_DIMENSIONS } from './evaluation-dimensions'
 
 export interface VisualSeries {
+  /** 真实通道填已发布助手 id，示例常量留空；用于区分重名助手。 */
+  id?: string
   label: string
   scores: Record<string, number | null>
+}
+
+/** 优先以 id ?? label 作 React key，重名时以索引兜底。 */
+export function visualSeriesKeys(series: VisualSeries[]): string[] {
+  const counts = new Map<string, number>()
+  return series.map((s, i) => {
+    const base = s.id ?? s.label
+    const seen = counts.get(base) ?? 0
+    counts.set(base, seen + 1)
+    return seen === 0 ? base : `${base}-${i}`
+  })
 }
 
 export type ScoreBand = 'low' | 'mid' | 'high' | 'excellent'
@@ -41,7 +54,7 @@ export const BAND_COLORS: Record<ScoreBand, string> = {
 }
 
 export const BAND_STYLE: Record<ScoreBand, { text: string; bg: string }> = {
-  low: { text: 'text-brand-coral', bg: 'bg-brand-coral/10' },
+  low: { text: 'text-brand-coral', bg: 'bg-brand-coral/5' },
   mid: { text: 'text-brand-amber', bg: 'bg-brand-amber/10' },
   high: { text: 'text-brand-indigo', bg: 'bg-brand-indigo/10' },
   excellent: { text: 'text-brand-teal', bg: 'bg-brand-teal/10' },

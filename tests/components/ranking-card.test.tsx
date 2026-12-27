@@ -22,6 +22,21 @@ describe('RankingCard 榜单卡', () => {
     expect(html.indexOf('示例乙')).toBeLessThan(html.indexOf('示例甲'))
   })
 
+  it('两个序列均无有效分时按标签确定性排序，与输入顺序无关', () => {
+    const emptyA: VisualSeries = { label: '甲助手', scores: {} }
+    const emptyB: VisualSeries = { label: '乙助手', scores: {} }
+    const withScore: VisualSeries = { label: '丙助手', scores: { [ids[0]]: 80 } }
+    for (const order of [
+      [emptyA, emptyB, withScore],
+      [emptyB, emptyA, withScore],
+      [withScore, emptyA, emptyB],
+    ]) {
+      const html = renderToStaticMarkup(<RankingCard series={order} preview={false} />)
+      expect(html.indexOf('丙助手')).toBeLessThan(html.indexOf('甲助手'))
+      expect(html.indexOf('甲助手')).toBeLessThan(html.indexOf('乙助手'))
+    }
+  })
+
   it('preview=true 显示示例预览徽标与 /about 链接', () => {
     const html = renderToStaticMarkup(<RankingCard series={series} preview />)
     expect(html).toContain(PREVIEW_LABEL)

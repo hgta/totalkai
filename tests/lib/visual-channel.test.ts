@@ -22,6 +22,12 @@ describe('真实/示例通道选择', () => {
     expect(channel.series[0].scores[dimId]).toBe(82)
   })
 
+  it('真实通道序列携带已发布助手 id，示例序列不携带 id', () => {
+    const channel = selectVisualChannel(published, realScores)
+    expect(channel.series.map((s) => s.id)).toEqual(['a1', 'a2'])
+    expect(SAMPLE_PREVIEW_SERIES.every((s) => s.id == null)).toBe(true)
+  })
+
   it('已发布助手不足 2 个时走示例通道', () => {
     const channel = selectVisualChannel([published[0]], { a1: realScores.a1 })
     expect(channel.preview).toBe(true)

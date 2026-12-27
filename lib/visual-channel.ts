@@ -50,7 +50,7 @@ export function selectVisualChannel(
     for (const row of scoresById[a.id] ?? []) {
       if (validScore(row)) scores[row.dimId!] = Math.round(row.score!)
     }
-    return { label: a.label, scores }
+    return { id: a.id, label: a.label, scores }
   })
 
   return { preview: false, series }

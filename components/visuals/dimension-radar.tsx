@@ -1,6 +1,6 @@
 import type { JSX } from 'react'
 import tailwindConfig from '../../tailwind.config'
-import { buildVisualData, SERIES_COLORS, type VisualSeries } from '@/lib/visual-data'
+import { buildVisualData, SERIES_COLORS, visualSeriesKeys, type VisualSeries } from '@/lib/visual-data'
 import { PreviewBadge } from './preview-badge'
 
 export interface DimensionRadarProps {
@@ -17,13 +17,28 @@ const LABEL_RADIUS = 178
 
 function pointAt(index: number, total: number, ratio: number): [number, number] {
   const angle = -Math.PI / 2 + (2 * Math.PI * index) / total
-  return [CX + RADIUS * ratio * Math.cos(angle), CY + RADIUS * ratio * Math.sin(angle)]
+  const round = (n: number) => Math.round(n * 100) / 100
+  return [round(CX + RADIUS * ratio * Math.cos(angle)), round(CY + RADIUS * ratio * Math.sin(angle))]
+}
+
+/** 将某序列按连续有效维度切分为折线段，缺失维度不生成顶点、不跨缺口连线。 */
+function validRuns(values: (number | null)[]): { index: number; value: number }[][] {
+  const runs: { index: number; value: number }[][] = []
+  for (let i = 0; i < values.length; i++) {
+    const value = values[i]
+    if (value == null) continue
+    const last = runs[runs.length - 1]
+    if (last && last[last.length - 1].index === i - 1) last.push({ index: i, value })
+    else runs.push([{ index: i, value }])
+  }
+  return runs
 }
 
 /** 九维度 SVG 雷达（0–100 归一半径，最多 4 序列叠加），附数值列表等价物。 */
 export function DimensionRadar({ series, title, preview }: DimensionRadarProps): JSX.Element {
   const data = buildVisualData(series, { preview })
   const shown = data.series.slice(0, 4)
+  const keys = visualSeriesKeys(shown)
   const total = data.rows.length
   const desc = data.rows
     .map((row) => `${row.name}：${row.values.map((v, i) => `${shown[i]?.label ?? ''} ${v ?? '—'}`).join('，')}`)
@@ -66,28 +81,49 @@ export function DimensionRadar({ series, title, preview }: DimensionRadarProps):
             )
           })}
           {shown.map((s, si) => {
-            const points = data.rows
-              .map((row, i) => {
-                const v = row.values[si]
-                return pointAt(i, total, v == null ? 0 : v / 100).join(',')
-              })
-              .join(' ')
+            const values = data.rows.map((row) => row.values[si])
+            const color = SERIES_COLORS[si]
             return (
-              <polygon
-                key={s.label}
-                points={points}
-                fill={SERIES_COLORS[si]}
-                fillOpacity="0.16"
-                stroke={SERIES_COLORS[si]}
-                strokeWidth="2.5"
-              />
+              <g key={keys[si]}>
+                {validRuns(values).map((run, ri) =>
+                  run.length === 1 ? (
+                    <circle
+                      key={ri}
+                      cx={pointAt(run[0].index, total, run[0].value / 100)[0]}
+                      cy={pointAt(run[0].index, total, run[0].value / 100)[1]}
+                      r="3"
+                      fill={color}
+                    />
+                  ) : (
+                    <polyline
+                      key={ri}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth="2.5"
+                      points={run.map((p) => pointAt(p.index, total, p.value / 100).join(',')).join(' ')}
+                    />
+                  ),
+                )}
+                {values.flatMap((v, i) => v == null
+                  ? [<circle
+                      key={`missing-${i}`}
+                      cx={pointAt(i, total, 1)[0]}
+                      cy={pointAt(i, total, 1)[1]}
+                      r="4"
+                      fill="none"
+                      stroke={color}
+                      strokeWidth="1.5"
+                      strokeOpacity="0.7"
+                    />]
+                  : [])}
+              </g>
             )
           })}
         </svg>
         <div className="space-y-4">
           <ul className="flex flex-wrap gap-3">
             {shown.map((s, si) => (
-              <li key={s.label} className="inline-flex items-center gap-2 text-xs text-ink-secondary">
+              <li key={keys[si]} className="inline-flex items-center gap-2 text-xs text-ink-secondary">
                 <span
                   className="inline-block h-3 w-3 rounded-pill"
                   style={{ backgroundColor: SERIES_COLORS[si] }}
@@ -95,6 +131,12 @@ export function DimensionRadar({ series, title, preview }: DimensionRadarProps):
                 {s.label}
               </li>
             ))}
+            {shown.some((_, si) => data.rows.some((row) => row.values[si] == null)) ? (
+              <li className="inline-flex items-center gap-2 text-xs text-ink-secondary">
+                <span className="inline-block h-3 w-3 rounded-pill border border-ink-secondary" />
+                未评分 / 缺失
+              </li>
+            ) : null}
           </ul>
           <ul className="divide-y divide-surface-border text-sm">
             {data.rows.map((row) => (

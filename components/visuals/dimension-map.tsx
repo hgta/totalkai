@@ -1,4 +1,5 @@
 import type { JSX } from 'react'
+import Link from 'next/link'
 import tailwindConfig from '../../tailwind.config'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 import { coverToneForIndex, type CoverTone } from './cover-art'
@@ -32,9 +33,14 @@ export function DimensionMap(): JSX.Element {
     <section className="rounded-panel border border-surface-border bg-surface-card p-5 shadow-card">
       <h2 className="text-section font-semibold text-ink-primary">九维度关系图谱</h2>
       <div className="mt-4 grid gap-6 lg:grid-cols-2">
-        <svg role="img" aria-label="九维度关系图谱" viewBox="0 0 600 460" className="w-full">
-          <title>购物助手评测九维度关系图谱</title>
-          <desc>{desc}</desc>
+        <svg
+          role="group"
+          aria-labelledby="dimension-map-title dimension-map-desc"
+          viewBox="0 0 600 460"
+          className="w-full"
+        >
+          <title id="dimension-map-title">购物助手评测九维度关系图谱</title>
+          <desc id="dimension-map-desc">{desc}</desc>
           {EVALUATION_DIMENSIONS.map((dim, i) => {
             const [x, y] = position(i, total)
             const color = TONE_COLOR[coverToneForIndex(i)]
@@ -42,6 +48,7 @@ export function DimensionMap(): JSX.Element {
               <g key={dim.id}>
                 <line x1={CX} y1={CY} x2={x} y2={y} stroke={color} strokeOpacity="0.45" strokeWidth="2" />
                 <a href={`/wiki?dimension=${dim.id}`} aria-label={dim.name}>
+                  <rect x={x - 44} y={y - 44} width="88" height="88" fill="transparent" />
                   <rect x={x - 22} y={y - 22} width="44" height="44" rx="12" fill={color} />
                   <text
                     x={x}
@@ -69,9 +76,9 @@ export function DimensionMap(): JSX.Element {
                 className="h-2.5 w-2.5 shrink-0 rounded-pill"
                 style={{ backgroundColor: TONE_COLOR[coverToneForIndex(i)] }}
               />
-              <a href={`/wiki?dimension=${dim.id}`} className="inline-flex min-h-11 items-center font-medium text-ink-primary hover:text-brand-indigo hover:underline focus-ring">
+              <Link href={`/wiki?dimension=${dim.id}`} className="inline-flex min-h-11 items-center font-medium text-ink-primary hover:text-brand-indigo hover:underline focus-ring">
                 {dim.name}
-              </a>
+              </Link>
             </li>
           ))}
         </ol>

@@ -38,10 +38,13 @@ describe('可视化组件族综合回归', () => {
     )
     const map = renderToStaticMarkup(<DimensionMap />)
     for (const html of [radar, map]) {
-      expect(html).toContain('<title>')
-      expect(html).toContain('<desc>')
-      expect(html).toContain('role="img"')
+      expect(html).toContain('<title')
+      expect(html).toContain('<desc')
     }
+    expect(radar).toContain('role="img"')
+    // 图谱 SVG 含可点击节点，使用 role="group" 避免 role="img" 隐藏子节点语义
+    expect(map).toContain('role="group"')
+    expect(map).toContain('aria-labelledby="dimension-map-title dimension-map-desc"')
     expect(radar).toContain('58')
     expect(radar).toContain('94')
     for (const dim of EVALUATION_DIMENSIONS) {

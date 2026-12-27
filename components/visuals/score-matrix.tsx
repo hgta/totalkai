@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { BAND_STYLE, buildVisualData, type VisualSeries } from '@/lib/visual-data'
+import { BAND_STYLE, buildVisualData, visualSeriesKeys, type VisualSeries } from '@/lib/visual-data'
 import { PreviewBadge } from './preview-badge'
 
 export interface ScoreMatrixProps {
@@ -10,6 +10,7 @@ export interface ScoreMatrixProps {
 /** 语义对比矩阵：色阶分档 + 每行最优文字标记 + 始终输出数值文本。 */
 export function ScoreMatrix({ series, preview }: ScoreMatrixProps): JSX.Element {
   const data = buildVisualData(series, { preview })
+  const keys = visualSeriesKeys(data.series)
 
   return (
     <div className="overflow-x-auto rounded-card border border-surface-border bg-surface-card shadow-card">
@@ -24,8 +25,8 @@ export function ScoreMatrix({ series, preview }: ScoreMatrixProps): JSX.Element 
             <th scope="col" className="sticky left-0 z-10 min-w-[150px] bg-surface-subtle px-4 py-3 text-left font-semibold text-ink-primary">
               评测维度
             </th>
-            {data.series.map((s) => (
-              <th key={s.label} scope="col" className="min-w-[120px] px-4 py-3 text-left font-semibold text-ink-primary">
+            {data.series.map((s, i) => (
+              <th key={keys[i]} scope="col" className="min-w-[120px] px-4 py-3 text-left font-semibold text-ink-primary">
                 {s.label}
               </th>
             ))}
@@ -42,8 +43,8 @@ export function ScoreMatrix({ series, preview }: ScoreMatrixProps): JSX.Element 
                 const best = row.bestIndices.includes(i)
                 return (
                   <td
-                    key={data.series[i].label}
-                    className={`px-4 py-3 ${band === 'low' ? 'bg-brand-coral/5' : band ? BAND_STYLE[band].bg : ''}`}
+                    key={keys[i]}
+                    className={`px-4 py-3 ${band ? BAND_STYLE[band].bg : ''}`}
                   >
                     <span className={`font-semibold ${band ? BAND_STYLE[band].text : 'text-ink-muted'}`}>
                       {value ?? '—'}
