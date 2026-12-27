@@ -640,7 +640,7 @@ git commit -m "feat(visual): 升级深墨蓝吸顶导航与当前路由高亮"
 - Consumes: Task 1 的 `surface-card` / `surface-border` / `ink.*` / `brand.*` token，`lib/authoritative-sites.ts` 的 `AUTHORITATIVE_SITES`（4 项）。
 - Produces: 主容器 `max-w-7xl` + `px-4 sm:px-6 lg:px-8` + `py-8 lg:py-12`，metadata 与 `lang="zh-CN"` 原样保留；页脚 4 个外链 `href`、`target`、`rel` 与文案不变。
 
-- [ ] **Step 1: 写失败的页脚测试**
+- [x] **Step 1: 写失败的页脚测试**
 
 ```tsx
 // tests/components/site-footer.test.tsx
@@ -671,12 +671,12 @@ describe('SiteFooter 分层页脚', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/site-footer.test.tsx`
 Expected: FAIL（`bg-brand-ink` 与 `max-w-7xl` 缺失）。
 
-- [ ] **Step 3: 重构 SiteFooter**
+- [x] **Step 3: 重构 SiteFooter**
 
 ```tsx
 // components/site-footer.tsx
@@ -740,7 +740,7 @@ export function SiteFooter() {
 }
 ```
 
-- [ ] **Step 4: 调整根布局主容器**
+- [x] **Step 4: 调整根布局主容器**
 
 只修改 `app/layout.tsx` 第 30 行 `<main>` 容器， metadata 与 `<html lang="zh-CN">` 原样不动：
 
@@ -750,12 +750,12 @@ export function SiteFooter() {
         </main>
 ```
 
-- [ ] **Step 5: 运行测试确认通过**
+- [x] **Step 5: 运行测试确认通过**
 
 Run: `npm test -- tests/components/site-footer.test.tsx`
 Expected: PASS（2 tests）。
 
-- [ ] **Step 6: 全量回归并提交**
+- [x] **Step 6: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（138 项）。
