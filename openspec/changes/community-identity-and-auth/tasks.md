@@ -1,7 +1,7 @@
 ## 1. 数据模型与迁移
 
-- [ ] 1.1 在 `lib/db/schema.ts` 新增 `community_users` 与 `community_sessions` 表及唯一索引、过期索引
-- [ ] 1.2 确保 `lib/db/migrate.ts` 幂等执行新表迁移，并补充 schema/迁移测试
+- [x] 1.1 在 `lib/db/schema.ts` 新增 `community_users` 与 `community_sessions` 表及唯一索引、过期索引
+- [x] 1.2 确保 `lib/db/migrate.ts` 幂等执行新表迁移，并补充 schema/迁移测试
 
 ## 2. 认证与会话核心
 
