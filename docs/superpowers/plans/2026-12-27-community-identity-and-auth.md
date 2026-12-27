@@ -775,7 +775,7 @@ git commit -m "feat(community): 实现社区字段校验与 15 分钟 5 次登�
 - Consumes: Task 1 的 `communityUsers` / `communitySessions` / `AppDb`、`getDb()`、`next/headers` 的 `cookies()`。
 - Produces: `COMMUNITY_SESSION_COOKIE = 'totalk_community'`、`COMMUNITY_SESSION_MAX_AGE_SECONDS = 604800`、`CommunityUserView`、`CommunityAuthContext`、`hashSessionToken(token)`、`getCommunityCookieOptions()`、`createSession(userId, ctx?)`、`setCommunitySessionCookie(token)`、`clearCommunitySessionCookie()`、`getCurrentUser(ctx?)`、`revokeSession(token, ctx?)`、`findActiveUserByUsername(username, db?)`。Task 6/7/8/9 全部消费这些接口。
 
-- [ ] **Step 1: 写失败的会话核心测试**
+- [x] **Step 1: 写失败的会话核心测试**
 
 ```ts
 // tests/lib/community-auth.test.ts
@@ -928,12 +928,12 @@ describe('社区会话核心', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-auth.test.ts`
 Expected: FAIL（`Cannot find module '@/lib/community-auth'`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/community-auth.ts
@@ -1091,17 +1091,17 @@ export function findActiveUserByUsername(username: string, db: AppDb = getDb()):
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-auth.test.ts`
 Expected: PASS（6 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/db/community-schema.test.ts tests/lib/admin-session.test.ts && npm run typecheck`
 Expected: PASS（`totalk_admin` 校验不受影响；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-auth.ts tests/lib/community-auth.test.ts
