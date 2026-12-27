@@ -1701,7 +1701,7 @@ git commit -m "feat(community): 实现注册登录登出 Server Actions 与 useA
 - Consumes: Task 4 `getCurrentUser()` / `CommunityUserView`，Task 6 `logoutAction()`。
 - Produces: `<SiteHeader user={user} />`（`user: CommunityUserView | null` 为必填属性），根布局服务端读取并透传；桌面与移动端复用同一 `CommunityAuthControls` 渲染登录/注册或昵称链接 + 登出表单。Task 9/10 验证导航与隔离。
 
-- [ ] **Step 1: 写失败的导航与根布局测试**
+- [x] **Step 1: 写失败的导航与根布局测试**
 
 ```tsx
 // tests/app/root-layout.test.tsx
@@ -1781,12 +1781,12 @@ describe('SiteHeader 社区登录态', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/root-layout.test.tsx tests/components/site-header.test.tsx`
 Expected: FAIL（`SiteHeader` 尚不接受 `user` 属性，测试中断言的 `href="/login"` / `href="/members/alice_01"` / `退出登录` 均不出现；`RootLayout` 返回同步 JSX 而非 Promise，`await RootLayout(...)` 后 `renderToStaticMarkup` 收到非 React 元素）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```tsx
 // components/site-header.tsx（完整替换）
@@ -1978,17 +1978,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/app/root-layout.test.tsx tests/components/site-header.test.tsx`
 Expected: PASS（2 + 6 项测试，其中 SiteHeader 原有 4 项与新增 2 项）。
 
-- [ ] **Step 5: 运行相关回归与类型检查**
+- [x] **Step 5: 运行相关回归与类型检查**
 
 Run: `npm test -- tests/components/site-footer.test.tsx tests/lib/community-auth.test.ts && npm run typecheck && npm run lint`
 Expected: PASS（全站既有组件无破坏；`tsc --noEmit` 与 `next lint` 均无 error）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add components/site-header.tsx app/layout.tsx tests/components/site-header.test.tsx tests/app/root-layout.test.tsx

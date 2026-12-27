@@ -12,7 +12,7 @@
 ## 3. 页面与交互
 
 - [x] 3.1 新增 `app/register/page.tsx`、`app/login/page.tsx` 与对应 Server Actions，失败返回统一文案
-- [ ] 3.2 新增退出登录 Server Action 与用户菜单入口，接入 `components/site-header.tsx`（桌面与移动端一致）
+- [x] 3.2 新增退出登录 Server Action 与用户菜单入口，接入 `components/site-header.tsx`（桌面与移动端一致）
 - [ ] 3.3 新增 `app/members/[username]/page.tsx`：昵称、头像标识、徽章/等级展示，不暴露邮箱
 
 ## 4. 权限隔离与验证
