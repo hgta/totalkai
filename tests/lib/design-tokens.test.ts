@@ -19,7 +19,7 @@ function contrast(a: string, b: string): number {
 describe('前沿数据编辑部设计 token', () => {
   it('定义品牌色、表面色与文字色板', () => {
     expect(Object.keys(extend.colors.brand).sort()).toEqual([
-      'amber', 'coral', 'indigo', 'ink', 'inkDeep', 'teal',
+      'amber', 'coral', 'coralLight', 'indigo', 'ink', 'inkDeep', 'teal',
     ])
     expect(Object.keys(extend.colors.surface).sort()).toEqual([
       'border', 'canvas', 'card', 'subtle',
@@ -51,6 +51,7 @@ describe('前沿数据编辑部设计 token', () => {
       [extend.colors.brand.teal, extend.colors.surface.card],
       [extend.colors.brand.amber, extend.colors.surface.card],
       [extend.colors.brand.coral, extend.colors.surface.card],
+      [extend.colors.brand.coralLight, extend.colors.brand.ink],
     ]
     for (const [fg, bg] of pairs) {
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5)
@@ -59,7 +60,7 @@ describe('前沿数据编辑部设计 token', () => {
 
   it('所有正文前景色在浅色表面上均满足 WCAG AA（≥ 4.5:1）', () => {
     const foregrounds = [
-      ...Object.entries(extend.colors.brand),
+      ...Object.entries(extend.colors.brand).filter(([name]) => name !== 'coralLight'),
       ...Object.entries(extend.colors.ink).filter(([name]) => name !== 'inverse'),
     ]
     const backgrounds = Object.entries(extend.colors.surface)

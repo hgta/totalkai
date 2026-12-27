@@ -37,7 +37,7 @@ export function SiteHeader() {
             T
           </span>
           <span>
-            totalk<span className="text-brand-coral">.ai</span>
+            totalk<span className="text-brand-coralLight">.ai</span>
           </span>
         </Link>
 

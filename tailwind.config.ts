@@ -12,6 +12,7 @@ export default {
           teal: '#0B7285',
           amber: '#9A4608',
           coral: '#C2410C',
+          coralLight: '#FFA94D',
         },
         surface: {
           canvas: '#F6F8FC',
