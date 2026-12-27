@@ -944,7 +944,7 @@ git commit -m "feat(visual): 新增图文卡片模板与内容路由映射"
 - Consumes: Task 2 的 `CoverArt`。
 - Produces: `EmptyState({ title, description })` 签名不变；`NotFound` 保留 `404`、`页面不存在，或内容尚未发布。`、`返回首页` 与 `href="/"`。
 
-- [ ] **Step 1: 写失败的空态测试**
+- [x] **Step 1: 写失败的空态测试**
 
 ```tsx
 // tests/components/empty-state.test.tsx
@@ -973,12 +973,12 @@ describe('EmptyState 图形空态', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/empty-state.test.tsx`
 Expected: FAIL（`role="img"` 缺失）。
 
-- [ ] **Step 3: 升级 EmptyState**
+- [x] **Step 3: 升级 EmptyState**
 
 ```tsx
 // components/empty-state.tsx
@@ -997,7 +997,7 @@ export function EmptyState({ title, description }: { title: string; description?
 }
 ```
 
-- [ ] **Step 4: 升级 404 页面**
+- [x] **Step 4: 升级 404 页面**
 
 ```tsx
 // app/not-found.tsx
@@ -1023,12 +1023,12 @@ export default function NotFound() {
 }
 ```
 
-- [ ] **Step 5: 运行测试确认通过**
+- [x] **Step 5: 运行测试确认通过**
 
 Run: `npm test -- tests/components/empty-state.test.tsx`
 Expected: PASS（2 tests）。
 
-- [ ] **Step 6: 全量回归并提交**
+- [x] **Step 6: 全量回归并提交**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS（143 项）。
