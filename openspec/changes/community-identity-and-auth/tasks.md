@@ -7,7 +7,7 @@
 
 - [x] 2.1 新增 `lib/community-password.ts`：Node `crypto.scrypt` 加盐哈希与 `timingSafeEqual` 校验
 - [ ] 2.2 新增 `lib/community-auth.ts`：会话创建/读取/撤销、Cookie 属性（HttpOnly、SameSite=Lax、生产 Secure）与当前用户读取
-- [ ] 2.3 新增 `lib/community-validation.ts`：邮箱/用户名/昵称/密码强度校验与登录失败频率限制
+- [x] 2.3 新增 `lib/community-validation.ts`：邮箱/用户名/昵称/密码强度校验与登录失败频率限制
 
 ## 3. 页面与交互
 

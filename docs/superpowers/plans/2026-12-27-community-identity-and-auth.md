@@ -516,7 +516,7 @@ git commit -m "feat(community): 实现 scrypt 加盐密码哈希与常量时间�
 - Consumes: `zod` 4（`package.json` 既有依赖）。
 - Produces: `EMAIL_MAX_LENGTH`、`BIO_MAX_LENGTH`、`LOGIN_WINDOW_MS`、`LOGIN_MAX_FAILURES`、`LOGIN_GENERIC_ERROR?`（不放这里，统一文案常量放 `app/(community)/actions.ts`）；`RegisterInput`、`LoginInput`、`parseRegisterInput(raw)`、`parseLoginInput(raw)`、`loginAttemptKey(clientId, account)`、`isLoginRateLimited(key, now?)`、`recordLoginFailure(key, now?)`、`clearLoginFailures(key)`、`resetLoginFailuresForTests()`。Task 6 消费全部解析与限流函数。
 
-- [ ] **Step 1: 写失败的校验与限流测试**
+- [x] **Step 1: 写失败的校验与限流测试**
 
 ```ts
 // tests/lib/community-validation.test.ts
@@ -626,12 +626,12 @@ describe('登录失败限流（15 分钟 5 次）', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-validation.test.ts`
 Expected: FAIL（`Cannot find module '@/lib/community-validation'`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/community-validation.ts
@@ -746,17 +746,17 @@ export function resetLoginFailuresForTests(): void {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-validation.test.ts`
 Expected: PASS（10 项测试）。
 
-- [ ] **Step 5: 运行相关回归**
+- [x] **Step 5: 运行相关回归**
 
 Run: `npm test -- tests/lib/admin-session.test.ts && npm run typecheck`
 Expected: PASS（zod 4 既有用法未受影响；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-validation.ts tests/lib/community-validation.test.ts
