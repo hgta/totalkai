@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { getCurrentUser } from '@/lib/community-auth'
 import './globals.css'
 
 const siteUrl = process.env.SITE_URL ?? 'https://totalk.ai'
@@ -22,11 +23,12 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const user = await getCurrentUser()
   return (
     <html lang="zh-CN">
       <body className="flex min-h-screen flex-col">
-        <SiteHeader />
+        <SiteHeader user={user} />
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           {children}
         </main>

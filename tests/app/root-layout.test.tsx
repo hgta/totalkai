@@ -1,0 +1,42 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { CommunityUserView } from '@/lib/community-auth'
+
+const mock = vi.hoisted(() => ({ user: null as CommunityUserView | null, calls: 0 }))
+
+vi.mock('@/lib/community-auth', () => ({
+  getCurrentUser: async () => { mock.calls += 1; return mock.user },
+}))
+vi.mock('@/app/(community)/actions', () => ({ logoutAction: async () => {} }))
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+
+import RootLayout from '@/app/layout'
+
+const USER: CommunityUserView = {
+  id: 'u1', username: 'alice_01', nickname: '爱丽丝',
+  avatarSeed: 'u1', bio: '', createdAt: 1_700_000_000_000,
+}
+
+describe('根布局服务端登录态透传', () => {
+  beforeEach(() => {
+    mock.user = null
+    mock.calls = 0
+  })
+
+  it('匿名访问透传 null 并显示登录/注册入口', async () => {
+    const html = renderToStaticMarkup(await RootLayout({ children: <div>内容</div> }))
+    expect(mock.calls).toBe(1)
+    expect(html).toContain('href="/login"')
+    expect(html).toContain('href="/register"')
+    expect(html).toContain('内容')
+  })
+
+  it('登录后透传当前用户并显示个人主页入口与登出操作', async () => {
+    mock.user = USER
+    const html = renderToStaticMarkup(await RootLayout({ children: <div>内容</div> }))
+    expect(mock.calls).toBe(1)
+    expect(html).toContain('href="/members/alice_01"')
+    expect(html).toContain('爱丽丝')
+    expect(html).toContain('退出登录')
+  })
+})
