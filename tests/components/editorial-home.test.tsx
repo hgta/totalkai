@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { EditorialHome } from '@/components/home/editorial-home'
@@ -46,5 +48,15 @@ describe('EditorialHome 首页编辑部版式', () => {
     expect(html).toContain('评测集构成')
     expect(html).toContain('role="img"')
     expect(html).not.toContain('还没有已发布的内容')
+  })
+
+  it('颜色仅来自 theme.extend 的 ink-inverse 系列，不使用内置白色工具类或字面色值', () => {
+    const sourcePath = fileURLToPath(new URL('../../components/home/editorial-home.tsx', import.meta.url))
+    const source = readFileSync(sourcePath, 'utf8')
+    expect(source).not.toContain('text-white')
+    expect(source).not.toContain('bg-white')
+    expect(source).not.toContain('border-white')
+    expect(source).not.toMatch(/#[0-9a-fA-F]{6}\b/)
+    expect(source).toContain('text-ink-inverse')
   })
 })

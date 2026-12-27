@@ -39,10 +39,10 @@ export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
       <section className="editorial-hero editorial-grid overflow-hidden rounded-panel shadow-hero">
         <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
           <div className="lg:col-span-7">
-            <p className="inline-flex rounded-pill bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-ink-inverse">
+            <p className="inline-flex rounded-pill bg-ink-inverse/10 px-3 py-1 text-xs font-semibold tracking-wide text-ink-inverse">
               前沿数据编辑部 · 中文 AI 购物助手评测
             </p>
-            <h1 className="mt-5 text-hero font-semibold text-white">
+            <h1 className="mt-5 text-hero font-semibold text-ink-inverse">
               中文 AI 购物助手评测平台
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-ink-inverse/90">
@@ -52,23 +52,23 @@ export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/wiki"
-                className="inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-semibold text-white shadow-card hover:bg-brand-teal focus-ring"
+                className="inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-semibold text-ink-inverse shadow-card hover:bg-brand-teal focus-ring"
               >
                 进入评测知识库
               </Link>
               <Link
                 href="/methodology"
-                className="inline-flex min-h-11 items-center rounded-card border border-white/30 px-5 text-sm font-medium text-white hover:bg-white/10 focus-ring"
+                className="inline-flex min-h-11 items-center rounded-card border border-ink-inverse/30 px-5 text-sm font-medium text-ink-inverse hover:bg-ink-inverse/10 focus-ring"
               >
                 查看九维度口径
               </Link>
             </div>
           </div>
-          <div className="h-56 overflow-hidden rounded-card border border-white/20 shadow-hero lg:col-span-5 lg:h-72">
+          <div className="h-56 overflow-hidden rounded-card border border-ink-inverse/20 shadow-hero lg:col-span-5 lg:h-72">
             <CoverArt seed="hero-compass" tone="ink" label="评测罗盘主视觉图形" />
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-px border-t border-white/15 bg-white/10 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px border-t border-ink-inverse/15 bg-ink-inverse/10 sm:grid-cols-3">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-brand-ink px-6 py-5 text-center">
               <p className={`text-display font-semibold ${stat.tone}`}>{stat.value}</p>
@@ -105,7 +105,7 @@ export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
                   <div className={`h-1.5 w-full ${BAND_TONE[tone]}`} />
                   <div className="p-5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-ink text-xs font-semibold text-white">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-ink text-xs font-semibold text-ink-inverse">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <h3 className="text-base font-semibold text-ink-primary">{dimension.name}</h3>
@@ -169,7 +169,7 @@ export function EditorialHome({ publishedCount, items }: EditorialHomeProps) {
         </p>
         <Link
           href="/about"
-          className="mt-4 inline-flex min-h-11 items-center rounded-card bg-brand-ink px-4 text-sm font-medium text-white hover:bg-brand-indigo focus-ring"
+          className="mt-4 inline-flex min-h-11 items-center rounded-card bg-brand-ink px-4 text-sm font-medium text-ink-inverse hover:bg-brand-indigo focus-ring"
         >
           查看数据说明与免责声明
         </Link>
