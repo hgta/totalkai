@@ -2340,7 +2340,7 @@ git commit -m "fix(community): 禁用用户读取时即时清理会话并补齐�
 - Consumes: Task 1–9 的全部产出与本任务实际执行的验证结果。
 - Produces: `npm test` / `npm run typecheck` / `npm run lint` / `npm run build` 全绿证据、1280×800 与 375×812 视口复核记录、上线前数据库备份提示与最终本地提交。
 
-- [ ] **Step 1: 写失败的验证报告完整性测试**
+- [x] **Step 1: 写失败的验证报告完整性测试**
 
 ```ts
 // tests/lib/community-verification.test.ts
@@ -2364,12 +2364,12 @@ describe('社区身份与认证全量验证记录', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-verification.test.ts`
 Expected: FAIL（`ENOENT: no such file or directory, open 'docs/superpowers/reports/2026-12-27-community-identity-and-auth-verify.md'`）。
 
-- [ ] **Step 3: 执行全量验证、视口复核并写出记录报告**
+- [x] **Step 3: 执行全量验证、视口复核并写出记录报告**
 
 Run（逐条执行并记录真实输出，禁止略过任何红项）：
 
@@ -2392,17 +2392,17 @@ Run: `npm run dev` 后在浏览器 DevTools 逐项核对 1280×800 与 375×812�
 
 将真实命令输出摘要与上述复核结果写入 `docs/superpowers/reports/2026-12-27-community-identity-and-auth-verify.md`，并注明「上线前执行 `bash scripts/backup-db.sh` 备份 `data/totalkai.db`」。
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-verification.test.ts`
 Expected: PASS（1 项测试，报告完整）。
 
-- [ ] **Step 5: 运行相关最终回归与工作区核对**
+- [x] **Step 5: 运行相关最终回归与工作区核对**
 
 Run: `npm test && npm run typecheck && git status --short`
 Expected: PASS（全量测试全绿、`tsc --noEmit` 退出码 0；`git status --short` 不含 `lib/admin-session.ts`、`lib/queries.ts`、`app/admin/**`、`scripts/seed-*.ts`、`package.json` 与本计划未涉及的改动）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add tests/lib/community-verification.test.ts docs/superpowers/reports/2026-12-27-community-identity-and-auth-verify.md
@@ -2413,13 +2413,13 @@ git commit -m "test(community): 完成全量验证、响应式复核与上线备
 
 ## Self-Review（对照 Design Doc 与 delta spec）
 
-- [ ] **数据与迁移覆盖**：Design Doc §3 的 `community_users` / `community_sessions` 两张表、唯一/用户/过期索引、`drizzle/0002_community_identity.sql`、`_journal.json` `idx: 2`、`lib/db/migrate.ts` 的 `ensureCommunityTables(db)`、`instrumentation.ts` 启动路径、上线备份提示 → Task 1 + Task 10。
-- [ ] **认证核心覆盖**：§4.1 `scrypt` 加盐与 `timingSafeEqual` → Task 2；§4.2 `totalk_community` Cookie 属性、SHA-256 token、创建/读取/撤销/过期清理/禁用用户 → Task 4；§4.3 邮箱/用户名/昵称/简介/密码强度与 15 分钟 5 次限流、单实例说明 → Task 3。
-- [ ] **页面与交互覆盖**：§5 根布局 `async` + `getCurrentUser()` + `SiteHeader` 透传 → Task 7；`/register`、`/login` 的 `useActionState` 与统一文案 → Task 6；登出 Server Action 与用户菜单 → Task 6 + Task 7；`/members/[username]`、`generateMetadata`、`CoverArt` 与徽章纯函数 → Task 5 + Task 8。
-- [ ] **权限与风险覆盖**：§6 社区账号 ≠ 管理员、`publishedOnly()` 未改、访客只读、全站动态渲染、SQLite WAL 与迁移幂等、无邮箱验证/无 token 漂移 → Task 1、Task 9、Task 10。
-- [ ] **测试策略覆盖**：§7 纯函数、会话、迁移幂等、页面与隔离、全量四条命令与两档视口 → Task 1–10 逐项对应。
-- [ ] **Spec Patch 覆盖**：§8 `design.md` Decision 1/4 与已收敛 Open Questions、`community-identity/spec.md` 四档徽章 Scenario → 基线已落定，Task 9 Step 1 以测试固化。
-- [ ] **tasks.md 覆盖**：1.1/1.2 → Task 1；2.1 → Task 2；2.2 → Task 4；2.3 → Task 3；3.1 → Task 6；3.2 → Task 7；3.3 → Task 8；4.1 → Task 9；4.2 → Task 10（另 Task 5 覆盖徽章纯函数）。
-- [ ] **无占位符**：每个代码步骤给出完整代码与精确命令，无 TBD / TODO /「类似 Task N」；所有 Step 与 Self-Review 勾选框初始为 `- [ ]`。
-- [ ] **类型与命名一致性**：`CommunityUserView`（6 字段）、`CommunityAuthContext`、`createSession` / `getCurrentUser` / `revokeSession` / `findActiveUserByUsername`、`hashPassword` / `verifyPassword`、`parseRegisterInput` / `parseLoginInput` / `loginAttemptKey` / `isLoginRateLimited` / `recordLoginFailure` / `clearLoginFailures`、`computeCommunityBadge`、`CommunityFormState` / `INITIAL_COMMUNITY_FORM_STATE` / `registerAction` / `loginAction` / `logoutAction`、`ensureCommunityTables` 在所有生产者与消费者任务中拼写与签名一致。
-- [ ] **提交约束**：每个 Task 的最后一步均为「本地 git commit（不推送远端）」，无「实施时不执行 git commit」之类与 Comet SDD 冲突的表述。
+- [x] **数据与迁移覆盖**：Design Doc §3 的 `community_users` / `community_sessions` 两张表、唯一/用户/过期索引、`drizzle/0002_community_identity.sql`、`_journal.json` `idx: 2`、`lib/db/migrate.ts` 的 `ensureCommunityTables(db)`、`instrumentation.ts` 启动路径、上线备份提示 → Task 1 + Task 10。
+- [x] **认证核心覆盖**：§4.1 `scrypt` 加盐与 `timingSafeEqual` → Task 2；§4.2 `totalk_community` Cookie 属性、SHA-256 token、创建/读取/撤销/过期清理/禁用用户 → Task 4；§4.3 邮箱/用户名/昵称/简介/密码强度与 15 分钟 5 次限流、单实例说明 → Task 3。
+- [x] **页面与交互覆盖**：§5 根布局 `async` + `getCurrentUser()` + `SiteHeader` 透传 → Task 7；`/register`、`/login` 的 `useActionState` 与统一文案 → Task 6；登出 Server Action 与用户菜单 → Task 6 + Task 7；`/members/[username]`、`generateMetadata`、`CoverArt` 与徽章纯函数 → Task 5 + Task 8。
+- [x] **权限与风险覆盖**：§6 社区账号 ≠ 管理员、`publishedOnly()` 未改、访客只读、全站动态渲染、SQLite WAL 与迁移幂等、无邮箱验证/无 token 漂移 → Task 1、Task 9、Task 10。
+- [x] **测试策略覆盖**：§7 纯函数、会话、迁移幂等、页面与隔离、全量四条命令与两档视口 → Task 1–10 逐项对应。
+- [x] **Spec Patch 覆盖**：§8 `design.md` Decision 1/4 与已收敛 Open Questions、`community-identity/spec.md` 四档徽章 Scenario → 基线已落定，Task 9 Step 1 以测试固化。
+- [x] **tasks.md 覆盖**：1.1/1.2 → Task 1；2.1 → Task 2；2.2 → Task 4；2.3 → Task 3；3.1 → Task 6；3.2 → Task 7；3.3 → Task 8；4.1 → Task 9；4.2 → Task 10（另 Task 5 覆盖徽章纯函数）。
+- [x] **无占位符**：每个代码步骤给出完整代码与精确命令，无 TBD / TODO /「类似 Task N」；所有 Step 与 Self-Review 勾选框初始为 `- [x]`。
+- [x] **类型与命名一致性**：`CommunityUserView`（6 字段）、`CommunityAuthContext`、`createSession` / `getCurrentUser` / `revokeSession` / `findActiveUserByUsername`、`hashPassword` / `verifyPassword`、`parseRegisterInput` / `parseLoginInput` / `loginAttemptKey` / `isLoginRateLimited` / `recordLoginFailure` / `clearLoginFailures`、`computeCommunityBadge`、`CommunityFormState` / `INITIAL_COMMUNITY_FORM_STATE` / `registerAction` / `loginAction` / `logoutAction`、`ensureCommunityTables` 在所有生产者与消费者任务中拼写与签名一致。
+- [x] **提交约束**：每个 Task 的最后一步均为「本地 git commit（不推送远端）」，无「实施时不执行 git commit」之类与 Comet SDD 冲突的表述。

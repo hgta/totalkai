@@ -18,4 +18,4 @@
 ## 4. 权限隔离与验证
 
 - [x] 4.1 验证社区会话与 `/admin` 管理员会话互不授予权限，未登录访客只读公开内容
-- [ ] 4.2 补充密码哈希、会话、注册/登录非法输入与权限隔离测试；运行 `npm test`、`npm run typecheck`、`npm run lint`
+- [x] 4.2 补充密码哈希、会话、注册/登录非法输入与权限隔离测试；运行 `npm test`、`npm run typecheck`、`npm run lint`
