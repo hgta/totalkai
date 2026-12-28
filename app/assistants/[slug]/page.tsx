@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { ScoreCard } from '@/components/content/score-card'
 import { EvidenceCard } from '@/components/content/evidence-card'
 import { DimensionRadar } from '@/components/visuals/dimension-radar'
+import { InteractionSection } from '@/components/community/interaction-section'
+import { getCurrentUser } from '@/lib/community-auth'
 import { getDb } from '@/lib/db/client'
 import { getAssistantBySlug, getScoresForAssistant } from '@/lib/queries'
 
@@ -41,6 +43,7 @@ export default async function AssistantDetailPage({
     notFound()
   }
   if (!profile) notFound()
+  const user = await getCurrentUser()
 
   // 只有已发布且非演示的评分才计入真实评分卡；演示数据留草稿故不会到这里。
   const demo = profile.demo === true
@@ -110,6 +113,15 @@ export default async function AssistantDetailPage({
           />
         </aside>
       </div>
+
+      <InteractionSection
+        targetType="assistant_profile"
+        targetId={profile.id}
+        slug={profile.slug}
+        title={profile.title}
+        summary={profile.summary}
+        user={user}
+      />
     </article>
   )
 }

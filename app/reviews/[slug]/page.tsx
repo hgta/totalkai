@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { EvidenceCard } from '@/components/content/evidence-card'
 import { MarkdownContent } from '@/components/content/markdown-content'
+import { InteractionSection } from '@/components/community/interaction-section'
+import { getCurrentUser } from '@/lib/community-auth'
 import { getDb } from '@/lib/db/client'
 import { DIMENSION_BY_ID } from '@/lib/evaluation-dimensions'
 import { getPublishedBySlug, getReviewBySlug } from '@/lib/queries'
@@ -38,6 +40,7 @@ export default async function ReviewDetailPage({
     notFound()
   }
   if (!article) notFound()
+  const user = await getCurrentUser()
 
   // 关联助手：检查 slug 是否确为已发布档案
   let relatedAssistants: { slug: string; title: string }[] = []
@@ -115,6 +118,15 @@ export default async function ReviewDetailPage({
           ) : null}
         </aside>
       </div>
+
+      <InteractionSection
+        targetType="review_article"
+        targetId={article.id}
+        slug={article.slug}
+        title={article.title}
+        summary={article.summary}
+        user={user}
+      />
     </article>
   )
 }
