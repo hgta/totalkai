@@ -2,8 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CoverArt } from '@/components/visuals/cover-art'
-import { findActiveUserByUsername } from '@/lib/community-auth'
+import { findActiveUserByUsername, getCurrentUser } from '@/lib/community-auth'
 import { computeCommunityBadge, type CommunityBadgeTone } from '@/lib/community-badge'
+import {
+  getCommunityContributionStats,
+  listBookmarksByUser,
+  listFollowsByUser,
+  type CommunityBookmarkView,
+  type CommunityFollowView,
+} from '@/lib/community-queries'
+import { getDb } from '@/lib/db/client'
+import { contentItemHref } from '@/lib/content-href'
 
 const BADGE_TONE_CLASS: Record<CommunityBadgeTone, string> = {
   ink: 'bg-brand-ink text-ink-inverse',
@@ -42,8 +51,24 @@ export default async function MemberProfilePage({ params }: MemberPageProps) {
   if (!user) {
     notFound()
   }
-  // 尚无贡献统计表，固定以 0 展示初始徽章；后续互动变更传入已审核通过的有效贡献数。
-  const badge = computeCommunityBadge(0)
+  const db = getDb()
+  const viewer = await getCurrentUser()
+  const isSelf = viewer?.id === user.id
+  let stats = { commentCount: 0, topicCount: 0, total: 0 }
+  let bookmarks: CommunityBookmarkView[] = []
+  let follows: CommunityFollowView[] = []
+  try {
+    stats = await getCommunityContributionStats(db, user.id)
+    if (isSelf) {
+      ;[bookmarks, follows] = await Promise.all([
+        listBookmarksByUser(db, user.id),
+        listFollowsByUser(db, user.id),
+      ])
+    }
+  } catch {
+    // 数据库不可用时降级为空统计与空列表
+  }
+  const badge = computeCommunityBadge(stats.total)
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -64,8 +89,55 @@ export default async function MemberProfilePage({ params }: MemberPageProps) {
           </div>
           <p className="mt-4 text-body-sm text-ink-secondary">{user.bio || '这位成员还没有填写简介。'}</p>
           <p className="mt-4 text-body-sm text-ink-muted">加入日期：{formatRegisterDate(user.createdAt)}</p>
+          <p className="mt-4 flex flex-wrap gap-4 text-body-sm text-ink-secondary">
+            <span>公开评论 {stats.commentCount}</span>
+            <span>公开话题 {stats.topicCount}</span>
+          </p>
         </div>
       </section>
+
+      {isSelf ? (
+        <>
+          <section className="rounded-panel border border-surface-border bg-surface-card p-6 shadow-card">
+            <h2 className="text-section font-semibold text-ink-primary">我的收藏</h2>
+            {bookmarks.length === 0 ? (
+              <p className="mt-3 text-body-sm text-ink-muted">还没有收藏内容。</p>
+            ) : (
+              <ul className="mt-3 space-y-2">
+                {bookmarks.map((item) => (
+                  <li key={item.contentId}>
+                    <Link
+                      href={contentItemHref(item)}
+                      className="inline-flex min-h-11 items-center text-body-sm font-medium text-brand-indigo focus-ring"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <section className="rounded-panel border border-surface-border bg-surface-card p-6 shadow-card">
+            <h2 className="text-section font-semibold text-ink-primary">我的关注</h2>
+            {follows.length === 0 ? (
+              <p className="mt-3 text-body-sm text-ink-muted">还没有关注目标。</p>
+            ) : (
+              <ul className="mt-3 space-y-2">
+                {follows.map((item) => (
+                  <li key={`${item.targetType}:${item.targetId}`}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center text-body-sm font-medium text-brand-indigo focus-ring"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      ) : null}
     </div>
   )
 }

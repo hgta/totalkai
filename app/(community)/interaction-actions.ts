@@ -2,6 +2,7 @@
 
 import { randomUUID } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { and, eq, isNull } from 'drizzle-orm'
 import { getDb } from '@/lib/db/client'
 import {
@@ -9,7 +10,10 @@ import {
   communityComments,
   communityFollows,
   communityReactions,
+  communityTopics,
+  contentItems,
 } from '@/lib/db/schema'
+import { publishedOnly } from '@/lib/queries'
 import { getCurrentUser } from '@/lib/community-auth'
 import {
   countAssistantFollowers,
@@ -32,6 +36,7 @@ import {
   parseEditCommentInput,
   parseFollowInput,
   parseReactionInput,
+  parseTopicInput,
 } from '@/lib/community-validation'
 import { contentItemHref } from '@/lib/content-href'
 import {
@@ -415,4 +420,109 @@ export async function toggleFollowAction(input: {
   }
   revalidatePath(`/members/${user.username}`)
   return { ok: true, active, count }
+}
+
+export async function createTopicAction(
+  _prev: InteractionFormState,
+  formData: FormData,
+): Promise<InteractionFormState> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { status: 'error', message: LOGIN_REQUIRED_ERROR }
+  }
+  const raw = {
+    kind: String(formData.get('kind') ?? ''),
+    title: String(formData.get('title') ?? ''),
+    body: String(formData.get('body') ?? ''),
+    dimensionId: String(formData.get('dimensionId') ?? ''),
+    relatedContentId: String(formData.get('relatedContentId') ?? ''),
+  }
+  const values = { ...raw }
+  const parsed = parseTopicInput(raw)
+  if (!parsed.success) {
+    return { status: 'error', message: '请检查填写内容', fieldErrors: parsed.fieldErrors, values }
+  }
+  const db = getDb()
+  if (parsed.data.relatedContentId) {
+    const related = await db
+      .select({ id: contentItems.id })
+      .from(contentItems)
+      .where(and(eq(contentItems.id, parsed.data.relatedContentId), publishedOnly()))
+      .limit(1)
+      .all()
+    if (related.length === 0) {
+      return { status: 'error', message: TARGET_UNAVAILABLE_ERROR, values }
+    }
+  }
+  const moderation = checkCommunityContent({
+    kind: 'topic',
+    title: parsed.data.title,
+    body: parsed.data.body,
+  })
+  if (!moderation.ok) {
+    return { status: 'error', message: moderation.reason, values }
+  }
+  if (!consumeCommunityRateLimit('topic', user.id)) {
+    return { status: 'error', message: RATE_LIMITED_ERROR, values }
+  }
+  const id = randomUUID()
+  const now = Date.now()
+  try {
+    db.insert(communityTopics).values({
+      id,
+      userId: user.id,
+      kind: parsed.data.kind,
+      title: parsed.data.title,
+      body: parsed.data.body,
+      dimensionId: parsed.data.dimensionId,
+      relatedContentId: parsed.data.relatedContentId,
+      status: 'in-review',
+      createdAt: now,
+      updatedAt: now,
+    }).run()
+  } catch (error) {
+    console.error('创建话题失败', error)
+    return { status: 'error', message: INTERACTION_GENERIC_ERROR, values }
+  }
+  revalidatePath('/community')
+  revalidatePath('/admin')
+  revalidatePath(`/members/${user.username}`)
+  redirect(`/community/${id}`)
+}
+
+export async function deleteTopicAction(input: {
+  topicId?: unknown
+}): Promise<InteractionToggleResult> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { ok: false, message: LOGIN_REQUIRED_ERROR }
+  }
+  const topicId = typeof input.topicId === 'string' ? input.topicId.trim() : ''
+  if (!topicId || topicId.length > 128) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  const db = getDb()
+  const rows = await db
+    .select()
+    .from(communityTopics)
+    .where(and(eq(communityTopics.id, topicId), eq(communityTopics.userId, user.id)))
+    .limit(1)
+    .all()
+  const topic = rows[0]
+  if (!topic || !canAuthorDeleteCommunityContent(topic.status)) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  try {
+    db.update(communityTopics)
+      .set({ status: 'deleted', updatedAt: Date.now() })
+      .where(and(eq(communityTopics.id, topic.id), eq(communityTopics.userId, user.id)))
+      .run()
+  } catch (error) {
+    console.error('删除话题失败', error)
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  revalidatePath('/community')
+  revalidatePath('/admin')
+  revalidatePath(`/members/${user.username}`)
+  return { ok: true }
 }

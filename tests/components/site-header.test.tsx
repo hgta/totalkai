@@ -65,6 +65,13 @@ describe('SiteHeader 吸顶品牌导航', () => {
     const bg = tailwindConfig.theme.extend.colors.brand.ink
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5)
   })
+
+  it('导航包含社区入口 /community', () => {
+    const html = renderToStaticMarkup(<SiteHeader user={null} />)
+    expect(html).toContain('href="/community"')
+    expect(html).toContain('社区')
+    expect(html).toContain('min-h-11')
+  })
 })
 
 const MEMBER: CommunityUserView = {
