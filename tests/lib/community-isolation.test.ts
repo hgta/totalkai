@@ -100,14 +100,14 @@ describe('社区身份与管理员权限隔离', () => {
   })
 
   it('Spec Patch 已在 design.md 与 community-identity/spec.md 落定', () => {
-    const design = readFileSync('openspec/changes/community-identity-and-auth/design.md', 'utf8')
+    const design = readFileSync('openspec/changes/archive/2026-12-27-community-identity-and-auth/design.md', 'utf8')
     expect(design).toContain('drizzle/0002_*.sql')
     expect(design).toContain('ensureCommunityTables')
     expect(design).toContain('computeCommunityBadge(contributionCount)')
     expect(design).toContain('8–128 字符且同时包含字母与数字')
     expect(design).toContain('15 分钟窗口内')
 
-    const spec = readFileSync('openspec/changes/community-identity-and-auth/specs/community-identity/spec.md', 'utf8')
+    const spec = readFileSync('openspec/changes/archive/2026-12-27-community-identity-and-auth/specs/community-identity/spec.md', 'utf8')
     expect(spec).toContain('徽章档位由贡献数纯函数计算')
     expect(spec).toContain('已审核通过的有效贡献数')
   })
