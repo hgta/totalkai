@@ -5801,7 +5801,7 @@ git commit -m "feat(community): 实现独立众测投票与撤销并在助手页
 ---
 
 ## Task 10: `/admin` 社区评论/话题审核动作与同页分区（task 4.3）
-- [ ] Task 10: `/admin` 社区评论/话题审核动作与同页分区（task 4.3）
+- [x] Task 10: `/admin` 社区评论/话题审核动作与同页分区（task 4.3）
 
 **目标：** 在不改动管理员登录与内容审核状态机的前提下，新增评论/话题审核 Server Actions（鉴权、状态流转校验、`[community-audit]` 结构化日志），并在 `/admin` 同页追加待审/已公开最近 50 条/已隐藏分区与通过/隐藏/恢复按钮。
 
@@ -5817,7 +5817,7 @@ git commit -m "feat(community): 实现独立众测投票与撤销并在助手页
 - Consumes: Task 2 `nextModerationStatus` / `canModerate`，Task 3 `getCommunityCommentById` / `getCommunityTopicById` / `listCommunityCommentsByStatus` / `listCommunityTopicsByStatus` / `CommunityModerationCommentView` / `CommunityModerationTopicView`，`formatCommunityDateTime`；既有 `SESSION_COOKIE`、`verifyAdminAction`、`getEnv().SESSION_SECRET`、`revalidatePath`。
 - Produces: `moderateCommentAction(formData: FormData): Promise<void>`、`moderateTopicAction(formData: FormData): Promise<void>`（表单字段 `id`、`action: 'approve' | 'hide' | 'restore'`）；`/admin` 同页追加「社区评论」「社区话题」两组审核分区。
 
-- [ ] **Step 1: 写失败的审核动作与 `/admin` 分区测试**
+- [x] **Step 1: 写失败的审核动作与 `/admin` 分区测试**
 
 ```ts
 // tests/app/admin-community-actions.test.ts（vi.mock next/headers 的 cookies、next/cache、@/lib/env、@/lib/db/client）
@@ -5890,12 +5890,12 @@ it('/admin 同页含社区评论/话题三态分区与对应操作按钮', () =>
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/admin-community-actions.test.ts tests/app/admin-community-page.test.tsx`
 Expected: FAIL（审核 Actions 与 `/admin` 社区分区未实现）。
 
-- [ ] **Step 3: 最小实现管理员审核 Actions**
+- [x] **Step 3: 最小实现管理员审核 Actions**
 
 ```ts
 // app/admin/(protected)/community-actions.ts
@@ -5969,19 +5969,19 @@ export async function moderateTopicAction(formData: FormData): Promise<void> {
 }
 ```
 
-- [ ] **Step 4: 最小实现 `/admin` 同页社区审核分区**
+- [x] **Step 4: 最小实现 `/admin` 同页社区审核分区**
 
 在 `app/admin/(protected)/page.tsx` 既有「内容审核」区块之后追加两组分区，数据库异常各自降级为空列表：
 - `listCommunityCommentsByStatus(db, 'in-review' | 'published' | 'hidden', 50)` 与 `listCommunityTopicsByStatus(db, ..., 50)`（`published` 取最近 50 条）。
 - 每组使用 `<h2>社区评论 · 待审 / 已公开 / 已隐藏</h2>` 与 `<h2>社区话题 · …</h2>` 标题，列表项显示作者、正文/标题、`formatCommunityDateTime` 与目标链接；按状态渲染 `<form action={moderateCommentAction | moderateTopicAction}>`，hidden 字段 `id` 与 `action`：`in-review` → 通过/隐藏，`published` → 隐藏，`hidden` → 恢复；按钮 `min-h-11` + `focus-ring`。
 - 不改 `app/admin/(protected)/layout.tsx` 与 `actions.ts`，不改 `content_items.status` 流转。
 
-- [ ] **Step 5: 运行测试确认通过**
+- [x] **Step 5: 运行测试确认通过**
 
 Run: `npm test -- tests/app/admin-community-actions.test.ts tests/app/admin-community-page.test.tsx tests/lib/community-isolation.test.ts`
 Expected: PASS（鉴权、流转白名单、审计日志、三态分区与按钮均通过；两个 Cookie 互不通用）。
 
-- [ ] **Step 6: 相关回归与本地提交**
+- [x] **Step 6: 相关回归与本地提交**
 
 Run: `npm run typecheck && npm run lint`
 Expected: 退出码 0、无新增 lint error。
@@ -5992,9 +5992,9 @@ git commit -m "feat(community): 扩展 /admin 社区评论与话题审核分区�
 ```
 
 **Task 10 Self-Review:**
-- [ ] **目标与 tasks.md 对齐**：4.3 覆盖评论与话题的通过/隐藏/恢复、三态队列（待审/已公开最近 50 条/已隐藏）与 `[community-audit]` 结构化日志。
-- [ ] **鉴权与流转**：两个审核 Action 入口均调 `assertAdmin`（`totalk_admin` HMAC），社区会话无效；`nextModerationStatus` 拒绝 `deleted` 与非法流转；`lib/admin-session.ts` 未改。
-- [ ] **视觉与提交**：`/admin` 同页分区、复用既有 token 与 `min-h-11`；最后一步本地 `git commit`（不推送）。
+- [x] **目标与 tasks.md 对齐**：4.3 覆盖评论与话题的通过/隐藏/恢复、三态队列（待审/已公开最近 50 条/已隐藏）与 `[community-audit]` 结构化日志。
+- [x] **鉴权与流转**：两个审核 Action 入口均调 `assertAdmin`（`totalk_admin` HMAC），社区会话无效；`nextModerationStatus` 拒绝 `deleted` 与非法流转；`lib/admin-session.ts` 未改。
+- [x] **视觉与提交**：`/admin` 同页分区、复用既有 token 与 `min-h-11`；最后一步本地 `git commit`（不推送）。
 
 ---
 
