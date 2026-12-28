@@ -22,6 +22,13 @@
       "when": 1798377600000,
       "tag": "0002_community_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798469510841,
+      "tag": "0003_community_interactions",
+      "breakpoints": true
     }
   ]
 }
