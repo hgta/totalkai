@@ -2329,7 +2329,7 @@ git commit -m "feat(community): 实现社区查询层与公开/待审/隐藏过�
 ---
 
 ## Task 4: 评论与楼中回复 Server Actions（task 2.1 写操作）
-- [ ] Task 4: 评论与楼中回复 Server Actions（task 2.1 写操作）
+- [x] Task 4: 评论与楼中回复 Server Actions（task 2.1 写操作）
 
 **Files:**
 - Create: `app/(community)/interaction-state.ts`
@@ -2342,7 +2342,7 @@ git commit -m "feat(community): 实现社区查询层与公开/待审/隐藏过�
   - `app/(community)/interaction-state.ts`: `InteractionFormState`、`InteractionToggleResult`、`INITIAL_INTERACTION_STATE`、`LOGIN_REQUIRED_ERROR`、`TARGET_UNAVAILABLE_ERROR`、`RATE_LIMITED_ERROR`、`MODERATION_REJECTED_ERROR`、`INTERACTION_GENERIC_ERROR`。
   - `app/(community)/interaction-actions.ts`：`createCommentAction(prev, formData)`、`editCommentAction(prev, formData)`、`deleteCommentAction(input)`。Task 5/7/9 会在同一 action 文件追加切换/话题/投票函数。
 
-- [ ] **Step 1: 写失败的评论 Actions 测试**
+- [x] **Step 1: 写失败的评论 Actions 测试**
 
 ```ts
 // tests/app/interaction-comment-actions.test.ts
@@ -2532,12 +2532,12 @@ describe('评论与楼中回复 Server Actions', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/interaction-comment-actions.test.ts`
 Expected: FAIL（`Cannot find module '@/app/(community)/interaction-actions'` / `interaction-state`）。
 
-- [ ] **Step 3: 最小实现互动状态与评论 Actions**
+- [x] **Step 3: 最小实现互动状态与评论 Actions**
 
 ```ts
 // app/(community)/interaction-state.ts
@@ -2772,17 +2772,17 @@ export async function deleteCommentAction(input: {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/app/interaction-comment-actions.test.ts`
 Expected: PASS（6 项测试）。
 
-- [ ] **Step 5: 相关回归**
+- [x] **Step 5: 相关回归**
 
 Run: `npm test -- tests/lib/community-interaction-validation.test.ts tests/lib/community-targets.test.ts tests/lib/community-status.test.ts && npm run typecheck`
 Expected: PASS；`tsc --noEmit` 退出码 0。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add "app/(community)/interaction-state.ts" "app/(community)/interaction-actions.ts" tests/app/interaction-comment-actions.test.ts
