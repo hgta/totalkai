@@ -3233,7 +3233,7 @@ git commit -m "feat(community): 实现反应收藏关注切换 Actions 与唯一
 ---
 
 ## Task 6: 互动区组件、分享卡片与三类详情页接入（tasks 2.1–2.3 展示 + 3.3）
-- [ ] Task 6: 互动区组件、分享卡片与三类详情页接入（tasks 2.1–2.3 展示 + 3.3）
+- [x] Task 6: 互动区组件、分享卡片与三类详情页接入（tasks 2.1–2.3 展示 + 3.3）
 
 **Files:**
 - Create: `components/community/reaction-bar.tsx`
@@ -3254,7 +3254,7 @@ git commit -m "feat(community): 实现反应收藏关注切换 Actions 与唯一
 - Consumes: Task 3 的查询函数与视图类型，Task 4/5 的 Server Actions，`getCurrentUser()`、`getEnv().SITE_URL`、`contentItemHref`。
 - Produces: `<InteractionSection targetType targetId slug title summary user />`（async Server Component）；`<ReactionBar targetType targetId initialCounts initialActive authenticated />`；`<BookmarkButton contentId initialActive authenticated />`；`<FollowButton targetType targetId initialFollowing initialCount authenticated />`；`<ShareCard title summary url />`；`<CommentSection targetType targetId user comments />`。Task 7 的 topic 详情复用 `FollowButton`；Task 9 的助手页在 `InteractionSection` 后追加 `<CommunityVotePanel>`。
 
-- [ ] **Step 1: 写失败的互动组件测试**
+- [x] **Step 1: 写失败的互动组件测试**
 
 ```tsx
 // tests/components/community-interactions.test.tsx
@@ -3420,12 +3420,12 @@ describe('社区互动组件', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/community-interactions.test.tsx`
 Expected: FAIL（组件文件不存在）。
 
-- [ ] **Step 3: 最小实现分享卡片与切换组件**
+- [x] **Step 3: 最小实现分享卡片与切换组件**
 
 ```tsx
 // components/community/reaction-bar.tsx
@@ -4236,17 +4236,17 @@ const user = await getCurrentUser()
 
 约束说明：三处详情页只读取已发布内容（`getWikiBySlug` / `getAssistantBySlug` / `getReviewBySlug` 均走既有 `publishedOnly()`），互动区仅做展示与写操作入口；`user` 仅用于显隐写入口和「本人待审」可见性，不作为任何权限放宽依据。
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/components/community-interactions.test.tsx`
 Expected: PASS（4 项测试）。
 
-- [ ] **Step 5: 相关回归**
+- [x] **Step 5: 相关回归**
 
 Run: `npm test -- tests/app/root-layout.test.tsx tests/components/visual-gates.test.tsx tests/app/community-actions.test.ts tests/lib/community-isolation.test.ts && npm run typecheck && npm run lint`
 Expected: PASS；`tsc --noEmit` 退出码 0；lint 无新增 error。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add components/community "app/wiki/[slug]/page.tsx" "app/assistants/[slug]/page.tsx" "app/reviews/[slug]/page.tsx" tests/components/community-interactions.test.tsx
