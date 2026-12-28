@@ -1,0 +1,193 @@
+'use server'
+
+import { randomUUID } from 'node:crypto'
+import { revalidatePath } from 'next/cache'
+import { and, eq, isNull } from 'drizzle-orm'
+import { getDb } from '@/lib/db/client'
+import { communityComments } from '@/lib/db/schema'
+import { getCurrentUser } from '@/lib/community-auth'
+import { checkCommunityContent } from '@/lib/community-moderation'
+import { canAuthorDeleteCommunityContent } from '@/lib/community-status'
+import { requirePublishedContent } from '@/lib/community-targets'
+import {
+  consumeCommunityRateLimit,
+  parseCommentIdInput,
+  parseCommentInput,
+  parseEditCommentInput,
+} from '@/lib/community-validation'
+import { contentItemHref } from '@/lib/content-href'
+import {
+  INTERACTION_GENERIC_ERROR,
+  LOGIN_REQUIRED_ERROR,
+  RATE_LIMITED_ERROR,
+  TARGET_UNAVAILABLE_ERROR,
+  type InteractionFormState,
+  type InteractionToggleResult,
+} from './interaction-state'
+
+export async function createCommentAction(
+  _prev: InteractionFormState,
+  formData: FormData,
+): Promise<InteractionFormState> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { status: 'error', message: LOGIN_REQUIRED_ERROR }
+  }
+  const raw = {
+    targetType: String(formData.get('targetType') ?? ''),
+    targetId: String(formData.get('targetId') ?? ''),
+    parentId: String(formData.get('parentId') ?? ''),
+    body: String(formData.get('body') ?? ''),
+  }
+  const values = { ...raw }
+  const parsed = parseCommentInput(raw)
+  if (!parsed.success) {
+    return { status: 'error', message: '请检查填写内容', fieldErrors: parsed.fieldErrors, values }
+  }
+  const db = getDb()
+  const content = await requirePublishedContent(db, parsed.data.targetId, parsed.data.targetType)
+  if (!content) {
+    return { status: 'error', message: TARGET_UNAVAILABLE_ERROR, values }
+  }
+  if (parsed.data.parentId) {
+    const parentRows = await db
+      .select({ id: communityComments.id })
+      .from(communityComments)
+      .where(and(
+        eq(communityComments.id, parsed.data.parentId),
+        eq(communityComments.targetType, parsed.data.targetType),
+        eq(communityComments.targetId, parsed.data.targetId),
+        eq(communityComments.status, 'published'),
+        isNull(communityComments.parentId),
+      ))
+      .limit(1)
+      .all()
+    if (parentRows.length === 0) {
+      return { status: 'error', message: TARGET_UNAVAILABLE_ERROR, values }
+    }
+  }
+  const moderation = checkCommunityContent({ kind: 'comment', body: parsed.data.body })
+  if (!moderation.ok) {
+    return { status: 'error', message: moderation.reason, values }
+  }
+  if (!consumeCommunityRateLimit('comment', user.id)) {
+    return { status: 'error', message: RATE_LIMITED_ERROR, values }
+  }
+  const now = Date.now()
+  try {
+    db.insert(communityComments).values({
+      id: randomUUID(),
+      targetType: parsed.data.targetType,
+      targetId: parsed.data.targetId,
+      userId: user.id,
+      parentId: parsed.data.parentId,
+      body: parsed.data.body,
+      status: 'in-review',
+      editedAt: null,
+      createdAt: now,
+      updatedAt: now,
+    }).run()
+  } catch (error) {
+    console.error('创建评论失败', error)
+    return { status: 'error', message: INTERACTION_GENERIC_ERROR, values }
+  }
+  revalidatePath(contentItemHref(content))
+  revalidatePath('/admin')
+  return { status: 'success', message: '评论已提交，审核通过后公开' }
+}
+
+export async function editCommentAction(
+  _prev: InteractionFormState,
+  formData: FormData,
+): Promise<InteractionFormState> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { status: 'error', message: LOGIN_REQUIRED_ERROR }
+  }
+  const raw = {
+    commentId: String(formData.get('commentId') ?? ''),
+    body: String(formData.get('body') ?? ''),
+  }
+  const values = { body: raw.body }
+  const parsed = parseEditCommentInput(raw)
+  if (!parsed.success) {
+    return { status: 'error', message: '请检查填写内容', fieldErrors: parsed.fieldErrors, values }
+  }
+  const db = getDb()
+  const rows = await db
+    .select()
+    .from(communityComments)
+    .where(and(eq(communityComments.id, parsed.data.commentId), eq(communityComments.userId, user.id)))
+    .limit(1)
+    .all()
+  const comment = rows[0]
+  if (!comment || !canAuthorDeleteCommunityContent(comment.status)) {
+    return { status: 'error', message: TARGET_UNAVAILABLE_ERROR, values }
+  }
+  const content = await requirePublishedContent(db, comment.targetId, comment.targetType)
+  if (!content) {
+    return { status: 'error', message: TARGET_UNAVAILABLE_ERROR, values }
+  }
+  const moderation = checkCommunityContent({ kind: 'comment', body: parsed.data.body })
+  if (!moderation.ok) {
+    return { status: 'error', message: moderation.reason, values }
+  }
+  if (!consumeCommunityRateLimit('comment', user.id)) {
+    return { status: 'error', message: RATE_LIMITED_ERROR, values }
+  }
+  const now = Date.now()
+  try {
+    db.update(communityComments)
+      .set({ body: parsed.data.body, status: 'in-review', editedAt: now, updatedAt: now })
+      .where(and(eq(communityComments.id, comment.id), eq(communityComments.userId, user.id)))
+      .run()
+  } catch (error) {
+    console.error('编辑评论失败', error)
+    return { status: 'error', message: INTERACTION_GENERIC_ERROR, values }
+  }
+  revalidatePath(contentItemHref(content))
+  revalidatePath('/admin')
+  revalidatePath(`/members/${user.username}`)
+  return { status: 'success', message: '评论已更新，重新审核通过后公开' }
+}
+
+export async function deleteCommentAction(input: {
+  commentId?: unknown
+}): Promise<InteractionToggleResult> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { ok: false, message: LOGIN_REQUIRED_ERROR }
+  }
+  const parsed = parseCommentIdInput(input)
+  if (!parsed.success) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  const db = getDb()
+  const rows = await db
+    .select()
+    .from(communityComments)
+    .where(and(eq(communityComments.id, parsed.data.commentId), eq(communityComments.userId, user.id)))
+    .limit(1)
+    .all()
+  const comment = rows[0]
+  if (!comment || !canAuthorDeleteCommunityContent(comment.status)) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  const content = await requirePublishedContent(db, comment.targetId, comment.targetType)
+  if (!content) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  try {
+    db.update(communityComments)
+      .set({ status: 'deleted', updatedAt: Date.now() })
+      .where(and(eq(communityComments.id, comment.id), eq(communityComments.userId, user.id)))
+      .run()
+  } catch (error) {
+    console.error('删除评论失败', error)
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  revalidatePath(contentItemHref(content))
+  revalidatePath('/admin')
+  revalidatePath(`/members/${user.username}`)
+  return { ok: true }
+}
