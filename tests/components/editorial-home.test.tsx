@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { EditorialHome } from '@/components/home/editorial-home'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 import type { ContentItem } from '@/lib/db/schema'
+import type { CommunityTopicView } from '@/lib/community-queries'
 
 const sampleItem: ContentItem = {
   id: 'c1',
@@ -48,6 +49,27 @@ describe('EditorialHome 首页编辑部版式', () => {
     expect(html).toContain('评测集构成')
     expect(html).toContain('role="img"')
     expect(html).not.toContain('还没有已发布的内容')
+  })
+
+  it('传入已发布社区话题时在最新内容与发布审核说明之间呈现社区热议', () => {
+    const topic: CommunityTopicView = {
+      id: 't1', kind: 'topic', title: '决策质量维度怎么对比',
+      body: '想讨论一下各助手在决策质量上的差异。',
+      dimensionId: 'decision-quality', relatedContentId: null, status: 'published',
+      createdAt: Date.UTC(2026, 11, 27, 4), updatedAt: Date.UTC(2026, 11, 27, 4),
+      author: { id: 'u1', username: 'alice_01', nickname: '爱丽丝', avatarSeed: 'u1' },
+      relatedContent: null,
+    }
+    const html = renderToStaticMarkup(
+      <EditorialHome publishedCount={0} items={[]} communityTopics={[topic]} />,
+    )
+    expect(html).toContain('社区热议')
+    expect(html).toContain('决策质量维度怎么对比')
+    expect(html).toContain('href="/community/t1"')
+    expect(html).toContain('爱丽丝')
+    expect(html).toContain('href="/community"')
+    expect(html.indexOf('最新内容')).toBeLessThan(html.indexOf('社区热议'))
+    expect(html.indexOf('社区热议')).toBeLessThan(html.indexOf('发布与审核说明'))
   })
 
   it('颜色仅来自 theme.extend 的 ink-inverse 系列，不使用内置白色工具类或字面色值', () => {

@@ -1,4 +1,5 @@
 import { EditorialHome } from '@/components/home/editorial-home'
+import { listLatestPublishedTopics } from '@/lib/community-queries'
 import { getDb } from '@/lib/db/client'
 import { listPublishedContent } from '@/lib/queries'
 import { SAMPLE_PREVIEW_SERIES } from '@/lib/sample-preview'
@@ -24,14 +25,28 @@ async function loadVisual(): Promise<PublishedVisualData> {
   }
 }
 
+async function loadCommunityTopics() {
+  try {
+    return await listLatestPublishedTopics(getDb(), 6)
+  } catch {
+    // 数据库不可用时降级为空列表，动态流显示空态
+    return []
+  }
+}
+
 export default async function HomePage() {
-  const [items, visual] = await Promise.all([loadContent(), loadVisual()])
+  const [items, visual, communityTopics] = await Promise.all([
+    loadContent(),
+    loadVisual(),
+    loadCommunityTopics(),
+  ])
   return (
     <EditorialHome
       publishedCount={items.length}
       items={items}
       visualSeries={visual.series}
       preview={visual.preview}
+      communityTopics={communityTopics}
     />
   )
 }

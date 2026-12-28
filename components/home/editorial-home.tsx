@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ConceptSection } from '@/components/content/concept-section'
 import { EditorialCard } from '@/components/content/editorial-card'
 import { EmptyState } from '@/components/empty-state'
+import { CommunityFeed } from '@/components/home/community-feed'
 import { CoverArt, coverToneForIndex } from '@/components/visuals/cover-art'
 import { DataStoryCard } from '@/components/visuals/data-story-card'
 import { DimensionRadar } from '@/components/visuals/dimension-radar'
@@ -9,6 +10,7 @@ import { RankingCard } from '@/components/visuals/ranking-card'
 import { CONCEPT_CATEGORIES } from '@/lib/evaluation-concepts'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 import { contentItemHref } from '@/lib/content-href'
+import type { CommunityTopicView } from '@/lib/community-queries'
 import type { ContentItem } from '@/lib/db/schema'
 import { SAMPLE_PREVIEW_SERIES } from '@/lib/sample-preview'
 import type { VisualSeries } from '@/lib/visual-data'
@@ -18,6 +20,7 @@ export interface EditorialHomeProps {
   items: ContentItem[]
   visualSeries?: VisualSeries[]
   preview?: boolean
+  communityTopics?: CommunityTopicView[]
 }
 
 const TYPE_LABEL: Record<ContentItem['type'], string> = {
@@ -39,6 +42,7 @@ export function EditorialHome({
   items,
   visualSeries = [...SAMPLE_PREVIEW_SERIES],
   preview = true,
+  communityTopics = [],
 }: EditorialHomeProps) {
   const stats = [
     { value: EVALUATION_DIMENSIONS.length, label: '评测维度', tone: 'text-brand-indigoLight' },
@@ -211,6 +215,8 @@ export function EditorialHome({
           )}
         </div>
       </section>
+
+      <CommunityFeed topics={communityTopics} />
 
       <section className="rounded-panel border border-surface-border bg-editorial-glow p-6 sm:p-8">
         <h2 className="text-section font-semibold text-ink-primary">发布与审核说明</h2>
