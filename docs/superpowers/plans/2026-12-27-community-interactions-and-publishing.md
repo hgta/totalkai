@@ -4256,7 +4256,7 @@ git commit -m "feat(community): 新增互动区组件、分享卡片并接入词
 ---
 
 ## Task 7: 话题发布、`/community` 列表/详情、导航入口与个人主页贡献（tasks 2.3 个人主页 + 3.1）
-- [ ] Task 7: 话题发布、`/community` 列表/详情、导航入口与个人主页贡献（tasks 2.3 个人主页 + 3.1）
+- [x] Task 7: 话题发布、`/community` 列表/详情、导航入口与个人主页贡献（tasks 2.3 个人主页 + 3.1）
 
 **Files:**
 - Modify: `app/(community)/interaction-actions.ts`（追加 `createTopicAction`、`deleteTopicAction`）
@@ -4281,7 +4281,7 @@ git commit -m "feat(community): 新增互动区组件、分享卡片并接入词
   - `/community`（`searchParams: { dimension?, kind? }`）、`/community/new`（未登录 `redirect('/login')`）、`/community/[id]`。
   - `SiteHeader` 导航新增 `{ href: '/community', label: '社区' }`；`MemberProfilePage` 以 `getCommunityContributionStats().total` 驱动徽章，仅本人渲染收藏与关注。
 
-- [ ] **Step 1: 写失败的话题 Actions 与页面测试**
+- [x] **Step 1: 写失败的话题 Actions 与页面测试**
 
 ```ts
 // tests/app/interaction-topic-actions.test.ts
@@ -4639,12 +4639,12 @@ describe('/community 社区页面', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/interaction-topic-actions.test.ts tests/app/community-pages.test.tsx`
 Expected: FAIL（`createTopicAction`/`deleteTopicAction` 未导出，页面文件不存在）。
 
-- [ ] **Step 3: 最小实现话题 Actions**
+- [x] **Step 3: 最小实现话题 Actions**
 
 在 `app/(community)/interaction-actions.ts` 顶部导入区补充 `redirect`、`communityTopics`、`publishedOnly`、`parseTopicInput`、`checkCommunityContent`（若尚未导入），文件末尾追加：
 
@@ -5285,7 +5285,7 @@ export default async function CommunityTopicPage({ params }: { params: Promise<{
 
 **目标（个人主页补齐）：** 用 `getCommunityContributionStats().total` 驱动真实徽章并展示公开评论/话题数；收藏与关注列表仅本人访问时查询与渲染，他人视角不触发查询，公开 HTML 不含隐私字段。
 
-- [ ] **Step 4: 写失败的个人主页贡献数与私密列表测试**
+- [x] **Step 4: 写失败的个人主页贡献数与私密列表测试**
 
 在 `tests/app/members-page.test.tsx` 的 mock 中补充 `getCurrentUser`、`getCommunityContributionStats`、`listBookmarksByUser`、`listFollowsByUser`（经 `@/lib/db/client` 的 `getDb` 注入），并追加：
 
@@ -5357,12 +5357,12 @@ it('本人视角查询并展示收藏与关注列表', async () => {
 })
 ```
 
-- [ ] **Step 5: 运行测试确认失败**
+- [x] **Step 5: 运行测试确认失败**
 
 Run: `npm test -- tests/app/members-page.test.tsx`
 Expected: FAIL（页面仍固定调用 `computeCommunityBadge(0)`，不渲染计数与私密列表；mock 新增的查询未被调用）。
 
-- [ ] **Step 6: 最小实现个人主页贡献数与本人私密列表**
+- [x] **Step 6: 最小实现个人主页贡献数与本人私密列表**
 
 修改 `app/members/[username]/page.tsx`：保留 `formatRegisterDate` 与既有布局 token，替换掉「尚无贡献统计表，固定以 0 展示初始徽章」注释与 `computeCommunityBadge(0)`：
 
@@ -5407,17 +5407,17 @@ export default async function MemberProfilePage({ params }: MemberPageProps) {
 }
 ```
 
-- [ ] **Step 7: 运行测试确认通过**
+- [x] **Step 7: 运行测试确认通过**
 
 Run: `npm test -- tests/app/members-page.test.tsx`
 Expected: PASS（既有 4 项 + 新增 3 项；他人视角两个列表查询调用次数为 0）。
 
-- [ ] **Step 8: 相关回归与自检**
+- [x] **Step 8: 相关回归与自检**
 
 Run: `npm test -- tests/app/interaction-topic-actions.test.ts tests/app/community-pages.test.tsx tests/components/site-header.test.tsx tests/lib/community-isolation.test.ts && npm run typecheck && npm run lint`
 Expected: 全绿；`tsc --noEmit` 退出码 0；公开 HTML 无邮箱/`password_hash`/`token_hash`；`in-review` 话题不渲染关注按钮。
 
-- [ ] **Step 9: 本地提交**
+- [x] **Step 9: 本地提交**
 
 ```bash
 git add "app/(community)/interaction-actions.ts" components/community/topic-form.tsx components/community/topic-owner-actions.tsx "app/community/page.tsx" "app/community/new/page.tsx" "app/community/[id]/page.tsx" components/site-header.tsx "app/members/[username]/page.tsx" tests/components/site-header.test.tsx tests/app/members-page.test.tsx tests/app/interaction-topic-actions.test.ts tests/app/community-pages.test.tsx
@@ -5425,9 +5425,9 @@ git commit -m "feat(community): 新增话题发布与社区列表详情、导航
 ```
 
 **Task 7 Self-Review:**
-- [ ] **目标与 tasks.md 对齐**：覆盖 2.3（个人主页贡献/徽章/收藏关注仅本人可见）与 3.1（`/community` 列表、维度/类型筛选、发帖登录引导）；话题默认 `in-review`，隐藏/删除对非作者 404。
-- [ ] **隐私与过滤**：`listBookmarksByUser` / `listFollowsByUser` 仅本人调用，且只返回仍为 `published` 的目标；他人视角不触发查询；徽章由 `getCommunityContributionStats().total` 驱动。
-- [ ] **视觉与提交**：无字面色值与外链图片，按钮复用 `min-h-11` / `focus-ring`；最后一步为本地 `git commit`（不推送）。
+- [x] **目标与 tasks.md 对齐**：覆盖 2.3（个人主页贡献/徽章/收藏关注仅本人可见）与 3.1（`/community` 列表、维度/类型筛选、发帖登录引导）；话题默认 `in-review`，隐藏/删除对非作者 404。
+- [x] **隐私与过滤**：`listBookmarksByUser` / `listFollowsByUser` 仅本人调用，且只返回仍为 `published` 的目标；他人视角不触发查询；徽章由 `getCommunityContributionStats().total` 驱动。
+- [x] **视觉与提交**：无字面色值与外链图片，按钮复用 `min-h-11` / `focus-ring`；最后一步为本地 `git commit`（不推送）。
 
 ---
 
