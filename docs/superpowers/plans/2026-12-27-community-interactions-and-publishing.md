@@ -2792,7 +2792,7 @@ git commit -m "feat(community): 实现评论与楼中回复 Actions、本人编�
 ---
 
 ## Task 5: 反应、收藏与关注切换 Server Actions（tasks 2.2 + 2.3 写操作）
-- [ ] Task 5: 反应、收藏与关注切换 Server Actions（tasks 2.2 + 2.3 写操作）
+- [x] Task 5: 反应、收藏与关注切换 Server Actions（tasks 2.2 + 2.3 写操作）
 
 **Files:**
 - Modify: `app/(community)/interaction-actions.ts`
@@ -2802,7 +2802,7 @@ git commit -m "feat(community): 实现评论与楼中回复 Actions、本人编�
 - Consumes: Task 2 `parseReactionInput` / `parseBookmarkInput` / `parseFollowInput`、`consumeCommunityRateLimit`、`requirePublishedContent/Assistant/Comment/Topic`；Task 3 `getReactionSummaries`、`countAssistantFollowers`、`countTopicFollowers`；表 `communityReactions` / `communityBookmarks` / `communityFollows`。
 - Produces: `toggleReactionAction(input: { targetType; targetId; kind }): Promise<InteractionToggleResult>`、`toggleBookmarkAction(input: { contentId }): Promise<InteractionToggleResult>`、`toggleFollowAction(input: { targetType; targetId }): Promise<InteractionToggleResult>`，返回 `{ ok, active, count?, message? }`。
 
-- [ ] **Step 1: 写失败的切换 Actions 测试**
+- [x] **Step 1: 写失败的切换 Actions 测试**
 
 ```ts
 // tests/app/interaction-toggle-actions.test.ts
@@ -2964,12 +2964,12 @@ describe('反应/收藏/关注切换 Server Actions', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/interaction-toggle-actions.test.ts`
 Expected: FAIL（`toggleReactionAction` / `toggleBookmarkAction` / `toggleFollowAction` 未导出）。
 
-- [ ] **Step 3: 最小实现三类切换 Actions**
+- [x] **Step 3: 最小实现三类切换 Actions**
 
 在 `app/(community)/interaction-actions.ts` 的 import 区补齐：
 
@@ -3213,17 +3213,17 @@ export async function toggleFollowAction(input: {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/app/interaction-toggle-actions.test.ts`
 Expected: PASS（5 项测试）。
 
-- [ ] **Step 5: 相关回归**
+- [x] **Step 5: 相关回归**
 
 Run: `npm test -- tests/app/interaction-comment-actions.test.ts tests/lib/community-queries.test.ts && npm run typecheck`
 Expected: PASS；`tsc --noEmit` 退出码 0。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add "app/(community)/interaction-actions.ts" tests/app/interaction-toggle-actions.test.ts
