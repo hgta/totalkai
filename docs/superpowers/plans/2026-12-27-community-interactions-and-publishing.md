@@ -5592,7 +5592,7 @@ git commit -m "feat(community): 首页接入已发布社区热议动态流并在
 ---
 
 ## Task 9: 众测投票/撤销 Actions、独立众测区块与官方评分隔离（tasks 4.1 + 4.2 隔离）
-- [ ] Task 9: 众测投票/撤销 Actions、独立众测区块与官方评分隔离（tasks 4.1 + 4.2 隔离）
+- [x] Task 9: 众测投票/撤销 Actions、独立众测区块与官方评分隔离（tasks 4.1 + 4.2 隔离）
 
 **目标：** 在 `community_votes` 独立实现 1–5 分投票、修改与撤销，助手页挂载带「社区众测 · 非官方评分」标注的独立区块；官方 `ScoreCard`、对比矩阵与 `assistant_scores` 数值完全不变。
 
@@ -5614,7 +5614,7 @@ git commit -m "feat(community): 首页接入已发布社区热议动态流并在
   - `clearVoteAction(input: { assistantId?: unknown; dimId?: unknown }): Promise<InteractionToggleResult>`
   - `<VoteControl assistantId dimId initialScore authenticated />`、`<CommunityVotePanel assistantId user />`。
 
-- [ ] **Step 1: 写失败的众测投票、区块与隔离测试**
+- [x] **Step 1: 写失败的众测投票、区块与隔离测试**
 
 ```ts
 // tests/app/interaction-vote-actions.test.ts（沿用 Task 4 的内存 SQLite + vi.mock 模板）
@@ -5679,12 +5679,12 @@ it('写入众测数据不改变官方 ScoreCard 与对比矩阵输出', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/interaction-vote-actions.test.ts tests/components/community-vote-panel.test.tsx tests/lib/community-vote-isolation.test.tsx`
 Expected: FAIL（`submitVoteAction` / `clearVoteAction` 与 `CommunityVotePanel` 未实现）。
 
-- [ ] **Step 3: 最小实现众测 Actions 与独立区块**
+- [x] **Step 3: 最小实现众测 Actions 与独立区块**
 
 ```ts
 // app/(community)/interaction-actions.ts（追加导入与两个 action）
@@ -5776,17 +5776,17 @@ export async function clearVoteAction(input: {
   - 容器使用 `rounded-panel border border-surface-border bg-surface-card`，标题旁固定徽标「社区众测 · 非官方评分」；逐维度渲染 `mean ?? '—'`、`count` 票、1–5 分布条与 `<VoteControl>`；未登录显示 `href="/login"` 登录引导，不渲染投票按钮。
 - `app/assistants/[slug]/page.tsx`：在 Task 6 挂载的 `<InteractionSection>` 之后追加 `<CommunityVotePanel assistantId={profile.id} user={user} />`；不改动 `ScoreCard`、评分证据、对比矩阵与 `getAssistantBySlug`。
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/app/interaction-vote-actions.test.ts tests/components/community-vote-panel.test.tsx tests/lib/community-vote-isolation.test.tsx`
 Expected: PASS（1–5 整数与合法维度、唯一 upsert、撤销、限流、草稿目标拒绝、`assistant_scores` 与官方组件输出不变）。
 
-- [ ] **Step 5: 相关回归与自检**
+- [x] **Step 5: 相关回归与自检**
 
 Run: `npm test -- tests/lib/community-isolation.test.ts tests/components/score-matrix.test.tsx tests/components/assistants-visual.test.tsx tests/lib/draft-isolation.test.ts && npm run typecheck && npm run lint`
 Expected: 全绿；助手详情的官方评分区块与社区众测区块容器分离、文案明确「非官方评分」；未登录访客只读。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add "app/(community)/interaction-actions.ts" components/community/vote-control.tsx components/community/community-vote-panel.tsx "app/assistants/[slug]/page.tsx" tests/app/interaction-vote-actions.test.ts tests/components/community-vote-panel.test.tsx tests/lib/community-vote-isolation.test.tsx
@@ -5794,9 +5794,9 @@ git commit -m "feat(community): 实现独立众测投票与撤销并在助手页
 ```
 
 **Task 9 Self-Review:**
-- [ ] **目标与 tasks.md 对齐**：4.1 独立表 1–5 分、单用户单助手单维度一票、可改可撤销、票数/均值/分布；4.2 固定标注「社区众测 · 非官方评分」。
-- [ ] **物理隔离**：仅读写 `community_votes` 与 `getCommunityVoteAggregates`；不改 `assistant_scores`、`ScoreCard`、对比矩阵、榜单；每次写操作重校验 `getCurrentUser()` 与已发布助手。
-- [ ] **视觉与提交**：token 类 + `min-h-11` / `focus-ring`，无字面色值；最后一步本地 `git commit`（不推送）。
+- [x] **目标与 tasks.md 对齐**：4.1 独立表 1–5 分、单用户单助手单维度一票、可改可撤销、票数/均值/分布；4.2 固定标注「社区众测 · 非官方评分」。
+- [x] **物理隔离**：仅读写 `community_votes` 与 `getCommunityVoteAggregates`；不改 `assistant_scores`、`ScoreCard`、对比矩阵、榜单；每次写操作重校验 `getCurrentUser()` 与已发布助手。
+- [x] **视觉与提交**：token 类 + `min-h-11` / `focus-ring`，无字面色值；最后一步本地 `git commit`（不推送）。
 
 ---
 
