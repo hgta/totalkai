@@ -5432,7 +5432,7 @@ git commit -m "feat(community): 新增话题发布与社区列表详情、导航
 ---
 
 ## Task 8: 首页「社区热议」与 `/about` 社区口径（tasks 3.2 + 4.2 口径）
-- [ ] Task 8: 首页「社区热议」与 `/about` 社区口径（tasks 3.2 + 4.2 口径）
+- [x] Task 8: 首页「社区热议」与 `/about` 社区口径（tasks 3.2 + 4.2 口径）
 
 **目标：** 首页只展示最新已发布话题（含空态与导航入口），`/about` 明确先审后显、管理员隐藏/恢复、众测非官方评分与徽章贡献口径。
 
@@ -5451,7 +5451,7 @@ git commit -m "feat(community): 新增话题发布与社区列表详情、导航
 - Consumes: Task 3 `listLatestPublishedTopics(db, limit)`（内部已过滤 `published`）、`CommunityTopicView`、`formatCommunityDateTime`、`EVALUATION_DIMENSIONS` / `DIMENSION_BY_ID`、`getDb()`。
 - Produces: `<CommunityFeed topics={topics} />`；`EditorialHomeProps` 增加可选 `communityTopics?: CommunityTopicView[]`（默认 `[]`，不破坏既有测试）；`/about` 新增 `<Section title="社区内容与众测口径">`。
 
-- [ ] **Step 1: 写失败的首页动态流与 `/about` 测试**
+- [x] **Step 1: 写失败的首页动态流与 `/about` 测试**
 
 ```tsx
 // tests/components/community-feed.test.tsx
@@ -5501,12 +5501,12 @@ describe('首页社区热议与 /about 口径', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/components/community-feed.test.tsx tests/components/editorial-home.test.tsx tests/app/about-page.test.tsx`
 Expected: FAIL（`CommunityFeed` 未创建，`/about` 无社区口径小节）。
 
-- [ ] **Step 3: 最小实现社区动态流与口径小节**
+- [x] **Step 3: 最小实现社区动态流与口径小节**
 
 `components/home/community-feed.tsx`（服务端纯展示，调用方只传已发布话题）：
 
@@ -5567,17 +5567,17 @@ export function CommunityFeed({ topics }: { topics: CommunityTopicView[] }) {
 - `app/page.tsx`：追加 `loadCommunityTopics()`（`listLatestPublishedTopics(getDb(), 6)`，异常降级 `[]`），与 `loadContent()` / `loadVisual()` 并行后透传 `communityTopics`。
 - `app/about/page.tsx`：在「内容审核流程」之后追加 `<Section title="社区内容与众测口径">`，写明：评论/回复/话题先审后显且编辑回待审，管理员可隐藏/恢复，隐藏与已删除内容不进入公开列表与计数；众测区块标注「社区众测 · 非官方评分」，数据独立存放、不计入官方评分与榜单；徽章等级由已发布公开贡献数驱动，个人主页收藏/关注仅本人可见。
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/components/community-feed.test.tsx tests/components/editorial-home.test.tsx tests/app/about-page.test.tsx`
 Expected: PASS（空态、已发布话题卡片、`/about` 口径齐备）。
 
-- [ ] **Step 5: 相关回归与自检**
+- [x] **Step 5: 相关回归与自检**
 
 Run: `npm test -- tests/lib/draft-isolation.test.ts tests/lib/community-isolation.test.ts && npm run typecheck && npm run lint`
 Expected: 全绿；首页数据库不可用时仍返回 200 且动态流为空态；首页不出现 `in-review` / `hidden` / `deleted` 话题。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add components/home/community-feed.tsx components/home/editorial-home.tsx app/page.tsx app/about/page.tsx tests/components/community-feed.test.tsx tests/components/editorial-home.test.tsx tests/app/about-page.test.tsx
@@ -5585,9 +5585,9 @@ git commit -m "feat(community): 首页接入已发布社区热议动态流并在
 ```
 
 **Task 8 Self-Review:**
-- [ ] **目标与 tasks.md 对齐**：3.2 仅展示最新已发布话题（上限 6 条、含空态）；4.2 `/about` 明确先审后显、隐藏/恢复、众测独立与徽章口径。
-- [ ] **过滤与降级**：动态流数据只经 `listLatestPublishedTopics`，首页 try/catch 异常降级空态，不改动 `lib/queries.ts` 的 `publishedOnly()`。
-- [ ] **视觉与提交**：仅用 token 类与 `min-h-11` / `focus-ring`；最后一步本地 `git commit`（不推送）。
+- [x] **目标与 tasks.md 对齐**：3.2 仅展示最新已发布话题（上限 6 条、含空态）；4.2 `/about` 明确先审后显、隐藏/恢复、众测独立与徽章口径。
+- [x] **过滤与降级**：动态流数据只经 `listLatestPublishedTopics`，首页 try/catch 异常降级空态，不改动 `lib/queries.ts` 的 `publishedOnly()`。
+- [x] **视觉与提交**：仅用 token 类与 `min-h-11` / `focus-ring`；最后一步本地 `git commit`（不推送）。
 
 ---
 
