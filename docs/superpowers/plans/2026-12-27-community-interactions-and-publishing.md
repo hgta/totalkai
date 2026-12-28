@@ -80,6 +80,7 @@ base-ref: ee53ab8d92d38c1e047f5bfb2437cb62f91defe9
 ---
 
 ## Task 1: 互动数据模型、0003 迁移与幂等补表守卫（tasks 1.1 + 1.2 迁移）
+- [x] Task 1: 互动数据模型、0003 迁移与幂等补表守卫（tasks 1.1 + 1.2 迁移）
 
 **Files:**
 - Modify: `lib/db/schema.ts`
@@ -94,7 +95,7 @@ base-ref: ee53ab8d92d38c1e047f5bfb2437cb62f91defe9
 - Consumes: 既有 `contentItems`、`communityUsers`、`AppDb`（`lib/db/client.ts`）、`ensureCommunityTables` 与 `runMigrations`（`lib/db/migrate.ts`）。
 - Produces: 枚举 `COMMUNITY_CONTENT_STATUSES` / `CommunityContentStatus`、`COMMUNITY_REACTION_KINDS` / `CommunityReactionKind`、`COMMUNITY_REACTION_TARGET_TYPES` / `CommunityReactionTargetType`、`COMMUNITY_FOLLOW_TARGET_TYPES` / `CommunityFollowTargetType`、`COMMUNITY_TOPIC_KINDS` / `CommunityTopicKind`；表对象 `communityComments`、`communityReactions`、`communityBookmarks`、`communityFollows`、`communityTopics`、`communityVotes`；行类型 `CommunityCommentRow`、`CommunityReactionRow`、`CommunityBookmarkRow`、`CommunityFollowRow`、`CommunityTopicRow`、`CommunityVoteRow`；函数 `ensureCommunityInteractionTables(db: AppDb): void`。Task 2–11 全部消费这些表与枚举。
 
-- [ ] **Step 1: 写失败的 schema / 迁移 / 幂等测试**
+- [x] **Step 1: 写失败的 schema / 迁移 / 幂等测试**
 
 ```ts
 // tests/lib/db/community-interactions-schema.test.ts
@@ -246,12 +247,12 @@ describe('社区互动 schema 与 0003 迁移', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/db/community-interactions-schema.test.ts`
 Expected: FAIL（`ensureCommunityInteractionTables` 不存在或 `schema.communityComments` 为 `undefined`，且 `0003_community_interactions.sql` 尚未生成）。
 
-- [ ] **Step 3: 最小实现 schema、迁移、补表守护与启动接线**
+- [x] **Step 3: 最小实现 schema、迁移、补表守护与启动接线**
 
 在 `lib/db/schema.ts` 追加：
 
@@ -487,16 +488,16 @@ export function runMigrations(db: AppDb = getDb()): void {
     ensureCommunityInteractionTables(db)
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/db/community-interactions-schema.test.ts tests/lib/db/community-schema.test.ts`
 Expected: PASS（新增 4 项 + 既有 5 项）。
 
-- [ ] **Step 5: 验证迁移无漂移并运行相关回归**
+- [x] **Step 5: 验证迁移无漂移并运行相关回归**
 
 Run: `npx drizzle-kit generate` → Expected: 输出 `No schema changes, nothing to migrate`，不产生新文件。`npm run typecheck` → Expected: 退出码 0。`npm test -- tests/lib/draft-isolation.test.ts` → PASS。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/db/schema.ts drizzle/0003_community_interactions.sql drizzle/meta/0003_snapshot.json drizzle/meta/_journal.json lib/db/migrate.ts instrumentation.ts tests/lib/db/community-interactions-schema.test.ts
@@ -506,6 +507,7 @@ git commit -m "feat(community): 新增评论反应收藏关注话题众测六表
 ---
 
 ## Task 2: 状态机、目标校验、敏感钩子、互动校验限流与时间格式（tasks 1.3 + 4.1 规则）
+- [ ] Task 2: 状态机、目标校验、敏感钩子、互动校验限流与时间格式（tasks 1.3 + 4.1 规则）
 
 **Files:**
 - Create: `lib/community-status.ts`
@@ -1222,6 +1224,7 @@ git commit -m "feat(community): 新增社区状态机、目标校验、敏感钩
 ---
 
 ## Task 3: 社区查询层与公开过滤门禁（task 1.2 查询 + task 5.1 查询测试）
+- [ ] Task 3: 社区查询层与公开过滤门禁（task 1.2 查询 + task 5.1 查询测试）
 
 **Files:**
 - Create: `lib/community-queries.ts`
@@ -2326,6 +2329,7 @@ git commit -m "feat(community): 实现社区查询层与公开/待审/隐藏过�
 ---
 
 ## Task 4: 评论与楼中回复 Server Actions（task 2.1 写操作）
+- [ ] Task 4: 评论与楼中回复 Server Actions（task 2.1 写操作）
 
 **Files:**
 - Create: `app/(community)/interaction-state.ts`
@@ -2788,6 +2792,7 @@ git commit -m "feat(community): 实现评论与楼中回复 Actions、本人编�
 ---
 
 ## Task 5: 反应、收藏与关注切换 Server Actions（tasks 2.2 + 2.3 写操作）
+- [ ] Task 5: 反应、收藏与关注切换 Server Actions（tasks 2.2 + 2.3 写操作）
 
 **Files:**
 - Modify: `app/(community)/interaction-actions.ts`
@@ -3228,6 +3233,7 @@ git commit -m "feat(community): 实现反应收藏关注切换 Actions 与唯一
 ---
 
 ## Task 6: 互动区组件、分享卡片与三类详情页接入（tasks 2.1–2.3 展示 + 3.3）
+- [ ] Task 6: 互动区组件、分享卡片与三类详情页接入（tasks 2.1–2.3 展示 + 3.3）
 
 **Files:**
 - Create: `components/community/reaction-bar.tsx`
@@ -4250,6 +4256,7 @@ git commit -m "feat(community): 新增互动区组件、分享卡片并接入词
 ---
 
 ## Task 7: 话题发布、`/community` 列表/详情、导航入口与个人主页贡献（tasks 2.3 个人主页 + 3.1）
+- [ ] Task 7: 话题发布、`/community` 列表/详情、导航入口与个人主页贡献（tasks 2.3 个人主页 + 3.1）
 
 **Files:**
 - Modify: `app/(community)/interaction-actions.ts`（追加 `createTopicAction`、`deleteTopicAction`）
@@ -5425,6 +5432,7 @@ git commit -m "feat(community): 新增话题发布与社区列表详情、导航
 ---
 
 ## Task 8: 首页「社区热议」与 `/about` 社区口径（tasks 3.2 + 4.2 口径）
+- [ ] Task 8: 首页「社区热议」与 `/about` 社区口径（tasks 3.2 + 4.2 口径）
 
 **目标：** 首页只展示最新已发布话题（含空态与导航入口），`/about` 明确先审后显、管理员隐藏/恢复、众测非官方评分与徽章贡献口径。
 
@@ -5584,6 +5592,7 @@ git commit -m "feat(community): 首页接入已发布社区热议动态流并在
 ---
 
 ## Task 9: 众测投票/撤销 Actions、独立众测区块与官方评分隔离（tasks 4.1 + 4.2 隔离）
+- [ ] Task 9: 众测投票/撤销 Actions、独立众测区块与官方评分隔离（tasks 4.1 + 4.2 隔离）
 
 **目标：** 在 `community_votes` 独立实现 1–5 分投票、修改与撤销，助手页挂载带「社区众测 · 非官方评分」标注的独立区块；官方 `ScoreCard`、对比矩阵与 `assistant_scores` 数值完全不变。
 
@@ -5792,6 +5801,7 @@ git commit -m "feat(community): 实现独立众测投票与撤销并在助手页
 ---
 
 ## Task 10: `/admin` 社区评论/话题审核动作与同页分区（task 4.3）
+- [ ] Task 10: `/admin` 社区评论/话题审核动作与同页分区（task 4.3）
 
 **目标：** 在不改动管理员登录与内容审核状态机的前提下，新增评论/话题审核 Server Actions（鉴权、状态流转校验、`[community-audit]` 结构化日志），并在 `/admin` 同页追加待审/已公开最近 50 条/已隐藏分区与通过/隐藏/恢复按钮。
 
@@ -5989,6 +5999,7 @@ git commit -m "feat(community): 扩展 /admin 社区评论与话题审核分区�
 ---
 
 ## Task 11: 页面链路与权限回归、保护文件门禁与全量验证（tasks 5.1 + 5.2）
+- [ ] Task 11: 页面链路与权限回归、保护文件门禁与全量验证（tasks 5.1 + 5.2）
 
 **目标：** 固化草稿拒写、未登录只读、隐藏不可见、众测隔离与审核流转的端到端回归；核对公共保护文件与隔离门禁；完成四条全量命令、两档视口与普通登录用户/管理员双视角复核并输出验证记录。
 
