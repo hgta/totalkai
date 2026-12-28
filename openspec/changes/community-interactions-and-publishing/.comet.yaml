@@ -1,5 +1,5 @@
 workflow: full
-phase: design
+phase: build
 context_compression: off
 build_mode: null
 build_pause: null
@@ -10,7 +10,7 @@ isolation: null
 verify_mode: null
 auto_transition: true
 base_ref: 51d581fe81c7eb5d365374497493c4707a95aee6
-design_doc: null
+design_doc: docs/superpowers/specs/2026-12-27-community-interactions-and-publishing-design.md
 plan: null
 verify_result: pending
 verification_report: null
@@ -18,3 +18,5 @@ branch_status: pending
 created_at: 2026-12-27
 verified_at: null
 archived: false
+handoff_context: openspec/changes/community-interactions-and-publishing/.comet/handoff/design-context.json
+handoff_hash: acb10ce36a8b16682e72f368e7dce3dc85586bec6823606a0cf9365de02755bb
