@@ -1224,7 +1224,7 @@ git commit -m "feat(community): 新增社区状态机、目标校验、敏感钩
 ---
 
 ## Task 3: 社区查询层与公开过滤门禁（task 1.2 查询 + task 5.1 查询测试）
-- [ ] Task 3: 社区查询层与公开过滤门禁（task 1.2 查询 + task 5.1 查询测试）
+- [x] Task 3: 社区查询层与公开过滤门禁（task 1.2 查询 + task 5.1 查询测试）
 
 **Files:**
 - Create: `lib/community-queries.ts`
@@ -1236,7 +1236,7 @@ git commit -m "feat(community): 新增社区状态机、目标校验、敏感钩
   - 视图类型 `CommunityAuthorView`、`CommunityReactionSummary`、`CommunityCommentView`、`CommunityBookmarkView`、`CommunityFollowView`、`CommunityTopicView`、`CommunityVoteAggregate`、`CommunityContributionStats`、`CommunityModerationCommentView`、`CommunityModerationTopicView`。
   - 查询函数：`listCommentThread`、`getReactionSummaries`、`listUserReactions`、`isBookmarked`、`listBookmarksByUser`、`isFollowing`、`listFollowsByUser`、`countAssistantFollowers`、`listPublishedTopics`、`getPublishedTopic`、`listLatestPublishedTopics`、`getTopicForAuthor`、`countTopicFollowers`、`getCommunityVoteAggregates`、`getUserVotes`、`getCommunityContributionStats`、`listCommunityCommentsByStatus`、`listCommunityTopicsByStatus`、`getCommunityCommentById`、`getCommunityTopicById`。Task 4–11 均消费这些函数。
 
-- [ ] **Step 1: 写失败的查询层测试**
+- [x] **Step 1: 写失败的查询层测试**
 
 ```ts
 // tests/lib/community-queries.test.ts
@@ -1497,12 +1497,12 @@ describe('社区查询层与公开过滤', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-queries.test.ts`
 Expected: FAIL（`Cannot find module '@/lib/community-queries'`）。
 
-- [ ] **Step 3: 最小实现查询层**
+- [x] **Step 3: 最小实现查询层**
 
 ```ts
 // lib/community-queries.ts
@@ -2309,17 +2309,17 @@ export async function listCommentThread(
 }
 ```
 
-- [ ] **Step 4: 运行查询层测试确认通过**
+- [x] **Step 4: 运行查询层测试确认通过**
 
 Run: `npm test -- tests/lib/community-queries.test.ts`
 Expected: PASS（7 项测试全部通过）。
 
-- [ ] **Step 5: 相关回归**
+- [x] **Step 5: 相关回归**
 
 Run: `npm test -- tests/lib/community-targets.test.ts tests/lib/draft-isolation.test.ts tests/lib/queries.test.ts && npm run typecheck`
 Expected: PASS（目标校验/草稿隔离/既有官方查询不受影响；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-queries.ts tests/lib/community-queries.test.ts
