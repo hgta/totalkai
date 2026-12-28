@@ -2,7 +2,7 @@
 
 - [x] 1.1 在 `lib/db/schema.ts` 新增评论、反应、收藏、关注、话题、众测投票表与状态/唯一约束
 - [ ] 1.2 幂等迁移并在 `lib/queries.ts` 统一封装聚合查询，过滤非公开互动记录
-- [ ] 1.3 新增通用校验：所有互动写入前确认目标 `content_items.status = 'published'`
+- [x] 1.3 新增通用校验：所有互动写入前确认目标 `content_items.status = 'published'`
 
 ## 2. 评论、反应与收藏
 

@@ -507,7 +507,7 @@ git commit -m "feat(community): 新增评论反应收藏关注话题众测六表
 ---
 
 ## Task 2: 状态机、目标校验、敏感钩子、互动校验限流与时间格式（tasks 1.3 + 4.1 规则）
-- [ ] Task 2: 状态机、目标校验、敏感钩子、互动校验限流与时间格式（tasks 1.3 + 4.1 规则）
+- [x] Task 2: 状态机、目标校验、敏感钩子、互动校验限流与时间格式（tasks 1.3 + 4.1 规则）
 
 **Files:**
 - Create: `lib/community-status.ts`
@@ -530,7 +530,7 @@ git commit -m "feat(community): 新增评论反应收藏关注话题众测六表
   - `community-format.ts`: `formatCommunityDateTime(ms: number): string`。
   - `community-validation.ts` 追加：`COMMENT_MAX_LENGTH`、`TOPIC_TITLE_MAX_LENGTH`、`TOPIC_BODY_MAX_LENGTH`、`parseCommentInput`、`parseEditCommentInput`、`parseCommentIdInput`、`parseTopicInput`、`parseReactionInput`、`parseBookmarkInput`、`parseFollowInput`、`parseVoteInput`、`parseClearVoteInput`、`CommunityRateLimitAction`、`COMMUNITY_RATE_LIMITS`、`COMMUNITY_RATE_LIMIT_MAX_KEYS`、`communityRateLimitKey`、`consumeCommunityRateLimit`、`isCommunityRateLimited`、`getCommunityRateLimitCountForTests`、`getCommunityRateLimitSizeForTests`、`resetCommunityRateLimitsForTests`。Task 3–10 消费全部接口。
 
-- [ ] **Step 1: 写失败的状态机、目标校验、敏感钩子、格式化与校验限流测试**
+- [x] **Step 1: 写失败的状态机、目标校验、敏感钩子、格式化与校验限流测试**
 
 ```ts
 // tests/lib/community-status.test.ts
@@ -798,12 +798,12 @@ describe('社区互动频率限制（固定窗口）', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/lib/community-status.test.ts tests/lib/community-targets.test.ts tests/lib/community-moderation.test.ts tests/lib/community-format.test.ts tests/lib/community-interaction-validation.test.ts`
 Expected: FAIL（模块/导出不存在，`community-targets` 导入失败或断言为 `undefined`）。
 
-- [ ] **Step 3: 最小实现**
+- [x] **Step 3: 最小实现**
 
 ```ts
 // lib/community-status.ts
@@ -1204,17 +1204,17 @@ export function resetCommunityRateLimitsForTests(): void {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npm test -- tests/lib/community-status.test.ts tests/lib/community-targets.test.ts tests/lib/community-moderation.test.ts tests/lib/community-format.test.ts tests/lib/community-interaction-validation.test.ts`
 Expected: PASS（5 个测试文件全部通过）。
 
-- [ ] **Step 5: 相关回归**
+- [x] **Step 5: 相关回归**
 
 Run: `npm test -- tests/lib/community-validation.test.ts tests/lib/community-auth.test.ts && npm run typecheck`
 Expected: PASS（既有注册/登录校验与 15 分钟登录限流不受影响；`tsc --noEmit` 退出码 0）。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add lib/community-status.ts lib/community-targets.ts lib/community-moderation.ts lib/community-format.ts lib/community-validation.ts tests/lib/community-status.test.ts tests/lib/community-targets.test.ts tests/lib/community-moderation.test.ts tests/lib/community-format.test.ts tests/lib/community-interaction-validation.test.ts
