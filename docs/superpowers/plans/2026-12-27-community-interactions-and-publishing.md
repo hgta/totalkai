@@ -5999,7 +5999,7 @@ git commit -m "feat(community): 扩展 /admin 社区评论与话题审核分区�
 ---
 
 ## Task 11: 页面链路与权限回归、保护文件门禁与全量验证（tasks 5.1 + 5.2）
-- [ ] Task 11: 页面链路与权限回归、保护文件门禁与全量验证（tasks 5.1 + 5.2）
+- [x] Task 11: 页面链路与权限回归、保护文件门禁与全量验证（tasks 5.1 + 5.2）
 
 **目标：** 固化草稿拒写、未登录只读、隐藏不可见、众测隔离与审核流转的端到端回归；核对公共保护文件与隔离门禁；完成四条全量命令、两档视口与普通登录用户/管理员双视角复核并输出验证记录。
 
@@ -6013,7 +6013,7 @@ git commit -m "feat(community): 扩展 /admin 社区评论与话题审核分区�
 **Interfaces:**
 - Consumes: Task 1–10 的全部 Actions、查询层、页面与组件；`npm test`、`npm run typecheck`、`npm run lint`、`npm run build`、`bash scripts/backup-db.sh`。
 
-- [ ] **Step 1: 写失败的链路回归与保护门禁测试**
+- [x] **Step 1: 写失败的链路回归与保护门禁测试**
 
 ```tsx
 // tests/app/community-full-chain.test.tsx（组合用例，沿用 renderToStaticMarkup + 内存 SQLite）
@@ -6052,16 +6052,16 @@ it('公共保护文件与隔离门禁未被放宽', () => {
 })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npm test -- tests/app/community-full-chain.test.tsx tests/lib/community-protection-gates.test.ts`
 Expected: FAIL（回归测试文件与门禁用例尚未建立）。
 
-- [ ] **Step 3: 最小修复（仅针对暴露的问题）**
+- [x] **Step 3: 最小修复（仅针对暴露的问题）**
 
 按失败项回到对应 Task 的文件做最小修复，不修改公共保护文件（`lib/admin-session.ts`、`publishedOnly()`、`content_items.status` 流转、`ScoreCard`、对比矩阵、`assistant_scores`）、不改 `package.json` / 构建配置；若全部通过则记录无新增修复。
 
-- [ ] **Step 4: 运行全量测试与静态检查确认通过**
+- [x] **Step 4: 运行全量测试与静态检查确认通过**
 
 Run:
 ```bash
@@ -6069,14 +6069,14 @@ npm test && npm run typecheck && npm run lint && npm run build
 ```
 Expected: 四条命令全部退出码 0；`npm test` 全绿无跳过红项；`npm run build` 成功（构建产物不提交）。
 
-- [ ] **Step 5: 自检——页面链路、双视角与视口复核**
+- [x] **Step 5: 自检——页面链路、双视角与视口复核**
 
 - 页面链路逐项核对：进入页面 → 初始化请求 → 数据加载 → 操作提交；未登录访客只读并见登录引导，普通登录用户可评论/反应/收藏/关注/发帖/众测但不能进入 `/admin`，管理员可在 `/admin` 审核评论/话题；`totalk_community` 与 `totalk_admin` 两个 Cookie 互不通用，无普通用户权限放宽。
 - 视口复核：`1280×800` 与 `375×812` 下首页（含社区热议）、`/community`、`/community/[id]`、`/members/[username]`、三类详情页众测区块与 `/admin` 分区均无横向溢出，按钮热区 `min-h-11`。
 - 隐私与隔离复核：公开 HTML 与 RSC 载荷无邮箱/`password_hash`/`token_hash`；他人访问个人主页不渲染收藏/关注；众测标注「社区众测 · 非官方评分」且官方评分数值不变。
 - 上线前置：执行 `bash scripts/backup-db.sh` 备份 `data/totalkai.db`，确认 `drizzle/0003_community_interactions.sql` 与 `ensureCommunityInteractionTables` 幂等落地，无 DML。
 
-- [ ] **Step 6: 本地提交**
+- [x] **Step 6: 本地提交**
 
 ```bash
 git add tests/app/community-full-chain.test.tsx tests/lib/community-protection-gates.test.ts docs/superpowers/validation/2026-12-27-community-interactions-and-publishing.md
@@ -6084,8 +6084,8 @@ git commit -m "test(community): 完成页面链路与权限回归、保护文件
 ```
 
 **Task 11 Self-Review:**
-- [ ] **目标与 tasks.md 对齐**：5.1 四类隔离与审核流转用例齐备；5.2 四条命令与双视角复核均有实际结果记录，无略过红项。
-- [ ] **保护边界**：未改 `lib/admin-session.ts`、`publishedOnly()`、`content_items.status` 流转、官方 `ScoreCard`/对比矩阵/`assistant_scores`，未改 `package.json`，未夹带编译产物。
-- [ ] **提交约束**：最后一步为本地 `git commit`（不推送）；验证记录仅写实际执行结果，未执行项显式标注。
+- [x] **目标与 tasks.md 对齐**：5.1 四类隔离与审核流转用例齐备；5.2 四条命令与双视角复核均有实际结果记录，无略过红项。
+- [x] **保护边界**：未改 `lib/admin-session.ts`、`publishedOnly()`、`content_items.status` 流转、官方 `ScoreCard`/对比矩阵/`assistant_scores`，未改 `package.json`，未夹带编译产物。
+- [x] **提交约束**：最后一步为本地 `git commit`（不推送）；验证记录仅写实际执行结果，未执行项显式标注。
 
 
