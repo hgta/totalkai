@@ -11,6 +11,7 @@ import {
   communityFollows,
   communityReactions,
   communityTopics,
+  communityVotes,
   contentItems,
 } from '@/lib/db/schema'
 import { publishedOnly } from '@/lib/queries'
@@ -31,12 +32,14 @@ import {
 import {
   consumeCommunityRateLimit,
   parseBookmarkInput,
+  parseClearVoteInput,
   parseCommentIdInput,
   parseCommentInput,
   parseEditCommentInput,
   parseFollowInput,
   parseReactionInput,
   parseTopicInput,
+  parseVoteInput,
 } from '@/lib/community-validation'
 import { contentItemHref } from '@/lib/content-href'
 import {
@@ -524,5 +527,102 @@ export async function deleteTopicAction(input: {
   revalidatePath('/community')
   revalidatePath('/admin')
   revalidatePath(`/members/${user.username}`)
+  return { ok: true }
+}
+
+export async function submitVoteAction(input: {
+  assistantId?: unknown
+  dimId?: unknown
+  score?: unknown
+}): Promise<InteractionToggleResult> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { ok: false, message: LOGIN_REQUIRED_ERROR }
+  }
+  // parseVoteInput 会把数字字符串强转为 number；投票 Action 仅接受数字分数。
+  if (typeof input.score !== 'number') {
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  const parsed = parseVoteInput(input)
+  if (!parsed.success) {
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  const db = getDb()
+  const assistant = await requirePublishedAssistant(db, parsed.data.assistantId)
+  if (!assistant) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  if (!consumeCommunityRateLimit('vote', user.id)) {
+    return { ok: false, message: RATE_LIMITED_ERROR }
+  }
+  const now = Date.now()
+  try {
+    const existing = db
+      .select({ id: communityVotes.id })
+      .from(communityVotes)
+      .where(and(
+        eq(communityVotes.userId, user.id),
+        eq(communityVotes.assistantId, parsed.data.assistantId),
+        eq(communityVotes.dimId, parsed.data.dimId),
+      ))
+      .limit(1)
+      .all()
+    if (existing[0]) {
+      db.update(communityVotes)
+        .set({ score: parsed.data.score, updatedAt: now })
+        .where(eq(communityVotes.id, existing[0].id))
+        .run()
+    } else {
+      db.insert(communityVotes).values({
+        id: randomUUID(),
+        userId: user.id,
+        assistantId: parsed.data.assistantId,
+        dimId: parsed.data.dimId,
+        score: parsed.data.score,
+        createdAt: now,
+        updatedAt: now,
+      }).run()
+    }
+  } catch (error) {
+    console.error('提交众测投票失败', error)
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  revalidatePath(`/assistants/${assistant.slug}`)
+  return { ok: true }
+}
+
+export async function clearVoteAction(input: {
+  assistantId?: unknown
+  dimId?: unknown
+}): Promise<InteractionToggleResult> {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { ok: false, message: LOGIN_REQUIRED_ERROR }
+  }
+  const parsed = parseClearVoteInput(input)
+  if (!parsed.success) {
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  const db = getDb()
+  const assistant = await requirePublishedAssistant(db, parsed.data.assistantId)
+  if (!assistant) {
+    return { ok: false, message: TARGET_UNAVAILABLE_ERROR }
+  }
+  if (!consumeCommunityRateLimit('vote', user.id)) {
+    return { ok: false, message: RATE_LIMITED_ERROR }
+  }
+  try {
+    db.delete(communityVotes)
+      .where(and(
+        eq(communityVotes.userId, user.id),
+        eq(communityVotes.assistantId, parsed.data.assistantId),
+        eq(communityVotes.dimId, parsed.data.dimId),
+      ))
+      .run()
+  } catch (error) {
+    console.error('撤销众测投票失败', error)
+    return { ok: false, message: INTERACTION_GENERIC_ERROR }
+  }
+  revalidatePath(`/assistants/${assistant.slug}`)
   return { ok: true }
 }

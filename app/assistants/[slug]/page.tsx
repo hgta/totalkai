@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ScoreCard } from '@/components/content/score-card'
 import { EvidenceCard } from '@/components/content/evidence-card'
 import { DimensionRadar } from '@/components/visuals/dimension-radar'
+import { CommunityVotePanel } from '@/components/community/community-vote-panel'
 import { InteractionSection } from '@/components/community/interaction-section'
 import { getCurrentUser } from '@/lib/community-auth'
 import { getDb } from '@/lib/db/client'
@@ -122,6 +123,7 @@ export default async function AssistantDetailPage({
         summary={profile.summary}
         user={user}
       />
+      <CommunityVotePanel assistantId={profile.id} user={user} />
     </article>
   )
 }
