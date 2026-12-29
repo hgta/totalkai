@@ -15,6 +15,10 @@ export async function register() {
   try {
     const db = getDb()
     migrate(db, { migrationsFolder: process.env.MIGRATIONS_FOLDER ?? './drizzle' })
+    const { ensureCommunityTables } = await import('./lib/db/migrate')
+    ensureCommunityTables(db)
+    const { ensureCommunityInteractionTables } = await import('./lib/db/migrate')
+    ensureCommunityInteractionTables(db)
     const { runSeed } = await import('./scripts/seed-content')
     const { created } = runSeed(db)
     if (created > 0) console.log(`[seed] 启动补齐 ${created} 条内容`)

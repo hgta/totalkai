@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { ConceptSection } from '@/components/content/concept-section'
 import { CriteriaCard } from '@/components/content/criteria-card'
+import { DimensionMap } from '@/components/visuals/dimension-map'
 import { EVALUATION_DIMENSIONS } from '@/lib/evaluation-dimensions'
 
 export const metadata: Metadata = {
@@ -18,6 +19,8 @@ export default function MethodologyPage() {
           本页口径与首页评测罗盘、助手评分卡、横向对比完全同源。
         </p>
       </header>
+
+      <DimensionMap />
 
       <ol className="space-y-4">
         {EVALUATION_DIMENSIONS.map((dim, i) => (

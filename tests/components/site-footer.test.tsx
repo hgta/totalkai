@@ -4,6 +4,8 @@ import { AUTHORITATIVE_SITES } from '@/lib/authoritative-sites'
 import { SiteFooter } from '@/components/site-footer'
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+vi.mock('@/lib/community-auth', () => ({ getCurrentUser: async () => null }))
+vi.mock('@/app/(community)/actions', () => ({ logoutAction: async () => {} }))
 
 import RootLayout, { metadata } from '@/app/layout'
 
@@ -29,8 +31,8 @@ describe('SiteFooter 分层页脚', () => {
 })
 
 describe('根布局宽屏主容器', () => {
-  it('使用 max-w-7xl 响应式容器并保留 lang 与 metadata', () => {
-    const html = renderToStaticMarkup(<RootLayout>内容</RootLayout>)
+  it('使用 max-w-7xl 响应式容器并保留 lang 与 metadata', async () => {
+    const html = renderToStaticMarkup(await RootLayout({ children: '内容' }))
     expect(html).toContain('<html lang="zh-CN">')
     expect(html).toMatch(
       /<main class="[^"]*max-w-7xl[^"]*px-4 py-8 sm:px-6 lg:px-8 lg:py-12[^"]*"/,

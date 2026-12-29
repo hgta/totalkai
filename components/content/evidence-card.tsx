@@ -22,15 +22,15 @@ function formatDate(value?: number): string | null {
 export function EvidenceCard({ source, dataDate, aiGenerated, demo }: EvidenceCardProps) {
   const date = formatDate(dataDate)
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+    <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-card">
       <div className="flex flex-wrap items-center gap-2">
         {demo ? (
-          <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+          <span className="rounded-pill bg-brand-amber/10 px-2 py-0.5 text-xs font-medium text-brand-amber">
             演示数据
           </span>
         ) : null}
         {aiGenerated ? (
-          <span className="rounded bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-700">
+          <span className="rounded-pill bg-surface-subtle px-2 py-0.5 text-xs font-medium text-ink-secondary">
             AI 生成 · 待人工复核
           </span>
         ) : null}
@@ -38,14 +38,14 @@ export function EvidenceCard({ source, dataDate, aiGenerated, demo }: EvidenceCa
       <dl className="mt-3 space-y-1 text-sm">
         {source ? (
           <div className="flex gap-2">
-            <dt className="text-slate-500">来源</dt>
-            <dd className="text-slate-800">{source}</dd>
+            <dt className="text-ink-muted">来源</dt>
+            <dd className="text-ink-primary">{source}</dd>
           </div>
         ) : null}
         {date ? (
           <div className="flex gap-2">
-            <dt className="text-slate-500">数据日期</dt>
-            <dd className="text-slate-800">{date}</dd>
+            <dt className="text-ink-muted">数据日期</dt>
+            <dd className="text-ink-primary">{date}</dd>
           </div>
         ) : null}
       </dl>

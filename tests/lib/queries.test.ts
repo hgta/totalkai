@@ -186,4 +186,13 @@ describe('扩展表关联查询', () => {
     expect(rows.every((r) => r.status === 'published')).toBe(true)
     expect(rows).toHaveLength(4)
   })
+
+  // 草稿助手的评分不得进入已发布助手列表或 sitemap
+  it('草稿助手的评分不进入已发布助手列表或 sitemap', async () => {
+    const profiles = await listAssistantProfiles(db)
+    expect(profiles.map((p) => p.slug)).toEqual(['pub-assistant'])
+    const sitemapRows = await getAllPublishedContent(db)
+    expect(sitemapRows.some((r) => r.slug === 'draft-assistant')).toBe(false)
+    expect(sitemapRows.some((r) => r.title === '草稿词条')).toBe(false)
+  })
 })

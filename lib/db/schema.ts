@@ -89,3 +89,180 @@ export const assistantScores = sqliteTable(
     uniqueIndex('assistant_scores_assistant_dim_unique').on(t.assistantId, t.dimId),
   ],
 )
+
+export const COMMUNITY_USER_STATUSES = ['active', 'disabled'] as const
+export type CommunityUserStatus = (typeof COMMUNITY_USER_STATUSES)[number]
+
+/** 社区用户：邮箱与用户名唯一，密码仅存 scrypt 哈希，不参与公开内容查询。 */
+export const communityUsers = sqliteTable(
+  'community_users',
+  {
+    id: text('id').primaryKey(),
+    email: text('email').notNull(),
+    username: text('username').notNull(),
+    nickname: text('nickname').notNull(),
+    passwordHash: text('password_hash').notNull(),
+    avatarSeed: text('avatar_seed').notNull(),
+    bio: text('bio').notNull().default(''),
+    status: text('status').$type<CommunityUserStatus>().notNull().default('active'),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('community_users_email_unique').on(t.email),
+    uniqueIndex('community_users_username_unique').on(t.username),
+  ],
+)
+
+/** 社区会话：只存 token 的 SHA-256 哈希，外键级联删除。 */
+export const communitySessions = sqliteTable(
+  'community_sessions',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => communityUsers.id, { onDelete: 'cascade' }),
+    expiresAt: integer('expires_at').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [
+    index('community_sessions_user_idx').on(t.userId),
+    index('community_sessions_expires_idx').on(t.expiresAt),
+  ],
+)
+
+export type CommunityUserRow = InferSelectModel<typeof communityUsers>
+export type CommunitySessionRow = InferSelectModel<typeof communitySessions>
+
+export const COMMUNITY_CONTENT_STATUSES = ['in-review', 'published', 'hidden', 'deleted'] as const
+export type CommunityContentStatus = (typeof COMMUNITY_CONTENT_STATUSES)[number]
+
+export const COMMUNITY_REACTION_KINDS = ['useful', 'agree', 'question'] as const
+export type CommunityReactionKind = (typeof COMMUNITY_REACTION_KINDS)[number]
+
+export const COMMUNITY_REACTION_TARGET_TYPES = ['content', 'comment'] as const
+export type CommunityReactionTargetType = (typeof COMMUNITY_REACTION_TARGET_TYPES)[number]
+
+export const COMMUNITY_FOLLOW_TARGET_TYPES = ['assistant', 'topic'] as const
+export type CommunityFollowTargetType = (typeof COMMUNITY_FOLLOW_TARGET_TYPES)[number]
+
+export const COMMUNITY_TOPIC_KINDS = ['topic', 'question'] as const
+export type CommunityTopicKind = (typeof COMMUNITY_TOPIC_KINDS)[number]
+
+/** 社区评论与楼中回复：默认待审，本人删除置 deleted，不物理删除。 */
+export const communityComments = sqliteTable(
+  'community_comments',
+  {
+    id: text('id').primaryKey(),
+    targetType: text('target_type').$type<ContentType>().notNull(),
+    targetId: text('target_id').notNull(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    parentId: text('parent_id'),
+    body: text('body').notNull(),
+    status: text('status').$type<CommunityContentStatus>().notNull().default('in-review'),
+    editedAt: integer('edited_at'),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    index('community_comments_target_idx').on(t.targetType, t.targetId, t.status, t.createdAt),
+    index('community_comments_user_idx').on(t.userId, t.status),
+    index('community_comments_parent_idx').on(t.parentId),
+    index('community_comments_status_idx').on(t.status, t.createdAt),
+  ],
+)
+
+/** 社区反应：同一用户对同一目标同一类型至多一条。 */
+export const communityReactions = sqliteTable(
+  'community_reactions',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    targetType: text('target_type').$type<CommunityReactionTargetType>().notNull(),
+    targetId: text('target_id').notNull(),
+    kind: text('kind').$type<CommunityReactionKind>().notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('community_reactions_user_unique').on(t.userId, t.targetType, t.targetId, t.kind),
+    index('community_reactions_target_idx').on(t.targetType, t.targetId, t.kind),
+  ],
+)
+
+/** 社区收藏：仅收藏已发布内容，取消即物理删除本人记录。 */
+export const communityBookmarks = sqliteTable(
+  'community_bookmarks',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    contentId: text('content_id').notNull().references(() => contentItems.id, { onDelete: 'cascade' }),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('community_bookmarks_user_unique').on(t.userId, t.contentId),
+    index('community_bookmarks_user_idx').on(t.userId, t.createdAt),
+  ],
+)
+
+/** 社区关注：关注已发布助手档案或话题，取消即物理删除本人记录。 */
+export const communityFollows = sqliteTable(
+  'community_follows',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    targetType: text('target_type').$type<CommunityFollowTargetType>().notNull(),
+    targetId: text('target_id').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('community_follows_user_unique').on(t.userId, t.targetType, t.targetId),
+    index('community_follows_target_idx').on(t.targetType, t.targetId),
+  ],
+)
+
+/** 社区话题与提问：默认待审，关联内容可空，关联内容下架后公开查询按未发布处理。 */
+export const communityTopics = sqliteTable(
+  'community_topics',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<CommunityTopicKind>().notNull(),
+    title: text('title').notNull(),
+    body: text('body').notNull(),
+    dimensionId: text('dimension_id'),
+    relatedContentId: text('related_content_id').references(() => contentItems.id, { onDelete: 'set null' }),
+    status: text('status').$type<CommunityContentStatus>().notNull().default('in-review'),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    index('community_topics_status_idx').on(t.status, t.createdAt),
+    index('community_topics_user_idx').on(t.userId, t.status),
+    index('community_topics_dimension_idx').on(t.dimensionId, t.status),
+  ],
+)
+
+/** 社区众测投票：用户 × 已发布助手档案 × 评测维度唯一，独立于 assistant_scores。 */
+export const communityVotes = sqliteTable(
+  'community_votes',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    assistantId: text('assistant_id').notNull().references(() => contentItems.id, { onDelete: 'cascade' }),
+    dimId: text('dim_id').notNull(),
+    score: integer('score').notNull(),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('community_votes_user_unique').on(t.userId, t.assistantId, t.dimId),
+    index('community_votes_assistant_idx').on(t.assistantId, t.dimId),
+  ],
+)
+
+export type CommunityCommentRow = InferSelectModel<typeof communityComments>
+export type CommunityReactionRow = InferSelectModel<typeof communityReactions>
+export type CommunityBookmarkRow = InferSelectModel<typeof communityBookmarks>
+export type CommunityFollowRow = InferSelectModel<typeof communityFollows>
+export type CommunityTopicRow = InferSelectModel<typeof communityTopics>
+export type CommunityVoteRow = InferSelectModel<typeof communityVotes>

@@ -3,12 +3,15 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { logoutAction } from '@/app/(community)/actions'
+import type { CommunityUserView } from '@/lib/community-auth'
 
 const NAV_ITEMS = [
   { href: '/', label: '首页' },
   { href: '/wiki', label: '评测知识库' },
   { href: '/assistants', label: '助手档案' },
   { href: '/reviews', label: '评测文章' },
+  { href: '/community', label: '社区' },
   { href: '/compare', label: '横向对比' },
   { href: '/methodology', label: '评测方法论' },
   { href: '/about', label: '数据说明' },
@@ -18,7 +21,40 @@ function isActive(pathname: string, href: string): boolean {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SiteHeader() {
+function CommunityAuthControls({
+  user,
+  onNavigate,
+}: {
+  user: CommunityUserView | null
+  onNavigate?: () => void
+}) {
+  if (!user) {
+    return (
+      <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
+        <Link href="/login" onClick={onNavigate} className="flex min-h-11 items-center justify-center rounded-card px-3 text-sm font-medium text-ink-inverse hover:bg-ink-inverse/10 focus-ring">
+          登录
+        </Link>
+        <Link href="/register" onClick={onNavigate} className="flex min-h-11 items-center justify-center rounded-card bg-brand-coralLight px-3 text-sm font-semibold text-brand-ink hover:opacity-90 focus-ring">
+          注册
+        </Link>
+      </div>
+    )
+  }
+  return (
+    <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
+      <Link href={`/members/${user.username}`} onClick={onNavigate} className="flex min-h-11 items-center justify-center rounded-card px-3 text-sm font-medium text-ink-inverse hover:bg-ink-inverse/10 focus-ring">
+        {user.nickname}
+      </Link>
+      <form action={logoutAction}>
+        <button type="submit" onClick={onNavigate} className="flex min-h-11 w-full items-center justify-center rounded-card border border-ink-inverse/30 px-3 text-sm font-medium text-ink-inverse hover:bg-ink-inverse/10 focus-ring md:w-auto">
+          退出登录
+        </button>
+      </form>
+    </div>
+  )
+}
+
+export function SiteHeader({ user }: { user: CommunityUserView | null }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname() ?? '/'
 
@@ -51,25 +87,28 @@ export function SiteHeader() {
           菜单
         </button>
 
-        <nav aria-label="主导航" className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(pathname, item.href)
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={`min-h-11 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-ring ${
-                  active
-                    ? 'bg-ink-inverse/15 text-ink-inverse'
-                    : 'text-ink-inverse/85 hover:bg-ink-inverse/10 hover:text-ink-inverse'
-                }`}
-              >
-                {item.label}
-              </Link>
-            )
-          })}
-        </nav>
+        <div className="hidden flex-1 flex-col items-end gap-2 md:flex">
+          <nav aria-label="主导航" className="flex flex-wrap items-center justify-end gap-1">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(pathname, item.href)
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`min-h-11 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-ring ${
+                    active
+                      ? 'bg-ink-inverse/15 text-ink-inverse'
+                      : 'text-ink-inverse/85 hover:bg-ink-inverse/10 hover:text-ink-inverse'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+          </nav>
+          <CommunityAuthControls user={user} />
+        </div>
       </div>
 
       {open ? (
@@ -94,6 +133,9 @@ export function SiteHeader() {
                 </li>
               )
             })}
+            <li className="pt-2">
+              <CommunityAuthControls user={user} onNavigate={() => setOpen(false)} />
+            </li>
           </ul>
         </nav>
       ) : null}

@@ -37,6 +37,22 @@ export default function AboutPage() {
         </p>
       </Section>
 
+      <Section title="社区内容与众测口径">
+        <p>
+          社区评论、回复、话题与提问均遵循「先审后显」：提交后进入待审状态，审核通过才对外公开；
+          已发布内容被编辑后回到待审，重新审核通过后才再次显示。管理员可对已公开内容执行隐藏或恢复，
+          隐藏与已删除内容均不进入公开列表与计数。
+        </p>
+        <p className="mt-2">
+          助手评分卡中的社区众测区块标注「社区众测 · 非官方评分」，其投票数据独立存放，
+          不计入官方评分与榜单，也不用于生成官方评测结论。
+        </p>
+        <p className="mt-2">
+          社区徽章等级由已发布公开贡献数（评论数与话题数）驱动，隐藏、待审与已删除内容不计入；
+          个人主页的收藏与关注列表仅本人可见。
+        </p>
+      </Section>
+
       <Section title="演示数据声明">
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <p className="text-sm text-amber-900">

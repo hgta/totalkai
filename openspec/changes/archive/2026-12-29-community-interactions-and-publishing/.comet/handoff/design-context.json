@@ -1,0 +1,18 @@
+{
+  "change": "community-interactions-and-publishing",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "acb10ce36a8b16682e72f368e7dce3dc85586bec6823606a0cf9365de02755bb",
+  "files": [
+    { "path": "openspec/changes/community-interactions-and-publishing/proposal.md", "sha256": "8a6b8b8f23f1013cb2e7d701cce6baf7d0edd8e16f4334af57d5bc4eb0747143" },
+    { "path": "openspec/changes/community-interactions-and-publishing/design.md", "sha256": "e214300a984d5d762a5c8b7391aea0d97897ebabbded4aee980c5bfe032c0c6f" },
+    { "path": "openspec/changes/community-interactions-and-publishing/tasks.md", "sha256": "ba8b79952e68468bf3f770a69641d941a8945983caa1966b30a67386a362ba75" },
+    { "path": "openspec/changes/community-interactions-and-publishing/specs/community-interactions/spec.md", "sha256": "3e457cbd0a71177ff75fcaf4ecd4a8b3f5d36deb2c94b1c6e68b536a034b61b0" },
+    { "path": "openspec/changes/community-interactions-and-publishing/specs/community-topics/spec.md", "sha256": "548b4500f44ad6e2ea76b38832147b7cf69cd6a508c1823d352d1fb0583a5425" },
+    { "path": "openspec/changes/community-interactions-and-publishing/specs/content-repository/spec.md", "sha256": "949b5c0989b84afba36277ed9171668481c4e04b2e154edcb31ea30d771ad340" },
+    { "path": "openspec/changes/community-interactions-and-publishing/specs/crowdsourced-voting/spec.md", "sha256": "c5bff72ed33f8c94fd0f6af8dd51dca416f3eb5649192a3552c4cfd10c85cb77" },
+    { "path": "openspec/changes/community-interactions-and-publishing/specs/evaluation-transparency/spec.md", "sha256": "1ce4672d79ea77d1db35ec18155e5bccb524bbb467ffb6ce676e3e2330ccd700" }
+  ]
+}

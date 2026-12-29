@@ -5,6 +5,8 @@ import { CriteriaCard } from '@/components/content/criteria-card'
 import { DefinitionCard } from '@/components/content/definition-card'
 import { EvidenceCard } from '@/components/content/evidence-card'
 import { MarkdownContent } from '@/components/content/markdown-content'
+import { InteractionSection } from '@/components/community/interaction-section'
+import { getCurrentUser } from '@/lib/community-auth'
 import { getDb } from '@/lib/db/client'
 import { DIMENSION_BY_ID } from '@/lib/evaluation-dimensions'
 import { getWikiBySlug, listWikiEntries } from '@/lib/queries'
@@ -58,6 +60,7 @@ export default async function WikiDetailPage({
   }
 
   const dim = entry.dimId ? DIMENSION_BY_ID[entry.dimId] : undefined
+  const user = await getCurrentUser()
 
   return (
     <article>
@@ -106,6 +109,15 @@ export default async function WikiDetailPage({
           ) : null}
         </aside>
       </div>
+
+      <InteractionSection
+        targetType="wiki"
+        targetId={entry.id}
+        slug={entry.slug}
+        title={entry.title}
+        summary={entry.summary}
+        user={user}
+      />
     </article>
   )
 }
