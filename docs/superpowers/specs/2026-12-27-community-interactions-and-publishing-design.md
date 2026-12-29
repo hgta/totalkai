@@ -2,6 +2,8 @@
 comet_change: community-interactions-and-publishing
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-29-community-interactions-and-publishing
+status: final
 ---
 
 # 社区互动、话题与众测 · 技术设计

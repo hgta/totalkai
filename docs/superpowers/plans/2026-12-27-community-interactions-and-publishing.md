@@ -2,6 +2,7 @@
 change: community-interactions-and-publishing
 design-doc: docs/superpowers/specs/2026-12-27-community-interactions-and-publishing-design.md
 base-ref: ee53ab8d92d38c1e047f5bfb2437cb62f91defe9
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 # 社区互动、话题与众测 实施计划
@@ -77,6 +78,7 @@ base-ref: ee53ab8d92d38c1e047f5bfb2437cb62f91defe9
 | `app/about/page.tsx` | 新增「社区内容与众测口径」小节 |
 | `tests/**` | 上述模块的 schema/纯函数/查询/Actions/组件/页面/隔离/验证测试 |
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 1: 互动数据模型、0003 迁移与幂等补表守卫（tasks 1.1 + 1.2 迁移）
@@ -504,6 +506,7 @@ git add lib/db/schema.ts drizzle/0003_community_interactions.sql drizzle/meta/00
 git commit -m "feat(community): 新增评论反应收藏关注话题众测六表与 0003 幂等迁移"
 ```
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 2: 状态机、目标校验、敏感钩子、互动校验限流与时间格式（tasks 1.3 + 4.1 规则）
@@ -1221,6 +1224,7 @@ git add lib/community-status.ts lib/community-targets.ts lib/community-moderatio
 git commit -m "feat(community): 新增社区状态机、目标校验、敏感钩子、互动校验与固定窗口限流"
 ```
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 3: 社区查询层与公开过滤门禁（task 1.2 查询 + task 5.1 查询测试）
@@ -2326,6 +2330,7 @@ git add lib/community-queries.ts tests/lib/community-queries.test.ts
 git commit -m "feat(community): 实现社区查询层与公开/待审/隐藏过滤门禁"
 ```
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 4: 评论与楼中回复 Server Actions（task 2.1 写操作）
@@ -2789,6 +2794,7 @@ git add "app/(community)/interaction-state.ts" "app/(community)/interaction-acti
 git commit -m "feat(community): 实现评论与楼中回复 Actions、本人编辑删除与重新待审"
 ```
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 5: 反应、收藏与关注切换 Server Actions（tasks 2.2 + 2.3 写操作）
@@ -3230,6 +3236,7 @@ git add "app/(community)/interaction-actions.ts" tests/app/interaction-toggle-ac
 git commit -m "feat(community): 实现反应收藏关注切换 Actions 与唯一约束幂等处理"
 ```
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 6: 互动区组件、分享卡片与三类详情页接入（tasks 2.1–2.3 展示 + 3.3）
@@ -4253,6 +4260,7 @@ git add components/community "app/wiki/[slug]/page.tsx" "app/assistants/[slug]/p
 git commit -m "feat(community): 新增互动区组件、分享卡片并接入词条/助手/评测文章详情页"
 ```
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 7: 话题发布、`/community` 列表/详情、导航入口与个人主页贡献（tasks 2.3 个人主页 + 3.1）
@@ -5429,6 +5437,7 @@ git commit -m "feat(community): 新增话题发布与社区列表详情、导航
 - [x] **隐私与过滤**：`listBookmarksByUser` / `listFollowsByUser` 仅本人调用，且只返回仍为 `published` 的目标；他人视角不触发查询；徽章由 `getCommunityContributionStats().total` 驱动。
 - [x] **视觉与提交**：无字面色值与外链图片，按钮复用 `min-h-11` / `focus-ring`；最后一步为本地 `git commit`（不推送）。
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 8: 首页「社区热议」与 `/about` 社区口径（tasks 3.2 + 4.2 口径）
@@ -5589,6 +5598,7 @@ git commit -m "feat(community): 首页接入已发布社区热议动态流并在
 - [x] **过滤与降级**：动态流数据只经 `listLatestPublishedTopics`，首页 try/catch 异常降级空态，不改动 `lib/queries.ts` 的 `publishedOnly()`。
 - [x] **视觉与提交**：仅用 token 类与 `min-h-11` / `focus-ring`；最后一步本地 `git commit`（不推送）。
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 9: 众测投票/撤销 Actions、独立众测区块与官方评分隔离（tasks 4.1 + 4.2 隔离）
@@ -5798,6 +5808,7 @@ git commit -m "feat(community): 实现独立众测投票与撤销并在助手页
 - [x] **物理隔离**：仅读写 `community_votes` 与 `getCommunityVoteAggregates`；不改 `assistant_scores`、`ScoreCard`、对比矩阵、榜单；每次写操作重校验 `getCurrentUser()` 与已发布助手。
 - [x] **视觉与提交**：token 类 + `min-h-11` / `focus-ring`，无字面色值；最后一步本地 `git commit`（不推送）。
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 10: `/admin` 社区评论/话题审核动作与同页分区（task 4.3）
@@ -5996,6 +6007,7 @@ git commit -m "feat(community): 扩展 /admin 社区评论与话题审核分区�
 - [x] **鉴权与流转**：两个审核 Action 入口均调 `assertAdmin`（`totalk_admin` HMAC），社区会话无效；`nextModerationStatus` 拒绝 `deleted` 与非法流转；`lib/admin-session.ts` 未改。
 - [x] **视觉与提交**：`/admin` 同页分区、复用既有 token 与 `min-h-11`；最后一步本地 `git commit`（不推送）。
 
+archived-with: 2026-12-29-community-interactions-and-publishing
 ---
 
 ## Task 11: 页面链路与权限回归、保护文件门禁与全量验证（tasks 5.1 + 5.2）
