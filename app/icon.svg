@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="totalk.ai">
+  <rect width="64" height="64" rx="14" fill="#0B1B33"/>
+  <rect x="10" y="10" width="44" height="44" rx="10" fill="#3B5BDB"/>
+  <path d="M20 20h24v7h-8.5v18h-7V27H20z" fill="#F8FAFC"/>
+  <circle cx="49" cy="49" r="7" fill="#FFA94D"/>
+</svg>
