@@ -29,6 +29,13 @@
       "when": 1798469510841,
       "tag": "0003_community_interactions",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798808530551,
+      "tag": "0004_ai_eval_agent",
+      "breakpoints": true
     }
   ]
 }

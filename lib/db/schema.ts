@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import { index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 import type { InferSelectModel } from 'drizzle-orm'
 
 /** 内容类型。后续 change 新增内容类型时需在此登记。 */
@@ -266,3 +266,77 @@ export type CommunityBookmarkRow = InferSelectModel<typeof communityBookmarks>
 export type CommunityFollowRow = InferSelectModel<typeof communityFollows>
 export type CommunityTopicRow = InferSelectModel<typeof communityTopics>
 export type CommunityVoteRow = InferSelectModel<typeof communityVotes>
+
+/** Agent 评测模型连接：ownerUserId 为空表示管理员创建的平台共享连接，仅存加密后的密钥。 */
+export const agentModelConnections = sqliteTable(
+  'agent_model_connections',
+  {
+    id: text('id').primaryKey(),
+    ownerUserId: text('owner_user_id').references(() => communityUsers.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    providerType: text('provider_type').$type<'volcengine' | 'openai-compatible'>().notNull(),
+    baseUrl: text('base_url').notNull(),
+    modelId: text('model_id').notNull(),
+    apiKeyCipher: text('api_key_cipher').notNull(),
+    apiKeyMask: text('api_key_mask').notNull(),
+    status: text('status').$type<'active' | 'error'>().notNull().default('active'),
+    lastCheckedAt: integer('last_checked_at'),
+    lastError: text('last_error'),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    index('agent_model_connections_owner_created_idx').on(t.ownerUserId, t.createdAt),
+  ],
+)
+
+/** Agent 评测运行记录：connectionId 不设外键，连接删除后仍保留历史并靠 connectionName 展示。 */
+export const agentEvalRuns = sqliteTable(
+  'agent_eval_runs',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull().references(() => communityUsers.id, { onDelete: 'cascade' }),
+    connectionId: text('connection_id').notNull(),
+    connectionName: text('connection_name').notNull(),
+    scoringMode: text('scoring_mode').$type<'keyword' | 'llm-judge'>().notNull(),
+    status: text('status').$type<'completed' | 'failed'>().notNull(),
+    total: integer('total').notNull(),
+    completed: integer('completed').notNull(),
+    failed: integer('failed').notNull(),
+    passRate: integer('pass_rate').notNull(),
+    averageScore: real('average_score').notNull(),
+    totalDurationMs: integer('total_duration_ms').notNull(),
+    totalTokens: integer('total_tokens').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [
+    index('agent_eval_runs_user_created_idx').on(t.userId, t.createdAt),
+  ],
+)
+
+/** Agent 评测逐条明细：score 为 null 表示 unscored，运行删除时级联删除。 */
+export const agentEvalRunItems = sqliteTable(
+  'agent_eval_run_items',
+  {
+    id: text('id').primaryKey(),
+    runId: text('run_id').notNull().references(() => agentEvalRuns.id, { onDelete: 'cascade' }),
+    caseIndex: integer('case_index').notNull(),
+    title: text('title').notNull(),
+    prompt: text('prompt').notNull(),
+    modelOutput: text('model_output').notNull(),
+    score: real('score'),
+    passed: integer('passed').notNull().default(0),
+    reason: text('reason'),
+    error: text('error'),
+    durationMs: integer('duration_ms').notNull(),
+    promptTokens: integer('prompt_tokens').notNull(),
+    completionTokens: integer('completion_tokens').notNull(),
+  },
+  (t) => [
+    index('agent_eval_run_items_run_case_idx').on(t.runId, t.caseIndex),
+  ],
+)
+
+export type AgentModelConnectionRow = InferSelectModel<typeof agentModelConnections>
+export type AgentEvalRunRow = InferSelectModel<typeof agentEvalRuns>
+export type AgentEvalRunItemRow = InferSelectModel<typeof agentEvalRunItems>

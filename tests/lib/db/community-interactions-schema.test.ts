@@ -136,7 +136,7 @@ describe('社区互动 schema 与 0003 迁移', () => {
     const journal = JSON.parse(readFileSync('drizzle/meta/_journal.json', 'utf8')) as {
       entries: { idx: number; tag: string; breakpoints: boolean }[]
     }
-    expect(journal.entries.map((entry) => entry.idx)).toEqual([0, 1, 2, 3])
+    expect(journal.entries.map((entry) => entry.idx)).toEqual([0, 1, 2, 3, 4])
     expect(journal.entries[3]).toMatchObject({ tag: '0003_community_interactions', breakpoints: true })
     const sql = readFileSync('drizzle/0003_community_interactions.sql', 'utf8')
     expect(sql).toContain('--> statement-breakpoint')

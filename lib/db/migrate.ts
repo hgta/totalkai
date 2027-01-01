@@ -112,10 +112,69 @@ export function ensureCommunityInteractionTables(db: AppDb): void {
   `)
 }
 
+/**
+ * Agent 评测三表启动期幂等补表守护。
+ * 只包含 CREATE TABLE/INDEX IF NOT EXISTS，不含 DML，可安全重复执行。
+ */
+export function ensureAgentHarnessTables(db: AppDb): void {
+  db.$client.exec(`
+    CREATE TABLE IF NOT EXISTS agent_model_connections (
+      id text PRIMARY KEY NOT NULL,
+      owner_user_id text REFERENCES community_users(id) ON DELETE CASCADE,
+      name text NOT NULL,
+      provider_type text NOT NULL,
+      base_url text NOT NULL,
+      model_id text NOT NULL,
+      api_key_cipher text NOT NULL,
+      api_key_mask text NOT NULL,
+      status text DEFAULT 'active' NOT NULL,
+      last_checked_at integer,
+      last_error text,
+      created_at integer NOT NULL,
+      updated_at integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS agent_model_connections_owner_created_idx ON agent_model_connections (owner_user_id, created_at);
+    CREATE TABLE IF NOT EXISTS agent_eval_runs (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES community_users(id) ON DELETE CASCADE,
+      connection_id text NOT NULL,
+      connection_name text NOT NULL,
+      scoring_mode text NOT NULL,
+      status text NOT NULL,
+      total integer NOT NULL,
+      completed integer NOT NULL,
+      failed integer NOT NULL,
+      pass_rate integer NOT NULL,
+      average_score real NOT NULL,
+      total_duration_ms integer NOT NULL,
+      total_tokens integer NOT NULL,
+      created_at integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS agent_eval_runs_user_created_idx ON agent_eval_runs (user_id, created_at);
+    CREATE TABLE IF NOT EXISTS agent_eval_run_items (
+      id text PRIMARY KEY NOT NULL,
+      run_id text NOT NULL REFERENCES agent_eval_runs(id) ON DELETE CASCADE,
+      case_index integer NOT NULL,
+      title text NOT NULL,
+      prompt text NOT NULL,
+      model_output text NOT NULL,
+      score real,
+      passed integer DEFAULT 0 NOT NULL,
+      reason text,
+      error text,
+      duration_ms integer NOT NULL,
+      prompt_tokens integer NOT NULL,
+      completion_tokens integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS agent_eval_run_items_run_case_idx ON agent_eval_run_items (run_id, case_index);
+  `)
+}
+
 export function runMigrations(db: AppDb = getDb()): void {
   migrate(db, { migrationsFolder })
   ensureCommunityTables(db)
   ensureCommunityInteractionTables(db)
+  ensureAgentHarnessTables(db)
 }
 
 // 仅 CLI（npm run db:migrate）执行；测试与 instrumentation 导入时不触发。

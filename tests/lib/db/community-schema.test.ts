@@ -104,7 +104,7 @@ describe('社区身份 schema 与迁移', () => {
     const journal = JSON.parse(readFileSync('drizzle/meta/_journal.json', 'utf8')) as {
       entries: { idx: number; tag: string; breakpoints: boolean }[]
     }
-    expect(journal.entries.map((e) => e.idx)).toEqual([0, 1, 2, 3])
+    expect(journal.entries.map((e) => e.idx)).toEqual([0, 1, 2, 3, 4])
     expect(journal.entries[2]).toMatchObject({ tag: '0002_community_identity', breakpoints: true })
     const sql = readFileSync('drizzle/0002_community_identity.sql', 'utf8')
     expect(sql).toContain('--> statement-breakpoint')
