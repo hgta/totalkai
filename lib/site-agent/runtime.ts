@@ -131,9 +131,6 @@ export async function runSiteAgent(
         detail: redact(`工具调用未成功：${message}`, secrets),
       })
     }
-    if (evidence.length >= 3) {
-      break
-    }
   }
 
   const degraded = !input.model.configured || !plan.modelUsed

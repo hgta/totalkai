@@ -7,7 +7,13 @@ import { SiteAgentWorkspace } from './workspace'
 
 const OPEN_EVENT: typeof SITE_AGENT_OPEN_EVENT = 'site-agent:open'
 
-export function SiteAgentDrawer() {
+export function SiteAgentDrawer({
+  modelConfigured = false,
+  modelApiKeyMask = null,
+}: {
+  modelConfigured?: boolean
+  modelApiKeyMask?: string | null
+} = {}) {
   const [open, setOpen] = useState(false)
   const [context, setContext] = useState<SiteAgentPageContext | undefined>(undefined)
   const [prompt, setPrompt] = useState<string | undefined>(undefined)
@@ -77,7 +83,13 @@ export function SiteAgentDrawer() {
             关闭
           </button>
         </div>
-        <SiteAgentWorkspace compact initialContext={context} initialPrompt={prompt} />
+        <SiteAgentWorkspace
+          compact
+          initialContext={context}
+          initialPrompt={prompt}
+          modelConfigured={modelConfigured}
+          modelApiKeyMask={modelApiKeyMask}
+        />
       </aside>
     </>
   )

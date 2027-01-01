@@ -3,7 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { AgentEvidenceCard } from '@/components/site-agent/evidence-card'
-import { SiteAgentWorkspace, siteAgentErrorMessage } from '@/components/site-agent/workspace'
+import {
+  SiteAgentWorkspace,
+  siteAgentErrorMessage,
+  siteAgentModelBadge,
+  siteAgentModelStateFromResponse,
+} from '@/components/site-agent/workspace'
 import { makeEvidence } from '@/lib/site-agent/types'
 
 describe('首页 Agent 工作台与证据卡', () => {
@@ -53,5 +58,30 @@ describe('首页 Agent 工作台与证据卡', () => {
       .toBe('服务异常')
     expect(siteAgentErrorMessage(503, {}))
       .toBe('Agent 暂时不可用，请稍后再试')
+  })
+
+  it('共享模型响应仅提取运行模式与掩码更新徽标，不接触完整密钥', () => {
+    expect(siteAgentModelStateFromResponse({
+      modelConfigured: true,
+      modelApiKeyMask: '****9876',
+    })).toEqual({ configured: true, modelApiKeyMask: '****9876' })
+    expect(siteAgentModelStateFromResponse({
+      modelConfigured: false,
+      modelApiKeyMask: null,
+    })).toEqual({ configured: false, modelApiKeyMask: null })
+    expect(siteAgentModelStateFromResponse({})).toEqual({ configured: false, modelApiKeyMask: null })
+    expect(siteAgentModelBadge(true, '****9876')).toBe('共享模型已启用 · ****9876')
+    expect(siteAgentModelBadge(false, null)).toBe('站内确定性模式')
+
+    const html = renderToStaticMarkup(
+      <SiteAgentWorkspace compact modelConfigured modelApiKeyMask="****9876" />,
+    )
+    expect(html).toContain('共享模型已启用 · ****9876')
+    expect(html).not.toContain('v1:')
+    const source = readFileSync(
+      fileURLToPath(new URL('../../components/site-agent/workspace.tsx', import.meta.url)),
+      'utf8',
+    )
+    expect(source).toContain('setModelState(siteAgentModelStateFromResponse(body))')
   })
 })

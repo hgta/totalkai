@@ -1,12 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CommunityUserView } from '@/lib/community-auth'
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/wiki' }))
+const nav = vi.hoisted(() => ({ pathname: '/wiki' }))
+vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }))
 vi.mock('@/app/(community)/actions', () => ({ logoutAction: async () => {} }))
 
+import { usePathname } from 'next/navigation'
+import * as SiteHeaderModule from '@/components/site-header'
+import { SITE_AGENT_OPEN_EVENT, type SiteAgentOpenDetail } from '@/components/site-agent/events'
 import { SiteHeader } from '@/components/site-header'
 import tailwindConfig from '@/tailwind.config'
 
@@ -105,5 +109,60 @@ describe('SiteHeader 社区登录态', () => {
     expect(html).toContain('退出登录')
     expect(html).toContain('<form')
     expect(html).not.toContain('href="/login"')
+  })
+})
+
+type TriggerFactory = (props: { pathname: string; onNavigate?: () => void }) => {
+  props: { onClick: () => void }
+}
+
+describe('SiteHeader 全局抽屉自动携带页面上下文', () => {
+  const dispatched: Array<CustomEvent<SiteAgentOpenDetail>> = []
+
+  beforeEach(() => {
+    dispatched.length = 0
+    nav.pathname = '/wiki'
+    vi.stubGlobal('window', {
+      dispatchEvent: (event: Event) => {
+        dispatched.push(event as CustomEvent<SiteAgentOpenDetail>)
+        return true
+      },
+    })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it.each([
+    ['/wiki/benchmark-contamination', { type: 'wiki', slug: 'benchmark-contamination' }],
+    ['/assistants/shopping-helper', { type: 'assistant_profile', slug: 'shopping-helper' }],
+    ['/reviews/2027-annual', { type: 'review_article', slug: '2027-annual' }],
+    ['/wiki/benchmark-contamination/extra', { type: 'wiki', slug: 'benchmark-contamination' }],
+    ['/wiki', { type: 'navigation' }],
+    ['/assistants', { type: 'navigation' }],
+    ['/compare', { type: 'navigation' }],
+  ])('从 %s 唤起抽屉时派发 %j 上下文', (pathname, expected) => {
+    nav.pathname = pathname
+    const trigger = (SiteHeaderModule as unknown as { AgentDrawerTrigger?: TriggerFactory })
+      .AgentDrawerTrigger
+    expect(trigger, '期望 SiteHeader 导出可测试的 AgentDrawerTrigger').toBeTypeOf('function')
+    trigger!({ pathname: usePathname() ?? '/' }).props.onClick()
+    expect(dispatched).toHaveLength(1)
+    expect(dispatched[0]?.type).toBe(SITE_AGENT_OPEN_EVENT)
+    expect(dispatched[0]?.detail.context).toEqual(expected)
+  })
+
+  it('移动端触发时先收起菜单再派发当前页上下文', () => {
+    nav.pathname = '/assistants/shopping-helper'
+    const onNavigate = vi.fn()
+    const trigger = (SiteHeaderModule as unknown as { AgentDrawerTrigger?: TriggerFactory })
+      .AgentDrawerTrigger
+    expect(trigger).toBeTypeOf('function')
+    trigger!({ pathname: usePathname() ?? '/', onNavigate }).props.onClick()
+    expect(onNavigate).toHaveBeenCalledTimes(1)
+    expect(dispatched[0]?.detail.context).toEqual({
+      type: 'assistant_profile', slug: 'shopping-helper',
+    })
   })
 })

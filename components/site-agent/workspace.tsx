@@ -27,6 +27,7 @@ interface ChatTurn {
 }
 
 type SiteAgentResponseBody = Partial<SiteAgentResponse> & {
+  modelApiKeyMask?: string | null
   error?: string
   rateLimited?: boolean
 }
@@ -36,6 +37,21 @@ export function siteAgentErrorMessage(status: number, body: SiteAgentResponseBod
     return body.reply
   }
   return body.error ?? 'Agent 暂时不可用，请稍后再试'
+}
+
+export function siteAgentModelBadge(configured: boolean, mask?: string | null): string {
+  return configured ? `共享模型已启用${mask ? ` · ${mask}` : ''}` : '站内确定性模式'
+}
+
+/** 从 /api/site-agent（与 askSiteAgentAction 同构）响应同步运行状态与掩码，不接触密钥。 */
+export function siteAgentModelStateFromResponse(body: SiteAgentResponseBody): {
+  configured: boolean
+  modelApiKeyMask: string | null
+} {
+  return {
+    configured: body.modelConfigured ?? false,
+    modelApiKeyMask: body.modelApiKeyMask ?? null,
+  }
 }
 
 export function SiteAgentWorkspace({
@@ -49,6 +65,10 @@ export function SiteAgentWorkspace({
   const [input, setInput] = useState('')
   const [turns, setTurns] = useState<ChatTurn[]>([])
   const [busy, setBusy] = useState(false)
+  const [modelState, setModelState] = useState({
+    configured: modelConfigured,
+    modelApiKeyMask,
+  })
   const startedRef = useRef(false)
 
   async function ask(question: string, context?: SiteAgentPageContext) {
@@ -77,6 +97,7 @@ export function SiteAgentWorkspace({
         degraded: body.degraded ?? true,
         modelConfigured: body.modelConfigured ?? false,
       }
+      setModelState(siteAgentModelStateFromResponse(body))
       setTurns((prev) => {
         const next = [...prev]
         next[next.length - 1] = { question: text, response: parsed }
@@ -111,9 +132,7 @@ export function SiteAgentWorkspace({
           {compact ? '让 Agent 解读本页' : '告诉 Agent 你想完成什么评测任务'}
         </h2>
         <span className="rounded-pill bg-surface-subtle px-3 py-1 text-xs text-ink-secondary">
-          {modelConfigured
-            ? `共享模型已启用${modelApiKeyMask ? ` · ${modelApiKeyMask}` : ''}`
-            : '站内确定性模式'}
+          {siteAgentModelBadge(modelState.configured, modelState.modelApiKeyMask)}
         </span>
       </div>
       <form

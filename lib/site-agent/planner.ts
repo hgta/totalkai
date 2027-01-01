@@ -80,32 +80,43 @@ export function planDeterministic(
 ): PlanResult {
   const text = message.trim()
   const contextKeyword = contextKeywordFrom(context)
-  const calls: PlannedToolCall[] = []
+  const userCalls: PlannedToolCall[] = []
   for (const rule of INTENT_RULES) {
     if (rule.pattern.test(text)) {
       const fromContext = rule.tool === 'search_knowledge' && Boolean(contextKeyword) && (
         Boolean(context?.title && text.includes(context.title)) ||
         Boolean(context?.slug && text.toLowerCase().includes(context.slug.replace(/-/g, ' ').toLowerCase()))
       )
-      calls.push({
+      userCalls.push({
         tool: rule.tool,
         args: intentArgs(rule.tool, text),
         ...(fromContext ? { origin: 'context' as const } : {}),
       })
     }
   }
-  if (calls.length === 0) {
-    calls.push({ tool: 'search_knowledge', args: { query: text.slice(0, 80), limit: 5 } })
-    calls.push({ tool: 'explain_methodology', args: {} })
+  const contextCall: PlannedToolCall | null = context?.slug
+    && !userCalls.some((call) => call.tool === 'search_knowledge')
+    ? {
+        tool: 'search_knowledge',
+        args: { query: contextKeyword || context.slug.replace(/-/g, ' '), limit: 3 },
+        origin: 'context',
+      }
+    : null
+  if (userCalls.length === 0) {
+    return {
+      calls: [
+        contextCall ?? { tool: 'search_knowledge', args: { query: text.slice(0, 80), limit: 5 } },
+        { tool: 'explain_methodology', args: {} },
+      ],
+      modelUsed: false,
+      degradedReason: null,
+    }
   }
-  if (context?.slug && !calls.some((call) => call.tool === 'search_knowledge')) {
-    calls.unshift({
-      tool: 'search_knowledge',
-      args: { query: contextKeyword || context.slug.replace(/-/g, ' '), limit: 3 },
-      origin: 'context',
-    })
-  }
-  return { calls: calls.slice(0, MAX_TOOL_CALLS), modelUsed: false, degradedReason: null }
+  // 上下文检索排在用户显式工具之后并预留 1 个名额，不抢占对比/评分等意图。
+  const calls = contextCall
+    ? [...userCalls.slice(0, MAX_TOOL_CALLS - 1), contextCall]
+    : userCalls.slice(0, MAX_TOOL_CALLS)
+  return { calls, modelUsed: false, degradedReason: null }
 }
 
 function buildUserContent(message: string, context?: SiteAgentPageContext): string {

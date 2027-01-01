@@ -7,6 +7,7 @@ import { logoutAction } from '@/app/(community)/actions'
 import { SiteAgentDrawer } from '@/components/site-agent/drawer'
 import { SITE_AGENT_OPEN_EVENT, type SiteAgentOpenDetail } from '@/components/site-agent/events'
 import type { CommunityUserView } from '@/lib/community-auth'
+import type { SiteAgentPageContext } from '@/lib/site-agent/types'
 
 const NAV_ITEMS = [
   { href: '/', label: 'Agent' },
@@ -56,13 +57,32 @@ function CommunityAuthControls({
   )
 }
 
-function AgentDrawerTrigger({ onNavigate }: { onNavigate?: () => void }) {
-  const detail: SiteAgentOpenDetail = { context: { type: 'navigation' } }
+const DETAIL_CONTEXT_TYPES: Record<string, SiteAgentPageContext['type']> = {
+  wiki: 'wiki',
+  assistants: 'assistant_profile',
+  reviews: 'review_article',
+}
+
+/** 从当前路由解析抽屉的页面上下文；非内容详情页保持 navigation。 */
+export function pageContextFromPathname(pathname: string): SiteAgentPageContext {
+  const [section, slug] = pathname.split('/').filter(Boolean)
+  const type = section ? DETAIL_CONTEXT_TYPES[section] : undefined
+  return type && slug ? { type, slug } : { type: 'navigation' }
+}
+
+export function AgentDrawerTrigger({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string
+  onNavigate?: () => void
+}) {
   return (
     <button
       type="button"
       onClick={() => {
         onNavigate?.()
+        const detail: SiteAgentOpenDetail = { context: pageContextFromPathname(pathname) }
         window.dispatchEvent(new CustomEvent(SITE_AGENT_OPEN_EVENT, { detail }))
       }}
       aria-label="打开 Agent 抽屉"
@@ -73,7 +93,15 @@ function AgentDrawerTrigger({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-export function SiteHeader({ user }: { user: CommunityUserView | null }) {
+export function SiteHeader({
+  user,
+  modelConfigured = false,
+  modelApiKeyMask = null,
+}: {
+  user: CommunityUserView | null
+  modelConfigured?: boolean
+  modelApiKeyMask?: string | null
+}) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname() ?? '/'
 
@@ -126,7 +154,7 @@ export function SiteHeader({ user }: { user: CommunityUserView | null }) {
               )
             })}
           </nav>
-          <AgentDrawerTrigger />
+          <AgentDrawerTrigger pathname={pathname} />
           <CommunityAuthControls user={user} />
         </div>
       </div>
@@ -154,7 +182,7 @@ export function SiteHeader({ user }: { user: CommunityUserView | null }) {
               )
             })}
             <li>
-              <AgentDrawerTrigger onNavigate={() => setOpen(false)} />
+              <AgentDrawerTrigger pathname={pathname} onNavigate={() => setOpen(false)} />
             </li>
             <li className="pt-2">
               <CommunityAuthControls user={user} onNavigate={() => setOpen(false)} />
@@ -162,7 +190,7 @@ export function SiteHeader({ user }: { user: CommunityUserView | null }) {
           </ul>
         </nav>
       ) : null}
-      <SiteAgentDrawer />
+      <SiteAgentDrawer modelConfigured={modelConfigured} modelApiKeyMask={modelApiKeyMask} />
     </header>
   )
 }

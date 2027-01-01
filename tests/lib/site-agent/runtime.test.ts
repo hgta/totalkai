@@ -4,8 +4,8 @@ import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ensureCommunityTables } from '@/lib/db/migrate'
 import * as schema from '@/lib/db/schema'
-import { runSiteAgent } from '@/lib/site-agent/runtime'
-import type { SiteAgentModelConnection, SiteAgentTool, ToolContext } from '@/lib/site-agent/types'
+import { MAX_EVIDENCE_CARDS, runSiteAgent } from '@/lib/site-agent/runtime'
+import { makeEvidence, type SiteAgentModelConnection, type SiteAgentTool, type ToolContext } from '@/lib/site-agent/types'
 
 const MODEL: SiteAgentModelConnection = {
   configured: false,
@@ -128,5 +128,61 @@ describe('runSiteAgent 运行时', () => {
     expect(result.steps[0]?.status).toBe('skipped')
     expect(JSON.stringify(result)).not.toContain(MODEL.apiKey)
     expect(JSON.stringify(result)).not.toContain('Bearer ')
+  })
+
+  it('页面上下文与对比/评分意图共存时执行全部规划工具并保留上下文证据', async () => {
+    const result = await runSiteAgent(
+      {
+        message: '对比已发布助手的九维度评分',
+        context: { type: 'wiki', slug: 'contamination', title: '基准污染' },
+        user: null,
+        model: MODEL,
+      },
+      { db },
+    )
+    expect(result.steps.map((step) => step.tool)).toEqual([
+      'compare_assistants', 'show_scores', 'search_knowledge',
+    ])
+    expect(result.evidence.some((item) => item.href === '/wiki/contamination')).toBe(true)
+    expect(result.evidence.some((item) => item.href === '/compare')).toBe(true)
+    expect(result.evidence.length).toBeLessThanOrEqual(MAX_EVIDENCE_CARDS)
+  })
+
+  it('证据达到 3 条后仍继续执行剩余规划工具，证据展示仅受 MAX_EVIDENCE_CARDS 约束', async () => {
+    const calls: string[] = []
+    const tools: SiteAgentTool[] = ['t1', 't2', 't3'].map((name) => ({
+      name,
+      description: name,
+      inputSchema: {},
+      execute: async () => {
+        calls.push(name)
+        return {
+          summary: `执行 ${name}`,
+          evidence: [1, 2, 3, 4].map((n) => makeEvidence({
+            title: `${name}-${n}`,
+            summary: `${name} 证据 ${n}`,
+            href: `/${name}/${n}`,
+            source: 'published-content',
+          })),
+        }
+      },
+    }))
+    const result = await runSiteAgent(
+      { message: '请完成任务', user: null, model: { ...MODEL, configured: true } },
+      {
+        db,
+        tools,
+        planWithModelImpl: async () => ({
+          calls: [
+            { tool: 't1', args: {} }, { tool: 't2', args: {} }, { tool: 't3', args: {} },
+          ],
+          modelUsed: true,
+          degradedReason: null,
+        }),
+      },
+    )
+    expect(calls).toEqual(['t1', 't2', 't3'])
+    expect(result.steps.map((step) => step.tool)).toEqual(['t1', 't2', 't3'])
+    expect(result.evidence.length).toBe(MAX_EVIDENCE_CARDS)
   })
 })

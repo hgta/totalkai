@@ -36,6 +36,25 @@ describe('站点 Agent 规划器', () => {
       type: 'wiki', slug: 'benchmark-contamination', title: '基准污染',
     })
     expect(plan.calls.some((c) => c.tool === 'search_knowledge')).toBe(true)
+    expect(plan.calls[0]).toMatchObject({
+      tool: 'search_knowledge',
+      origin: 'context',
+      args: { query: '基准污染', limit: 3 },
+    })
+  })
+
+  it('页面上下文不挤掉用户显式对比与评分工具，且保留上下文检索', () => {
+    const plan = planDeterministic('对比已发布助手的九维度评分', {
+      type: 'wiki', slug: 'benchmark-contamination', title: '基准污染',
+    })
+    expect(plan.calls.map((c) => c.tool)).toEqual([
+      'compare_assistants', 'show_scores', 'search_knowledge',
+    ])
+    expect(plan.calls[2]).toMatchObject({
+      origin: 'context',
+      args: { query: '基准污染', limit: 3 },
+    })
+    expect(plan.calls.length).toBeLessThanOrEqual(MAX_TOOL_CALLS)
   })
 
   it('模型返回合法 tool_calls 时按模型规划执行且提示词包含证据约束', async () => {

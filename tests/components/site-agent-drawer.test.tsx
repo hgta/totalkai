@@ -60,4 +60,30 @@ describe('全局 Agent 抽屉与页面上下文注入', () => {
       expect(source, relative).toContain('<AskThisPageButton')
     }
   })
+
+  it('根布局读取共享模型掩码并沿 SiteHeader → SiteAgentDrawer → Workspace 透传且不接触密钥', () => {
+    const files = [
+      '../../app/layout.tsx',
+      '../../components/site-header.tsx',
+      '../../components/site-agent/drawer.tsx',
+      '../../components/site-agent/workspace.tsx',
+    ]
+    for (const relative of files) {
+      const code = readFileSync(fileURLToPath(new URL(relative, import.meta.url)), 'utf8')
+      expect(code, relative).not.toContain('apiKeyCipher')
+      expect(code, relative).not.toContain('decryptApiKey')
+      expect(code, relative).not.toContain('v1:')
+    }
+    const layout = readFileSync(fileURLToPath(new URL('../../app/layout.tsx', import.meta.url)), 'utf8')
+    expect(layout).toContain('apiKeyMask: agentModelConnections.apiKeyMask')
+    expect(layout).toContain('modelConfigured={modelState.modelConfigured}')
+    expect(layout).toContain('modelApiKeyMask={modelState.modelApiKeyMask}')
+
+    const header = readFileSync(fileURLToPath(new URL('../../components/site-header.tsx', import.meta.url)), 'utf8')
+    expect(header).toContain('<SiteAgentDrawer modelConfigured={modelConfigured} modelApiKeyMask={modelApiKeyMask} />')
+
+    const drawer = readFileSync(fileURLToPath(new URL('../../components/site-agent/drawer.tsx', import.meta.url)), 'utf8')
+    expect(drawer).toContain('modelConfigured={modelConfigured}')
+    expect(drawer).toContain('modelApiKeyMask={modelApiKeyMask}')
+  })
 })
