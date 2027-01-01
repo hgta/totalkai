@@ -51,7 +51,7 @@ base-ref: c4fa917
 | 1 | `- [x] T1 · 1.1 站内工具注册表与证据卡模型` | 1.1 |
 | 2 | `- [x] T2 · 1.2 系统提示词与确定性/模型规划器` | 1.2 |
 | 3 | `- [x] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口` | 1.2、1.3 |
-| 4 | `- [ ] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction` | 2.1 |
+| 4 | `- [x] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction` | 2.1 |
 | 5 | `- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
 | 6 | `- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
 | 7 | `- [ ] T7 · 3.1 首页 Agent 工作台与证据卡` | 3.1 |
@@ -1418,7 +1418,7 @@ git commit -m "feat(site-agent): add IP rate limit and deterministic fallback ru
 
 ### Task 4：T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction
 
-- [ ] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction
+- [x] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction
 
 **Files:**
 - Create: `app/api/site-agent/service.ts`
@@ -1431,7 +1431,7 @@ git commit -m "feat(site-agent): add IP rate limit and deterministic fallback ru
 - Consumes: `handleSiteAgentTurn` 所依赖的 `runSiteAgent`（Task 3）、`checkRateLimit` / `clientIpFromHeaders`（Task 3）、`decryptApiKey` / `maskApiKey`（`lib/agent/crypto.ts`）、`getCurrentUser`（`lib/community-auth.ts`）。
 - Produces: `SiteAgentTurnResult`、`handleSiteAgentTurn(raw, headers, deps?)`、`POST(request)`、`askSiteAgentAction({ message, context? })`；响应体恒定包含 `reply`、`steps`、`evidence`、`followUps`、`degraded`、`modelConfigured`、`modelApiKeyMask`。
 
-- [ ] **T4-S1：写失败测试**
+- [x] **T4-S1：写失败测试**
 
 `tests/app/site-agent-api.test.ts`：
 ```ts
@@ -1580,12 +1580,12 @@ describe('/api/site-agent 与 askSiteAgentAction', () => {
 })
 ```
 
-- [ ] **T4-S2：运行测试确认失败**
+- [x] **T4-S2：运行测试确认失败**
 
 Run: `npm test -- tests/app/site-agent-api.test.ts`
 Expected: FAIL（Cannot find modules `app/api/site-agent/*`）。
 
-- [ ] **T4-S3：写最小实现**
+- [x] **T4-S3：写最小实现**
 
 `app/api/site-agent/service.ts`：
 ```ts
@@ -1757,12 +1757,12 @@ export async function askSiteAgentAction(input: {
 }
 ```
 
-- [ ] **T4-S4：运行测试确认通过**
+- [x] **T4-S4：运行测试确认通过**
 
 Run: `npm test -- tests/app/site-agent-api.test.ts && npm run lint && npm run typecheck && npm run build`
 Expected: PASS（3 tests）；lint / typecheck / build 均无报错。
 
-- [ ] **T4-S5：本地提交（不勾选 checkbox）**
+- [x] **T4-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add app/api/site-agent/service.ts app/api/site-agent/route.ts app/api/site-agent/actions.ts tests/app/site-agent-api.test.ts
