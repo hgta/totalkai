@@ -53,7 +53,7 @@ base-ref: c4fa917
 | 3 | `- [x] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口` | 1.2、1.3 |
 | 4 | `- [x] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction` | 2.1 |
 | 5 | `- [x] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
-| 6 | `- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
+| 6 | `- [x] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
 | 7 | `- [ ] T7 · 3.1 首页 Agent 工作台与证据卡` | 3.1 |
 | 8 | `- [ ] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入` | 3.2 |
 | 9 | `- [ ] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步` | 3.2、3.3 |
@@ -2317,7 +2317,7 @@ git commit -m "feat(site-agent): add admin shared model configuration page"
 
 ### Task 6：T6 · 2.3 /agent 收敛重定向并保留运行历史
 
-- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史
+- [x] T6 · 2.3 /agent 收敛重定向并保留运行历史
 
 **Files:**
 - Modify: `app/agent/page.tsx`（仅此生产文件；`app/agent/actions.ts` 与 `app/agent/form-state.ts` 保持不变）
@@ -2328,7 +2328,7 @@ git commit -m "feat(site-agent): add admin shared model configuration page"
 - Consumes: `SESSION_COOKIE` / `verifySession`（`lib/admin-session.ts`）、`getEnv`（`lib/env.ts`）、`redirect`（`next/navigation`）。
 - Produces: `AgentPage`：管理员 → `redirect('/admin/agent')`，其他访客 → `redirect('/')`，不读取连接与运行数据。
 
-- [ ] **T6-S1：写失败测试**
+- [x] **T6-S1：写失败测试**
 
 替换 `tests/app/agent-page.test.tsx` 为：
 ```ts
@@ -2371,12 +2371,12 @@ describe('/agent 收敛重定向', () => {
 })
 ```
 
-- [ ] **T6-S2：运行测试确认失败**
+- [x] **T6-S2：运行测试确认失败**
 
 Run: `npm test -- tests/app/agent-page.test.tsx`
 Expected: FAIL（期望 `NEXT_REDIRECT:/`，实际渲染旧 `AgentConsole` 或 `NEXT_REDIRECT:/login`）。
 
-- [ ] **T6-S3：写最小实现**
+- [x] **T6-S3：写最小实现**
 
 `app/agent/page.tsx` 全量替换为：
 ```tsx
@@ -2396,12 +2396,12 @@ export default async function AgentPage(): Promise<never> {
 }
 ```
 
-- [ ] **T6-S4：运行测试确认通过**
+- [x] **T6-S4：运行测试确认通过**
 
 Run: `npm test -- tests/app/agent-page.test.tsx && npm run lint && npm run typecheck && npm run build`
 Expected: PASS（2 tests）；lint / typecheck / build 均无报错；`tests/app/agent-actions.test.ts` 与 `tests/components/agent-console.test.tsx` 全绿（既有 Action 与历史数据未丢失）。
 
-- [ ] **T6-S5：本地提交（不勾选 checkbox）**
+- [x] **T6-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add app/agent/page.tsx tests/app/agent-page.test.tsx
