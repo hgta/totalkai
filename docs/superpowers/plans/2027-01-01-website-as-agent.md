@@ -52,7 +52,7 @@ base-ref: c4fa917
 | 2 | `- [x] T2 · 1.2 系统提示词与确定性/模型规划器` | 1.2 |
 | 3 | `- [x] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口` | 1.2、1.3 |
 | 4 | `- [x] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction` | 2.1 |
-| 5 | `- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
+| 5 | `- [x] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
 | 6 | `- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
 | 7 | `- [ ] T7 · 3.1 首页 Agent 工作台与证据卡` | 3.1 |
 | 8 | `- [ ] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入` | 3.2 |
@@ -1773,7 +1773,7 @@ git commit -m "feat(site-agent): add rate-limited chat API and server action"
 
 ### Task 5：T5 · 2.2 /admin/agent 管理员共享模型配置
 
-- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置
+- [x] T5 · 2.2 /admin/agent 管理员共享模型配置
 
 **Files:**
 - Create: `app/admin/(protected)/agent/form-state.ts`
@@ -1787,7 +1787,7 @@ git commit -m "feat(site-agent): add rate-limited chat API and server action"
 - Consumes: `verifyAdminAction` / `SESSION_COOKIE`（`lib/admin-session.ts`）、`parseConnectionInput`（`lib/agent/validation.ts`）、`createConnection` / `deleteSharedConnection` / `updateSharedConnectionCheck` / `listConnectionsForUser` / `listRunsForUser` / `getRunWithItemsForUser`（`lib/agent/queries.ts`）、`AgentConsole`（`components/agent/agent-console.tsx`）、`applyProviderPreset`（`components/agent/presets.ts`）。
 - Produces: `SharedAgentFormState`、`INITIAL_SHARED_AGENT_FORM_STATE`、`saveSharedModelAction`、`testSharedModelAction`、`deleteSharedModelAction`、`SharedModelForm`、`AdminAgentPage`（路由 `/admin/agent`）。
 
-- [ ] **T5-S1：写失败测试**
+- [x] **T5-S1：写失败测试**
 
 `tests/app/admin-agent-page.test.tsx`：
 ```ts
@@ -1947,12 +1947,12 @@ describe('/admin/agent 共享模型配置', () => {
 })
 ```
 
-- [ ] **T5-S2：运行测试确认失败**
+- [x] **T5-S2：运行测试确认失败**
 
 Run: `npm test -- tests/app/admin-agent-page.test.tsx`
 Expected: FAIL（Cannot find module ` '@/app/admin/(protected)/agent/page'`）。
 
-- [ ] **T5-S3：写最小实现**
+- [x] **T5-S3：写最小实现**
 
 `app/admin/(protected)/agent/form-state.ts`：
 ```ts
@@ -2301,12 +2301,12 @@ export default async function AdminAgentPage() {
 }
 ```
 
-- [ ] **T5-S4：运行测试确认通过**
+- [x] **T5-S4：运行测试确认通过**
 
 Run: `npm test -- tests/app/admin-agent-page.test.tsx && npm run lint && npm run typecheck && npm run build`
 Expected: PASS（3 tests）；lint / typecheck / build 均无报错。
 
-- [ ] **T5-S5：本地提交（不勾选 checkbox）**
+- [x] **T5-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add "app/admin/(protected)/agent" tests/app/admin-agent-page.test.tsx
