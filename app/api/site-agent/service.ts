@@ -88,13 +88,9 @@ export async function handleSiteAgentTurn(
   const db = deps.db ?? getDb()
   const user = deps.user !== undefined ? deps.user : await getCurrentUser()
   const model = readSharedModel(db)
-  // 匿名访客仅以站内确定性规则引擎运行，避免消耗共享模型额度；
-  // 已登录会话按共享模型规划并在不可用时由 runtime 降级。
-  const runtimeModel: SiteAgentModelConnection = user
-    ? model
-    : { ...model, configured: false }
+  // 全站共享模型对所有访客生效；匿名仍受 IP 限流与只读工具门禁约束。
   const response = await runSiteAgent(
-    { message, context: parseContext(payload.context), user, model: runtimeModel },
+    { message, context: parseContext(payload.context), user, model },
     { db, now: () => now },
   )
   return {
