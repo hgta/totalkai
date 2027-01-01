@@ -66,7 +66,8 @@ describe('站点 Agent 规划器', () => {
     expect(body.messages[0]?.content).toBe(SITE_AGENT_SYSTEM_PROMPT)
     expect(body.messages[1]?.content).toContain('购物助手甲得分多少')
     expect(body.tools.map((t) => t.function.name)).toContain('search_knowledge')
-    expect(String(init?.headers)).not.toContain('v1:')
+    expect(new Headers(init?.headers).get('Authorization')).toBe(`Bearer ${MODEL.apiKey}`)
+    expect(JSON.stringify(init?.headers)).not.toContain('v1:')
   })
 
   it('模型未配置、返回错误或无工具调用时自动降级且不泄露密钥', async () => {

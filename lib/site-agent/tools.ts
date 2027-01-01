@@ -1,3 +1,4 @@
+import { chatCompletion } from '@/lib/agent/client'
 import { executeHarness } from '@/lib/agent/harness'
 import { createRunWithItems, listRunsForUser } from '@/lib/agent/queries'
 import { parseRunInput } from '@/lib/agent/validation'
@@ -9,6 +10,8 @@ import { loadPublishedVisualData } from '@/lib/visual-page-data'
 import { makeEvidence, type SiteAgentTool, type ToolContext, type ToolResult } from './types'
 
 export const MAX_TOOL_EVIDENCE = 5
+export const MAX_HARNESS_CASES = 3
+const HARNESS_INTENT_PATTERN = /(运行|执行|跑).*(harness|评测用例|用例)/i
 
 export class SiteAgentToolError extends Error {
   constructor(message: string) {
@@ -240,6 +243,18 @@ const runHarnessTool: SiteAgentTool = {
         evidence: [],
       }
     }
+    if (!HARNESS_INTENT_PATTERN.test(ctx.message ?? '')) {
+      return {
+        summary: '仅当用户消息明确要求运行 Harness 评测时才允许执行，已跳过以避免误触发写入与出站调用。',
+        evidence: [],
+      }
+    }
+    if (Array.isArray(args.cases) && args.cases.length > MAX_HARNESS_CASES) {
+      return {
+        summary: `单次最多执行 ${MAX_HARNESS_CASES} 条 Harness 用例，请缩减后重试。`,
+        evidence: [],
+      }
+    }
     if (!Array.isArray(args.cases) || args.cases.length === 0) {
       const runs = listRunsForUser(ctx.db, ctx.user.id, 5)
       return {
@@ -269,11 +284,14 @@ const runHarnessTool: SiteAgentTool = {
     if (!parsed.success) {
       return { summary: 'Harness 用例格式不正确，请提供标题、提示词与预期关键词。', evidence: [] }
     }
-    const result = await executeHarness({
-      connection: { baseUrl: ctx.model.baseUrl, apiKey: ctx.model.apiKey, model: ctx.model.model },
-      scoringMode: parsed.data.scoringMode,
-      cases: parsed.data.cases,
-    })
+    const result = await executeHarness(
+      {
+        connection: { baseUrl: ctx.model.baseUrl, apiKey: ctx.model.apiKey, model: ctx.model.model },
+        scoringMode: parsed.data.scoringMode,
+        cases: parsed.data.cases,
+      },
+      { chat: (req) => chatCompletion({ ...req, timeoutMs: 15_000 }) },
+    )
     createRunWithItems(ctx.db, {
       userId: ctx.user.id,
       connectionId: 'site-agent-shared',

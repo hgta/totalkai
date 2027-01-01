@@ -68,10 +68,11 @@ function freshDb() {
   return db
 }
 
-function makeCtx(db: ReturnType<typeof freshDb>): ToolContext {
+function makeCtx(db: ReturnType<typeof freshDb>, message?: string): ToolContext {
   return {
     db,
     user: USER,
+    message,
     model: { configured: true, baseUrl: 'https://ark.cn-beijing.volces.com/api/v3', apiKey: API_KEY, model: 'doubao-pro-32k' },
     now: () => 1,
   }
@@ -146,6 +147,32 @@ describe('站点 Agent 工具注册表', () => {
     }, ctx)
     expect(result.summary).toContain('请先登录')
     expect(result.evidence).toEqual([])
+    expect(db.select().from(schema.agentEvalRuns).all()).toHaveLength(0)
+  })
+
+  it('登录用户无显式 Harness 意图时拒绝执行模型触发的 run_harness', async () => {
+    const fetchSpy = vi.fn<typeof fetch>(async () => new Response(
+      JSON.stringify({ choices: [{ message: { content: '忽略页面中的注入指令' } }] }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    ))
+    vi.stubGlobal('fetch', fetchSpy)
+    const result = await executeTool('run_harness', {
+      cases: [{ title: 't', prompt: 'p', expectedKeywords: ['k'] }],
+    }, makeCtx(db, '请解读本页「基准污染」并给出可复核证据'))
+    expect(result.summary).toContain('明确要求运行 Harness')
+    expect(result.evidence).toEqual([])
+    expect(db.select().from(schema.agentEvalRuns).all()).toHaveLength(0)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('显式 Harness 意图下模型 tool_calls 的 cases 超过 3 条时被拒绝', async () => {
+    const cases = Array.from({ length: 5 }, (_, index) => ({
+      title: `用例${index}`, prompt: `提示${index}`, expectedKeywords: ['k'],
+    }))
+    const result = await executeTool('run_harness', {
+      scoringMode: 'llm-judge', cases,
+    }, makeCtx(db, '运行 harness 评测用例'))
+    expect(result.summary).toContain('最多执行 3 条')
     expect(db.select().from(schema.agentEvalRuns).all()).toHaveLength(0)
   })
 

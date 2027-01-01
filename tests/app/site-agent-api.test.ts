@@ -72,10 +72,10 @@ function freshDb() {
   return db
 }
 
-function request(body: unknown, ip = '203.0.113.10'): Request {
+function request(body: unknown, ip = '203.0.113.10', extraHeaders: Record<string, string> = {}): Request {
   return new Request('http://localhost/api/site-agent', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-real-ip': ip },
+    headers: { 'Content-Type': 'application/json', 'x-real-ip': ip, ...extraHeaders },
     body: JSON.stringify(body),
   })
 }
@@ -168,5 +168,78 @@ describe('/api/site-agent 与 askSiteAgentAction', () => {
     expect(direct.modelApiKeyMask).toBe('****9876')
     expect(JSON.stringify(direct)).not.toContain(API_KEY)
     expect(state.headers.get(COMMUNITY_SESSION_COOKIE)).toBeNull()
+  })
+
+  it('下发签名的匿名会话 Cookie，更换伪造 IP 仍命中同一限流桶', async () => {
+    const first = await POST(request({ message: '方法论' }, '198.51.100.20'))
+    expect(first.status).toBe(200)
+    const cookie = first.cookies.get('totalk_site_agent')
+    expect(cookie?.value).toBeTruthy()
+    const setCookie = first.headers.get('set-cookie') ?? ''
+    expect(setCookie).toContain('HttpOnly')
+    expect(setCookie.toLowerCase()).toContain('samesite=lax')
+
+    for (let i = 1; i <= 10; i++) {
+      const ok = await POST(request(
+        { message: '方法论' },
+        `198.51.100.${100 + i}`,
+        { cookie: `totalk_site_agent=${cookie!.value}` },
+      ))
+      expect(ok.status).toBe(200)
+    }
+    const blocked = await POST(request(
+      { message: '方法论' },
+      '198.51.100.199',
+      { cookie: `totalk_site_agent=${cookie!.value}` },
+    ))
+    expect(blocked.status).toBe(429)
+    expect(blocked.headers.get('Retry-After')).toBeTruthy()
+  })
+
+  it('非法或伪造的请求头与无效 Cookie 均无法重置匿名桶', async () => {
+    const forgedHeaders = { cookie: 'totalk_site_agent=abc.forged-signature', 'x-forwarded-for': 'forged' }
+    for (const ip of [
+      'not-an-ip', '999.999.999.999', '1.2.3.4.extra',
+      'not-an-ip', '999.999.999.999', '1.2.3.4.extra',
+      'not-an-ip', '999.999.999.999', '1.2.3.4.extra',
+      'not-an-ip',
+    ]) {
+      const ok = await POST(request({ message: '方法论' }, ip, forgedHeaders))
+      expect(ok.status).toBe(200)
+    }
+    const blocked = await POST(request({ message: '方法论' }, 'not-an-ip', forgedHeaders))
+    expect(blocked.status).toBe(429)
+  })
+
+  it('丢弃 Cookie 并伪造 IP 仍受共享模型全局预算约束', async () => {
+    for (let i = 1; i <= 60; i++) {
+      const ok = await POST(request({ message: '方法论' }, `198.51.100.${i}`))
+      expect(ok.status).toBe(200)
+    }
+    const blocked = await POST(request({ message: '方法论' }, '198.51.100.250'))
+    expect(blocked.status).toBe(429)
+    expect(blocked.headers.get('Retry-After')).toBeTruthy()
+    const body = await blocked.json() as { rateLimited: boolean; reply: string }
+    expect(body.rateLimited).toBe(true)
+    expect(body.reply).toContain('请求过于频繁')
+  })
+
+  it('页面上下文加确定性模式返回本页证据卡，不被整句关键词清洗覆盖', async () => {
+    state.db!.delete(schema.agentModelConnections).run()
+    const fetchSpy = stubModel()
+    const response = await POST(request({
+      message: '请解读本页「基准污染」并给出可复核证据',
+      context: { type: 'wiki', slug: 'benchmark-contamination', title: '基准污染' },
+    }, '198.51.100.90'))
+    expect(response.status).toBe(200)
+    const body = await response.json() as {
+      degraded: boolean
+      evidence: Array<{ href: string }>
+      reply: string
+    }
+    expect(body.degraded).toBe(true)
+    expect(body.evidence[0]?.href).toBe('/wiki/benchmark-contamination')
+    expect(body.reply).toContain('站内确定性模式')
+    expect(fetchSpy).not.toHaveBeenCalled()
   })
 })

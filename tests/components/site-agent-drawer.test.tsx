@@ -37,6 +37,19 @@ describe('全局 Agent 抽屉与页面上下文注入', () => {
     expect(source).toContain('aria-label="关闭 Agent 抽屉"')
   })
 
+  it('模态抽屉提供遮罩关闭、Esc 关闭、滚动锁定与关闭后焦点归还', () => {
+    const source = readFileSync(
+      fileURLToPath(new URL('../../components/site-agent/drawer.tsx', import.meta.url)),
+      'utf8',
+    )
+    expect(source).toContain("event.key === 'Escape'")
+    expect(source).toContain("document.body.style.overflow = 'hidden'")
+    expect(source).toContain('previousFocusRef.current?.focus()')
+    expect(source).toContain('closeButtonRef.current?.focus()')
+    expect(source).toContain('onClick={() => setOpen(false)}')
+    expect(source).toContain('aria-hidden="true"')
+  })
+
   it('三个内容详情页均提供「交给 Agent 解读本页」入口', () => {
     for (const relative of [
       '../../app/wiki/[slug]/page.tsx',

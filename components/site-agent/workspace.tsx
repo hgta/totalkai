@@ -26,6 +26,18 @@ interface ChatTurn {
   error?: string
 }
 
+type SiteAgentResponseBody = Partial<SiteAgentResponse> & {
+  error?: string
+  rateLimited?: boolean
+}
+
+export function siteAgentErrorMessage(status: number, body: SiteAgentResponseBody): string {
+  if (status === 429 && body.reply) {
+    return body.reply
+  }
+  return body.error ?? 'Agent 暂时不可用，请稍后再试'
+}
+
 export function SiteAgentWorkspace({
   compact = false,
   initialContext,
@@ -53,9 +65,9 @@ export function SiteAgentWorkspace({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: text, context: context ?? initialContext }),
       })
-      const body = await response.json() as Partial<SiteAgentResponse> & { error?: string }
+      const body = await response.json() as SiteAgentResponseBody
       if (!response.ok || !body.reply) {
-        throw new Error(body.error ?? 'Agent 暂时不可用，请稍后再试')
+        throw new Error(siteAgentErrorMessage(response.status, body))
       }
       const parsed: SiteAgentResponse = {
         reply: body.reply,

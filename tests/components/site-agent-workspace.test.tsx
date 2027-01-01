@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { AgentEvidenceCard } from '@/components/site-agent/evidence-card'
-import { SiteAgentWorkspace } from '@/components/site-agent/workspace'
+import { SiteAgentWorkspace, siteAgentErrorMessage } from '@/components/site-agent/workspace'
 import { makeEvidence } from '@/lib/site-agent/types'
 
 describe('首页 Agent 工作台与证据卡', () => {
@@ -44,5 +44,14 @@ describe('首页 Agent 工作台与证据卡', () => {
     expect(html).toContain('站内确定性模式')
     expect(html).toContain('min-h-11')
     expect(html).toContain('focus-ring')
+  })
+
+  it('429 响应展示响应体中的限流文案，其他错误保留错误字段或通用提示', () => {
+    expect(siteAgentErrorMessage(429, { reply: '请求过于频繁，请稍后再试。', rateLimited: true }))
+      .toBe('请求过于频繁，请稍后再试。')
+    expect(siteAgentErrorMessage(500, { error: '服务异常', reply: '忽略此文案' }))
+      .toBe('服务异常')
+    expect(siteAgentErrorMessage(503, {}))
+      .toBe('Agent 暂时不可用，请稍后再试')
   })
 })

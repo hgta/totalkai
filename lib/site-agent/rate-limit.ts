@@ -1,3 +1,5 @@
+import { isIP } from 'node:net'
+
 export interface RateLimitResult {
   allowed: boolean
   remaining: number
@@ -7,22 +9,54 @@ export interface RateLimitResult {
 export const RATE_LIMIT_MAX = 10
 export const RATE_LIMIT_WINDOW_MS = 60_000
 export const RATE_LIMIT_MAX_KEYS = 5000
+export const SHARED_MODEL_BUDGET_MAX = 60
+export const SHARED_MODEL_BUDGET_WINDOW_MS = 60_000
 
 const buckets = new Map<string, { count: number; resetAt: number }>()
+let sharedModelBucket: { count: number; resetAt: number } | null = null
+
+function validIp(value: string | undefined): string | null {
+  const trimmed = value?.trim().slice(0, 64) ?? ''
+  return isIP(trimmed) !== 0 ? trimmed : null
+}
 
 export function clientIpFromHeaders(headers: Headers): string {
-  const realIp = headers.get('x-real-ip')?.trim()
+  const realIp = validIp(headers.get('x-real-ip') ?? undefined)
   if (realIp) {
-    return realIp.slice(0, 64)
+    return realIp
   }
   const xff = headers.get('x-forwarded-for')
   if (xff) {
     const tail = xff.split(',').map((part) => part.trim()).filter(Boolean).pop()
-    if (tail) {
-      return tail.slice(0, 64)
+    const ip = validIp(tail)
+    if (ip) {
+      return ip
     }
   }
   return 'anonymous'
+}
+
+function consumeBucket(
+  bucket: { count: number; resetAt: number } | undefined,
+  now: number,
+  max: number,
+  windowMs: number,
+): { next: { count: number; resetAt: number }; result: RateLimitResult } {
+  if (!bucket || bucket.resetAt <= now) {
+    return {
+      next: { count: 1, resetAt: now + windowMs },
+      result: { allowed: true, remaining: max - 1, retryAfterSeconds: Math.ceil(windowMs / 1000) },
+    }
+  }
+  const retryAfterSeconds = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000))
+  if (bucket.count >= max) {
+    return { next: bucket, result: { allowed: false, remaining: 0, retryAfterSeconds } }
+  }
+  bucket.count += 1
+  return {
+    next: bucket,
+    result: { allowed: true, remaining: max - bucket.count, retryAfterSeconds },
+  }
 }
 
 export function checkRateLimit(key: string, now: number = Date.now()): RateLimitResult {
@@ -39,19 +73,24 @@ export function checkRateLimit(key: string, now: number = Date.now()): RateLimit
       }
     }
   }
-  const existing = buckets.get(key)
-  if (!existing || existing.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
-    return { allowed: true, remaining: RATE_LIMIT_MAX - 1, retryAfterSeconds: 60 }
-  }
-  const retryAfterSeconds = Math.max(1, Math.ceil((existing.resetAt - now) / 1000))
-  if (existing.count >= RATE_LIMIT_MAX) {
-    return { allowed: false, remaining: 0, retryAfterSeconds }
-  }
-  existing.count += 1
-  return { allowed: true, remaining: RATE_LIMIT_MAX - existing.count, retryAfterSeconds }
+  const { next, result } = consumeBucket(buckets.get(key), now, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)
+  buckets.set(key, next)
+  return result
+}
+
+/** 共享模型出站调用的全局预算，与 IP、匿名会话 Cookie 完全独立。 */
+export function checkSharedModelBudget(now: number = Date.now()): RateLimitResult {
+  const { next, result } = consumeBucket(
+    sharedModelBucket ?? undefined,
+    now,
+    SHARED_MODEL_BUDGET_MAX,
+    SHARED_MODEL_BUDGET_WINDOW_MS,
+  )
+  sharedModelBucket = next
+  return result
 }
 
 export function resetRateLimit(): void {
   buckets.clear()
+  sharedModelBucket = null
 }

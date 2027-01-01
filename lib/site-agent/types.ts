@@ -74,6 +74,8 @@ export interface ToolContext {
   user: CommunityUserView | null
   model: SiteAgentModelConnection
   now: () => number
+  /** 原始用户消息，用于校验高风险工具是否具备显式意图。 */
+  message?: string
 }
 
 export interface SiteAgentTool {

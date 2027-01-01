@@ -8,6 +8,23 @@ export const MAX_TOOL_CALLS = 3
 export interface PlannedToolCall {
   tool: string
   args: Record<string, unknown>
+  /** 标明由页面上下文注入，避免运行时被用户消息关键词覆盖。 */
+  origin?: 'context'
+}
+
+/** 从页面上下文标题或 slug 清洗出可用于检索已发布词条的关键词。 */
+export function contextKeywordFrom(context?: SiteAgentPageContext): string {
+  if (!context) {
+    return ''
+  }
+  const raw = context.title?.trim() || context.slug?.replace(/-/g, ' ').trim() || ''
+  return raw
+    .replace(/[「」『』【】《》"'“”‘’]/g, ' ')
+    .replace(/[，。！？!?、；;：:]/g, ' ')
+    .replace(/(请解读本页|解读本页|当前页面|本页)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80)
 }
 
 export interface PlanResult {
@@ -62,10 +79,19 @@ export function planDeterministic(
   context?: SiteAgentPageContext,
 ): PlanResult {
   const text = message.trim()
+  const contextKeyword = contextKeywordFrom(context)
   const calls: PlannedToolCall[] = []
   for (const rule of INTENT_RULES) {
     if (rule.pattern.test(text)) {
-      calls.push({ tool: rule.tool, args: intentArgs(rule.tool, text) })
+      const fromContext = rule.tool === 'search_knowledge' && Boolean(contextKeyword) && (
+        Boolean(context?.title && text.includes(context.title)) ||
+        Boolean(context?.slug && text.toLowerCase().includes(context.slug.replace(/-/g, ' ').toLowerCase()))
+      )
+      calls.push({
+        tool: rule.tool,
+        args: intentArgs(rule.tool, text),
+        ...(fromContext ? { origin: 'context' as const } : {}),
+      })
     }
   }
   if (calls.length === 0) {
@@ -73,7 +99,11 @@ export function planDeterministic(
     calls.push({ tool: 'explain_methodology', args: {} })
   }
   if (context?.slug && !calls.some((call) => call.tool === 'search_knowledge')) {
-    calls.unshift({ tool: 'search_knowledge', args: { query: context.slug.replace(/-/g, ' '), limit: 3 } })
+    calls.unshift({
+      tool: 'search_knowledge',
+      args: { query: contextKeyword || context.slug.replace(/-/g, ' '), limit: 3 },
+      origin: 'context',
+    })
   }
   return { calls: calls.slice(0, MAX_TOOL_CALLS), modelUsed: false, degradedReason: null }
 }

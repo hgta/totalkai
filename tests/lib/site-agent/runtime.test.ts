@@ -56,6 +56,23 @@ describe('runSiteAgent 运行时', () => {
     expect(JSON.stringify(result)).not.toContain(MODEL.apiKey)
   })
 
+  it('确定性模式下页面上下文检索使用清洗后的本页标题而非整句消息', async () => {
+    const result = await runSiteAgent(
+      {
+        message: '请解读本页「基准污染」并给出可复核证据',
+        context: { type: 'wiki', slug: 'contamination', title: '基准污染' },
+        user: null,
+        model: MODEL,
+      },
+      { db },
+    )
+    expect(result.degraded).toBe(true)
+    expect(result.evidence[0]).toMatchObject({
+      title: '基准污染',
+      href: '/wiki/contamination',
+    })
+  })
+
   it('模型规划失败自动降级且最多执行 3 个工具', async () => {
     const calls: string[] = []
     const tools: SiteAgentTool[] = ['t1', 't2', 't3', 't4'].map((name) => ({

@@ -1,5 +1,5 @@
 import type { AppDb } from '@/lib/db/client'
-import { planDeterministic, planWithModel } from './planner'
+import { contextKeywordFrom, planDeterministic, planWithModel } from './planner'
 import { executeTool, SITE_AGENT_TOOLS } from './tools'
 import type {
   AgentEvidence, AgentStep, SiteAgentInput, SiteAgentResponse, SiteAgentTool, ToolContext,
@@ -68,6 +68,7 @@ export async function runSiteAgent(
     user: input.user,
     model: input.model,
     now,
+    message: input.message,
   }
   const secrets = [input.model.apiKey]
   const plan = input.model.configured
@@ -79,11 +80,19 @@ export async function runSiteAgent(
     : planDeterministic(input.message, input.context)
 
   const keyword = keywordFromMessage(input.message)
+  const contextKeyword = contextKeywordFrom(input.context)
   const calls = plan.modelUsed
     ? plan.calls
-    : plan.calls.map((call) => call.tool === 'search_knowledge'
-        ? { ...call, args: { ...call.args, query: keyword || call.args.query } }
-        : call)
+    : plan.calls.map((call) => {
+        if (call.tool !== 'search_knowledge') {
+          return call
+        }
+        const fromContext = call.origin === 'context' && Boolean(contextKeyword)
+        return {
+          ...call,
+          args: { ...call.args, query: fromContext ? contextKeyword : (keyword || call.args.query) },
+        }
+      })
 
   const steps: AgentStep[] = []
   const evidence: AgentEvidence[] = []

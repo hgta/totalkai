@@ -13,7 +13,7 @@ import {
 import { parseConnectionInput, type AgentFieldErrors } from '@/lib/agent/validation'
 import { SESSION_COOKIE, verifyAdminAction } from '@/lib/admin-session'
 import { getCurrentUser } from '@/lib/community-auth'
-import { getDb } from '@/lib/db/client'
+import { getDb, type AppDb } from '@/lib/db/client'
 import { agentModelConnections } from '@/lib/db/schema'
 import { getEnv } from '@/lib/env'
 import type { SharedAgentFormState } from './form-state'
@@ -83,13 +83,16 @@ export async function saveSharedModelAction(
       .from(agentModelConnections)
       .where(isNull(agentModelConnections.ownerUserId))
       .all()
-    for (const row of existing) {
-      deleteSharedConnection(db, row.id)
-    }
-    const connection = createConnection(db, {
-      ...parsed.data,
-      userId: user.id,
-      ownerUserId: null,
+    const connection = db.transaction((tx) => {
+      const txDb = tx as unknown as AppDb
+      for (const row of existing) {
+        deleteSharedConnection(txDb, row.id)
+      }
+      return createConnection(txDb, {
+        ...parsed.data,
+        userId: user.id,
+        ownerUserId: null,
+      })
     })
     revalidateShared()
     return {
