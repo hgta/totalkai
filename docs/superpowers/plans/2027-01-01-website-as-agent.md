@@ -48,8 +48,8 @@ base-ref: c4fa917
 
 | Task | 唯一 checkbox 文本 | `openspec/changes/website-as-agent/tasks.md` |
 | --- | --- | --- |
-| 1 | `- [ ] T1 · 1.1 站内工具注册表与证据卡模型` | 1.1 |
-| 2 | `- [ ] T2 · 1.2 系统提示词与确定性/模型规划器` | 1.2 |
+| 1 | `- [x] T1 · 1.1 站内工具注册表与证据卡模型` | 1.1 |
+| 2 | `- [x] T2 · 1.2 系统提示词与确定性/模型规划器` | 1.2 |
 | 3 | `- [ ] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口` | 1.2、1.3 |
 | 4 | `- [ ] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction` | 2.1 |
 | 5 | `- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
@@ -677,7 +677,7 @@ git commit -m "feat(site-agent): add evidence types and published-only tool regi
 
 ### Task 2：T2 · 1.2 系统提示词与确定性/模型规划器
 
-- [ ] T2 · 1.2 系统提示词与确定性/模型规划器
+- [x] T2 · 1.2 系统提示词与确定性/模型规划器
 
 **Files:**
 - Create: `lib/site-agent/prompts.ts`
@@ -689,7 +689,7 @@ git commit -m "feat(site-agent): add evidence types and published-only tool regi
 - Consumes: `SITE_AGENT_TOOLS`（Task 1）、`resolveChatCompletionsUrl`（`lib/agent/providers.ts`）、`SiteAgentModelConnection` / `SiteAgentPageContext`（Task 1）。
 - Produces: `SITE_AGENT_SYSTEM_PROMPT`、`MAX_TOOL_CALLS`、`PlannedToolCall`、`PlanResult`、`ModelPlannerDeps`、`planDeterministic(message, context?)`、`planWithModel({ message, context, model }, deps?)`。
 
-- [ ] **T2-S1：写失败测试**
+- [x] **T2-S1：写失败测试**
 
 `tests/lib/site-agent/planner.test.ts`：
 ```ts
@@ -790,12 +790,12 @@ describe('站点 Agent 规划器', () => {
 })
 ```
 
-- [ ] **T2-S2：运行测试确认失败**
+- [x] **T2-S2：运行测试确认失败**
 
 Run: `npm test -- tests/lib/site-agent/planner.test.ts`
 Expected: FAIL（Cannot find module ` '@/lib/site-agent/planner'`）。
 
-- [ ] **T2-S3：写最小实现**
+- [x] **T2-S3：写最小实现**
 
 `lib/site-agent/prompts.ts`：
 ```ts
@@ -1005,12 +1005,12 @@ export async function planWithModel(
 }
 ```
 
-- [ ] **T2-S4：运行测试确认通过**
+- [x] **T2-S4：运行测试确认通过**
 
 Run: `npm test -- tests/lib/site-agent/planner.test.ts && npm run lint && npm run typecheck`
 Expected: PASS（4 tests）；lint 与 typecheck 无报错。
 
-- [ ] **T2-S5：本地提交（不勾选 checkbox）**
+- [x] **T2-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add lib/site-agent/prompts.ts lib/site-agent/planner.ts tests/lib/site-agent/planner.test.ts
