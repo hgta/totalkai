@@ -3,7 +3,8 @@ import { ConceptSection } from '@/components/content/concept-section'
 import { EditorialCard } from '@/components/content/editorial-card'
 import { EmptyState } from '@/components/empty-state'
 import { CommunityFeed } from '@/components/home/community-feed'
-import { CoverArt, coverToneForIndex } from '@/components/visuals/cover-art'
+import { SiteAgentWorkspace } from '@/components/site-agent/workspace'
+import { coverToneForIndex } from '@/components/visuals/cover-art'
 import { DataStoryCard } from '@/components/visuals/data-story-card'
 import { DimensionRadar } from '@/components/visuals/dimension-radar'
 import { RankingCard } from '@/components/visuals/ranking-card'
@@ -21,6 +22,8 @@ export interface EditorialHomeProps {
   visualSeries?: VisualSeries[]
   preview?: boolean
   communityTopics?: CommunityTopicView[]
+  modelConfigured?: boolean
+  modelApiKeyMask?: string | null
 }
 
 const TYPE_LABEL: Record<ContentItem['type'], string> = {
@@ -43,6 +46,8 @@ export function EditorialHome({
   visualSeries = [...SAMPLE_PREVIEW_SERIES],
   preview = true,
   communityTopics = [],
+  modelConfigured = false,
+  modelApiKeyMask = null,
 }: EditorialHomeProps) {
   const stats = [
     { value: EVALUATION_DIMENSIONS.length, label: '评测维度', tone: 'text-brand-indigoLight' },
@@ -54,7 +59,7 @@ export function EditorialHome({
     <div className="space-y-14">
       <section className="editorial-hero editorial-grid overflow-hidden rounded-panel shadow-hero">
         <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-12">
             <p className="inline-flex rounded-pill bg-ink-inverse/10 px-3 py-1 text-xs font-semibold tracking-wide text-ink-inverse">
               前沿数据编辑部 · 中文 AI 购物助手评测
             </p>
@@ -62,33 +67,16 @@ export function EditorialHome({
               中文 AI 购物助手评测平台
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-ink-inverse/90">
-              totalk.ai 聚焦「AI 购物助手怎么评」与「评出来是什么」：沉淀评测方法论与指标解读，
-              维护 AI 购物助手档案与评分卡，并提供可复核的横向对比与深度评测文章。
+              totalk.ai 的整个网站就是你的评测 Agent：用自然语言检索已发布知识、核对官方评分、
+              对比九维度证据，并在登录后执行自建 Harness。
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/agent"
-                className="inline-flex min-h-11 items-center rounded-card bg-brand-coralLight px-5 text-sm font-semibold text-brand-ink shadow-card hover:opacity-90 focus-ring"
-              >
-                进入 AI 评测 Agent
-              </Link>
-              <Link
-                href="/wiki"
-                className="inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-semibold text-ink-inverse shadow-card hover:bg-brand-teal focus-ring"
-              >
-                进入评测知识库
-              </Link>
-              <Link
-                href="/methodology"
-                className="inline-flex min-h-11 items-center rounded-card border border-ink-inverse/30 px-5 text-sm font-medium text-ink-inverse hover:bg-ink-inverse/10 focus-ring"
-              >
-                查看九维度口径
-              </Link>
-            </div>
           </div>
-          <div className="h-56 overflow-hidden rounded-card border border-ink-inverse/20 shadow-hero lg:col-span-5 lg:h-72">
-            <CoverArt seed="hero-compass" tone="ink" label="评测罗盘主视觉图形" />
-          </div>
+        </div>
+        <div className="border-t border-ink-inverse/15 bg-surface-canvas p-6 sm:p-10">
+          <SiteAgentWorkspace
+            modelConfigured={modelConfigured}
+            modelApiKeyMask={modelApiKeyMask}
+          />
         </div>
         <div className="grid grid-cols-1 gap-px border-t border-ink-inverse/15 bg-ink-inverse/10 sm:grid-cols-3">
           {stats.map((stat) => (
@@ -103,21 +91,21 @@ export function EditorialHome({
       <section aria-labelledby="agent-capabilities">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="agent-capabilities" className="text-display font-semibold text-ink-primary">Agent 能力带</h2>
+            <h2 id="agent-capabilities" className="text-display font-semibold text-ink-primary">
+              Agent 工具与证据口径
+            </h2>
             <p className="mt-2 text-body-sm text-ink-secondary">
-              从自有模型接入到独立评分复盘，把评测口径变成可执行的运行记录。
+              快捷任务直接发起 Agent 对话；所有回答绑定已发布证据卡，示例预览与真实评分严格区分。
             </p>
           </div>
-          <Link href="/agent" className="inline-flex min-h-11 items-center text-sm font-medium text-brand-indigo hover:underline focus-ring">
-            进入 AI 评测 Agent →
-          </Link>
+          <span className="text-body-sm font-medium text-brand-indigo">快捷任务</span>
         </div>
         <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { title: '火山引擎接入', description: '预置方舟默认端点与模型名，填入订阅 API Key 即可连通。', tone: 'bg-brand-indigo' },
-            { title: '自定义模型', description: '支持任意 OpenAI 兼容 HTTPS 端点，密钥加密保存并仅显示掩码。', tone: 'bg-brand-teal' },
-            { title: 'Harness 执行', description: '内置可编辑用例，按关键词要点或 LLM 裁判逐条评分并记录失败原因。', tone: 'bg-brand-amber' },
-            { title: '独立评分复盘', description: '运行记录按账号独立保存，可回看输出、分数与耗时，不计入官方评分。', tone: 'bg-brand-coral' },
+            { title: '已发布知识检索', description: '只读取通过审核并已发布的词条、档案与评测文章。', tone: 'bg-brand-indigo' },
+            { title: '官方评分核对', description: '展示已发布维度评分与证据，无已发布评分时绝不臆造数值。', tone: 'bg-brand-teal' },
+            { title: '示例预览标注', description: '真实评分不足时显式标注示例预览，不作为真实评测结论。', tone: 'bg-brand-amber' },
+            { title: '社区与 Harness', description: '社区话题先审后显；登录后可让 Agent 执行自建 Harness。', tone: 'bg-brand-coral' },
           ].map((capability) => (
             <li key={capability.title} className="overflow-hidden rounded-card border border-surface-border bg-surface-card shadow-card">
               <div className={`h-1.5 w-full ${capability.tone}`} />

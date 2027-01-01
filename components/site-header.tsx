@@ -4,15 +4,16 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { logoutAction } from '@/app/(community)/actions'
+import { SiteAgentDrawer } from '@/components/site-agent/drawer'
+import { SITE_AGENT_OPEN_EVENT, type SiteAgentOpenDetail } from '@/components/site-agent/events'
 import type { CommunityUserView } from '@/lib/community-auth'
 
 const NAV_ITEMS = [
-  { href: '/', label: '首页' },
+  { href: '/', label: 'Agent' },
   { href: '/wiki', label: '评测知识库' },
   { href: '/assistants', label: '助手档案' },
   { href: '/reviews', label: '评测文章' },
   { href: '/community', label: '社区' },
-  { href: '/agent', label: 'AI 评测 Agent' },
   { href: '/compare', label: '横向对比' },
   { href: '/methodology', label: '评测方法论' },
   { href: '/about', label: '数据说明' },
@@ -52,6 +53,23 @@ function CommunityAuthControls({
         </button>
       </form>
     </div>
+  )
+}
+
+function AgentDrawerTrigger({ onNavigate }: { onNavigate?: () => void }) {
+  const detail: SiteAgentOpenDetail = { context: { type: 'navigation' } }
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        onNavigate?.()
+        window.dispatchEvent(new CustomEvent(SITE_AGENT_OPEN_EVENT, { detail }))
+      }}
+      aria-label="打开 Agent 抽屉"
+      className="inline-flex min-h-11 items-center rounded-card bg-brand-coralLight px-3 text-sm font-semibold text-brand-ink hover:opacity-90 focus-ring"
+    >
+      唤起 Agent
+    </button>
   )
 }
 
@@ -108,6 +126,7 @@ export function SiteHeader({ user }: { user: CommunityUserView | null }) {
               )
             })}
           </nav>
+          <AgentDrawerTrigger />
           <CommunityAuthControls user={user} />
         </div>
       </div>
@@ -134,12 +153,16 @@ export function SiteHeader({ user }: { user: CommunityUserView | null }) {
                 </li>
               )
             })}
+            <li>
+              <AgentDrawerTrigger onNavigate={() => setOpen(false)} />
+            </li>
             <li className="pt-2">
               <CommunityAuthControls user={user} onNavigate={() => setOpen(false)} />
             </li>
           </ul>
         </nav>
       ) : null}
+      <SiteAgentDrawer />
     </header>
   )
 }

@@ -8,26 +8,20 @@ import type { ContentItem } from '@/lib/db/schema'
 import type { CommunityTopicView } from '@/lib/community-queries'
 
 const sampleItem: ContentItem = {
-  id: 'c1',
-  type: 'wiki',
-  slug: 'concept-benchmark-composition',
-  title: '评测集构成',
-  status: 'published',
-  createdAt: 0,
-  updatedAt: 0,
-  publishedAt: 0,
-  summary: '由任务样本、期望输出、评分标准与元数据四部分构成。',
-  tags: null,
-  source: null,
-  dataDate: null,
-  aiGenerated: null,
-  demo: null,
+  id: 'c1', type: 'wiki', slug: 'concept-benchmark-composition',
+  title: '评测集构成', status: 'published', createdAt: 0, updatedAt: 0,
+  publishedAt: 0, summary: '由任务样本、期望输出、评分标准与元数据四部分构成。',
+  tags: null, source: null, dataDate: null, aiGenerated: null, demo: null,
 }
 
-describe('EditorialHome 首页编辑部版式', () => {
-  it('空库时数据带显示 0、九维度与空态，且不抛错', () => {
+describe('EditorialHome 首页 Agent 工作台版式', () => {
+  it('空库时首屏呈现 Agent 工作台、数据带与空态，且不抛错', () => {
     const html = renderToStaticMarkup(<EditorialHome publishedCount={0} items={[]} />)
     expect(html).toContain('中文 AI 购物助手评测平台')
+    expect(html).toContain('告诉 Agent 你想完成什么评测任务')
+    expect(html).toContain('快捷任务')
+    expect(html).toContain('站内确定性模式')
+    expect(html).toContain('Agent 工具与证据口径')
     expect(html).toContain('评测罗盘（九维度）')
     expect(html).toContain('还没有已发布的内容')
     expect(html).toContain('内容需经人工审核后才会出现在这里。')
@@ -36,22 +30,17 @@ describe('EditorialHome 首页编辑部版式', () => {
     for (const dim of EVALUATION_DIMENSIONS) expect(html).toContain(dim.name)
     expect(html).toContain('href="/methodology"')
     expect(html).toContain('href="/about"')
-    expect(html).toContain('进入 AI 评测 Agent')
-    expect(html).toContain('href="/agent"')
-    expect(html).toContain('Agent 能力带')
-    expect(html).toContain('火山引擎接入')
-    expect(html).toContain('自定义模型')
-    expect(html).toContain('Harness 执行')
-    expect(html).toContain('独立评分复盘')
+    expect(html).not.toContain('href="/agent"')
   })
 
   it('有已发布内容时以图文卡片呈现，数据概览带随数量变化', () => {
     const html = renderToStaticMarkup(
-      <EditorialHome publishedCount={7} items={[sampleItem]} />,
+      <EditorialHome publishedCount={7} items={[sampleItem]} modelConfigured modelApiKeyMask="****9876" />,
     )
     expect(html).toContain('>7<')
     expect(html).toContain('>9<')
     expect(html).toContain('>4<')
+    expect(html).toContain('共享模型已启用 · ****9876')
     expect(html).toContain('href="/wiki/concept-benchmark-composition"')
     expect(html).toContain('评测集构成')
     expect(html).toContain('role="img"')

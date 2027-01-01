@@ -36,12 +36,14 @@ function resolveTextColor(className: string): string {
 }
 
 describe('SiteHeader 吸顶品牌导航', () => {
-  it('保留全部导航目标与品牌链接，含 AI 评测 Agent 入口', () => {
+  it('以 Agent 为主入口并保留全部二级页面目标，移除独立 /agent 导航', () => {
     const html = renderToStaticMarkup(<SiteHeader user={null} />)
-    for (const href of ['/', '/wiki', '/assistants', '/reviews', '/community', '/agent', '/compare', '/methodology', '/about']) {
+    for (const href of ['/', '/wiki', '/assistants', '/reviews', '/community', '/compare', '/methodology', '/about']) {
       expect(html).toContain(`href="${href}"`)
     }
-    expect(html).toContain('AI 评测 Agent')
+    expect(html).not.toContain('href="/agent"')
+    expect(html).toContain('Agent')
+    expect(html).toContain('aria-label="打开 Agent 抽屉"')
     expect(html).toContain('totalk')
     expect(html).toContain('.ai')
 

@@ -1,6 +1,8 @@
+import { isNull } from 'drizzle-orm'
 import { EditorialHome } from '@/components/home/editorial-home'
 import { listLatestPublishedTopics } from '@/lib/community-queries'
 import { getDb } from '@/lib/db/client'
+import { agentModelConnections } from '@/lib/db/schema'
 import { listPublishedContent } from '@/lib/queries'
 import { SAMPLE_PREVIEW_SERIES } from '@/lib/sample-preview'
 import { loadPublishedVisualData, type PublishedVisualData } from '@/lib/visual-page-data'
@@ -34,11 +36,32 @@ async function loadCommunityTopics() {
   }
 }
 
+async function loadModelState(): Promise<{
+  modelConfigured: boolean
+  modelApiKeyMask: string | null
+}> {
+  try {
+    const row = getDb().select({
+      apiKeyMask: agentModelConnections.apiKeyMask,
+      status: agentModelConnections.status,
+    }).from(agentModelConnections)
+      .where(isNull(agentModelConnections.ownerUserId))
+      .get()
+    return {
+      modelConfigured: Boolean(row && row.status === 'active'),
+      modelApiKeyMask: row?.apiKeyMask ?? null,
+    }
+  } catch {
+    return { modelConfigured: false, modelApiKeyMask: null }
+  }
+}
+
 export default async function HomePage() {
-  const [items, visual, communityTopics] = await Promise.all([
+  const [items, visual, communityTopics, modelState] = await Promise.all([
     loadContent(),
     loadVisual(),
     loadCommunityTopics(),
+    loadModelState(),
   ])
   return (
     <EditorialHome
@@ -47,6 +70,8 @@ export default async function HomePage() {
       visualSeries={visual.series}
       preview={visual.preview}
       communityTopics={communityTopics}
+      modelConfigured={modelState.modelConfigured}
+      modelApiKeyMask={modelState.modelApiKeyMask}
     />
   )
 }
