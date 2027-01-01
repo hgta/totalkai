@@ -55,7 +55,7 @@ base-ref: c4fa917
 | 5 | `- [x] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
 | 6 | `- [x] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
 | 7 | `- [x] T7 · 3.1 首页 Agent 工作台与证据卡` | 3.1 |
-| 8 | `- [ ] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入` | 3.2 |
+| 8 | `- [x] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入` | 3.2 |
 | 9 | `- [ ] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步` | 3.2、3.3 |
 | 10 | `- [ ] T10 · 4.1 全量验证与安全门禁` | 4.1（4.2 属发布负责人部署动作，非代码 Task） |
 
@@ -2737,7 +2737,7 @@ git commit -m "feat(site-agent): add agent workspace and evidence cards"
 
 ### Task 8：T8 · 3.2 全局 Agent 抽屉与内容页上下文注入
 
-- [ ] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入
+- [x] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入
 
 **Files:**
 - Create: `components/site-agent/events.ts`
@@ -2753,7 +2753,7 @@ git commit -m "feat(site-agent): add agent workspace and evidence cards"
 - Consumes: `SiteAgentWorkspace`（Task 7）、`SiteAgentPageContext`（Task 1）。
 - Produces: `SITE_AGENT_OPEN_EVENT`、`SiteAgentOpenDetail`、`SiteAgentDrawer()`、`AskThisPageButton({ context })`。通过 `CustomEvent(SITE_AGENT_OPEN_EVENT, { detail })` 通信，不改写原页面表单或视图状态。
 
-- [ ] **T8-S1：写失败测试**
+- [x] **T8-S1：写失败测试**
 
 `tests/components/site-agent-drawer.test.tsx`：
 ```ts
@@ -2809,12 +2809,12 @@ describe('全局 Agent 抽屉与页面上下文注入', () => {
 })
 ```
 
-- [ ] **T8-S2：运行测试确认失败**
+- [x] **T8-S2：运行测试确认失败**
 
 Run: `npm test -- tests/components/site-agent-drawer.test.tsx`
 Expected: FAIL（Cannot find modules）。
 
-- [ ] **T8-S3：写最小实现**
+- [x] **T8-S3：写最小实现**
 
 `components/site-agent/events.ts`：
 ```ts
@@ -2928,12 +2928,12 @@ export function AskThisPageButton({ context }: { context: SiteAgentPageContext }
         </div>
 ```
 
-- [ ] **T8-S4：运行测试确认通过**
+- [x] **T8-S4：运行测试确认通过**
 
 Run: `npm test -- tests/components/site-agent-drawer.test.tsx && npm run lint && npm run typecheck`
 Expected: PASS（4 tests）；lint / typecheck 无报错。
 
-- [ ] **T8-S5：本地提交（不勾选 checkbox）**
+- [x] **T8-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add components/site-agent/events.ts components/site-agent/drawer.tsx components/site-agent/ask-this-page-button.tsx "app/wiki/[slug]/page.tsx" "app/assistants/[slug]/page.tsx" "app/reviews/[slug]/page.tsx" tests/components/site-agent-drawer.test.tsx
