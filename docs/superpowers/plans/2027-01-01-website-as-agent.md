@@ -2,6 +2,7 @@
 change: website-as-agent
 design-doc: docs/superpowers/specs/2027-01-01-website-as-agent-design.md
 base-ref: c4fa917
+archived-with: 2027-01-01-website-as-agent
 ---
 
 # 整个网站即评测 Agent · 实施计划
@@ -59,6 +60,7 @@ base-ref: c4fa917
 | 9 | `- [x] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步` | 3.2、3.3 |
 | 10 | `- [x] T10 · 4.1 全量验证与安全门禁` | 4.1（4.2 属发布负责人部署动作，非代码 Task） |
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 1：T1 · 1.1 站内工具注册表与证据卡模型
@@ -673,6 +675,7 @@ git add lib/site-agent/types.ts lib/site-agent/tools.ts tests/lib/site-agent/too
 git commit -m "feat(site-agent): add evidence types and published-only tool registry"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 2：T2 · 1.2 系统提示词与确定性/模型规划器
@@ -1017,6 +1020,7 @@ git add lib/site-agent/prompts.ts lib/site-agent/planner.ts tests/lib/site-agent
 git commit -m "feat(site-agent): add system prompt and deterministic/model planner"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 3：T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口
@@ -1414,6 +1418,7 @@ git add lib/site-agent/rate-limit.ts lib/site-agent/runtime.ts tests/lib/site-ag
 git commit -m "feat(site-agent): add IP rate limit and deterministic fallback runtime"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 4：T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction
@@ -1769,6 +1774,7 @@ git add app/api/site-agent/service.ts app/api/site-agent/route.ts app/api/site-a
 git commit -m "feat(site-agent): add rate-limited chat API and server action"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 5：T5 · 2.2 /admin/agent 管理员共享模型配置
@@ -2313,6 +2319,7 @@ git add "app/admin/(protected)/agent" tests/app/admin-agent-page.test.tsx
 git commit -m "feat(site-agent): add admin shared model configuration page"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 6：T6 · 2.3 /agent 收敛重定向并保留运行历史
@@ -2408,6 +2415,7 @@ git add app/agent/page.tsx tests/app/agent-page.test.tsx
 git commit -m "feat(site-agent): converge /agent into home and admin runtime base"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 7：T7 · 3.1 首页 Agent 工作台与证据卡
@@ -2733,6 +2741,7 @@ git add components/site-agent/evidence-card.tsx components/site-agent/workspace.
 git commit -m "feat(site-agent): add agent workspace and evidence cards"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 8：T8 · 3.2 全局 Agent 抽屉与内容页上下文注入
@@ -2940,6 +2949,7 @@ git add components/site-agent/events.ts components/site-agent/drawer.tsx compone
 git commit -m "feat(site-agent): add global drawer and page context injection"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 9：T9 · 3.2/3.3 首页、导航、关于页接入与测试同步
@@ -3256,6 +3266,7 @@ git add app/page.tsx components/home/editorial-home.tsx components/site-header.t
 git commit -m "feat(site-agent): make home and navigation agent-first"
 ```
 
+archived-with: 2027-01-01-website-as-agent
 ---
 
 ### Task 10：T10 · 4.1 全量验证与安全门禁

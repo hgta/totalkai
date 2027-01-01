@@ -17,6 +17,6 @@ verification_report: docs/superpowers/reports/2027-01-01-website-as-agent-verify
 branch_status: handled
 created_at: 2027-01-01
 verified_at: 2027-01-01
-archived: false
+archived: true
 handoff_context: openspec/changes/website-as-agent/.comet/handoff/design-context.json
 handoff_hash: eb048429f9bdcb7b04a8b397404aac6c631b4f2fe9074e8ea7d9bf36dad1fa75

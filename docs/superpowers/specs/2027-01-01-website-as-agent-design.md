@@ -3,6 +3,8 @@ comet_change: website-as-agent
 role: technical-design
 canonical_spec: openspec
 status: final
+archived-with: 2027-01-01-website-as-agent
+status: final
 ---
 
 # 整个网站即评测 Agent · 技术设计
