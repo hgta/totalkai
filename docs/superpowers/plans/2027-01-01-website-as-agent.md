@@ -61,7 +61,9 @@ base-ref: c4fa917
 
 ---
 
-### Task 1：`- [ ] T1 · 1.1 站内工具注册表与证据卡模型`
+### Task 1：T1 · 1.1 站内工具注册表与证据卡模型
+
+- [x] T1 · 1.1 站内工具注册表与证据卡模型
 
 **Files:**
 - Create: `lib/site-agent/types.ts`
@@ -73,7 +75,7 @@ base-ref: c4fa917
 - Consumes: `lib/queries.ts`（`listWikiEntries`、`listAssistantProfiles`、`listReviewArticles`、`getScoresForAssistant`）；`lib/community-queries.ts`（`listLatestPublishedTopics`）；`lib/visual-page-data.ts`（`loadPublishedVisualData`）；`lib/agent/{harness,queries,validation}.ts`；`lib/content-href.ts`；`lib/evaluation-dimensions.ts`。
 - Produces: `AgentEvidence`、`AgentStep`、`SiteAgentPageContext`、`SiteAgentModelConnection`、`SiteAgentInput`、`SiteAgentResponse`、`ToolResult`、`ToolContext`、`SiteAgentTool`、`EVIDENCE_SOURCE_LABEL`、`makeEvidence`、`SITE_AGENT_TOOLS`、`SiteAgentToolError`、`executeTool(toolName, args, ctx, registry = SITE_AGENT_TOOLS)`。
 
-- [ ] **T1-S1：写失败测试**
+- [x] **T1-S1：写失败测试**
 
 `tests/lib/site-agent/tools.test.ts`：
 ```ts
@@ -238,12 +240,12 @@ describe('站点 Agent 工具注册表', () => {
 })
 ```
 
-- [ ] **T1-S2：运行测试确认失败**
+- [x] **T1-S2：运行测试确认失败**
 
 Run: `npm test -- tests/lib/site-agent/tools.test.ts`
 Expected: FAIL（Cannot find module ` '@/lib/site-agent/tools'` 或 `types.ts`）。
 
-- [ ] **T1-S3：写最小实现**
+- [x] **T1-S3：写最小实现**
 
 `lib/site-agent/types.ts`：
 ```ts
@@ -659,12 +661,12 @@ export async function executeTool(
 ```
 并删除 `TOOL_BY_NAME`。
 
-- [ ] **T1-S4：运行测试确认通过**
+- [x] **T1-S4：运行测试确认通过**
 
 Run: `npm test -- tests/lib/site-agent/tools.test.ts && npm run lint && npm run typecheck`
 Expected: PASS（7 tests）；lint 与 typecheck 无报错。
 
-- [ ] **T1-S5：本地提交（不勾选 checkbox）**
+- [x] **T1-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add lib/site-agent/types.ts lib/site-agent/tools.ts tests/lib/site-agent/tools.test.ts
@@ -673,7 +675,9 @@ git commit -m "feat(site-agent): add evidence types and published-only tool regi
 
 ---
 
-### Task 2：`- [ ] T2 · 1.2 系统提示词与确定性/模型规划器`
+### Task 2：T2 · 1.2 系统提示词与确定性/模型规划器
+
+- [ ] T2 · 1.2 系统提示词与确定性/模型规划器
 
 **Files:**
 - Create: `lib/site-agent/prompts.ts`
@@ -1015,7 +1019,9 @@ git commit -m "feat(site-agent): add system prompt and deterministic/model plann
 
 ---
 
-### Task 3：`- [ ] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口`
+### Task 3：T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口
+
+- [ ] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口
 
 **Files:**
 - Create: `lib/site-agent/rate-limit.ts`
@@ -1410,7 +1416,9 @@ git commit -m "feat(site-agent): add IP rate limit and deterministic fallback ru
 
 ---
 
-### Task 4：`- [ ] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction`
+### Task 4：T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction
+
+- [ ] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction
 
 **Files:**
 - Create: `app/api/site-agent/service.ts`
@@ -1763,7 +1771,9 @@ git commit -m "feat(site-agent): add rate-limited chat API and server action"
 
 ---
 
-### Task 5：`- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置`
+### Task 5：T5 · 2.2 /admin/agent 管理员共享模型配置
+
+- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置
 
 **Files:**
 - Create: `app/admin/(protected)/agent/form-state.ts`
@@ -2305,7 +2315,9 @@ git commit -m "feat(site-agent): add admin shared model configuration page"
 
 ---
 
-### Task 6：`- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史`
+### Task 6：T6 · 2.3 /agent 收敛重定向并保留运行历史
+
+- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史
 
 **Files:**
 - Modify: `app/agent/page.tsx`（仅此生产文件；`app/agent/actions.ts` 与 `app/agent/form-state.ts` 保持不变）
@@ -2398,7 +2410,9 @@ git commit -m "feat(site-agent): converge /agent into home and admin runtime bas
 
 ---
 
-### Task 7：`- [ ] T7 · 3.1 首页 Agent 工作台与证据卡`
+### Task 7：T7 · 3.1 首页 Agent 工作台与证据卡
+
+- [ ] T7 · 3.1 首页 Agent 工作台与证据卡
 
 **Files:**
 - Create: `components/site-agent/evidence-card.tsx`
@@ -2721,7 +2735,9 @@ git commit -m "feat(site-agent): add agent workspace and evidence cards"
 
 ---
 
-### Task 8：`- [ ] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入`
+### Task 8：T8 · 3.2 全局 Agent 抽屉与内容页上下文注入
+
+- [ ] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入
 
 **Files:**
 - Create: `components/site-agent/events.ts`
@@ -2926,7 +2942,9 @@ git commit -m "feat(site-agent): add global drawer and page context injection"
 
 ---
 
-### Task 9：`- [ ] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步`
+### Task 9：T9 · 3.2/3.3 首页、导航、关于页接入与测试同步
+
+- [ ] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步
 
 **Files:**
 - Modify: `app/page.tsx`
@@ -3240,7 +3258,9 @@ git commit -m "feat(site-agent): make home and navigation agent-first"
 
 ---
 
-### Task 10：`- [ ] T10 · 4.1 全量验证与安全门禁`
+### Task 10：T10 · 4.1 全量验证与安全门禁
+
+- [ ] T10 · 4.1 全量验证与安全门禁
 
 **Files:**
 - Create: `tests/lib/site-agent/gates.test.ts`（可提交的门禁回归测试）
