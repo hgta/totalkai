@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '/assistants', label: '助手档案' },
   { href: '/reviews', label: '评测文章' },
   { href: '/community', label: '社区' },
+  { href: '/agent', label: 'AI 评测 Agent' },
   { href: '/compare', label: '横向对比' },
   { href: '/methodology', label: '评测方法论' },
   { href: '/about', label: '数据说明' },

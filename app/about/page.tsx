@@ -53,6 +53,27 @@ export default function AboutPage() {
         </p>
       </Section>
 
+      <Section title="AI 评测 Agent 与模型接入说明">
+        <p>
+          AI 评测 Agent 支持接入火山引擎方舟订阅（预置 OpenAI 兼容端点与默认模型）以及任意自定义
+          OpenAI 兼容端点；服务端仅允许 https 或本机开发地址，调用用户自己配置的模型服务。
+        </p>
+        <p className="mt-2">
+          用户填写的 API Key 在服务端加密存储，页面与接口仅返回末 4 位掩码，不展示完整密钥或密文；
+          连接归属按账号隔离，平台共享连接由管理员维护且普通用户只读。
+        </p>
+        <p className="mt-2">
+          Harness 运行记录（通过率、平均分、耗时、逐条输出与评分理由）按账号独立保存，可随时回看或删除；
+          这些结果只用于个人评测复盘，不计入官方评分、榜单与横向对比矩阵。
+        </p>
+        <Link
+          href="/agent"
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-brand-indigo underline hover:text-brand-teal"
+        >
+          进入 AI 评测 Agent
+        </Link>
+      </Section>
+
       <Section title="演示数据声明">
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <p className="text-sm text-amber-900">

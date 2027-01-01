@@ -36,6 +36,13 @@ describe('EditorialHome 首页编辑部版式', () => {
     for (const dim of EVALUATION_DIMENSIONS) expect(html).toContain(dim.name)
     expect(html).toContain('href="/methodology"')
     expect(html).toContain('href="/about"')
+    expect(html).toContain('进入 AI 评测 Agent')
+    expect(html).toContain('href="/agent"')
+    expect(html).toContain('Agent 能力带')
+    expect(html).toContain('火山引擎接入')
+    expect(html).toContain('自定义模型')
+    expect(html).toContain('Harness 执行')
+    expect(html).toContain('独立评分复盘')
   })
 
   it('有已发布内容时以图文卡片呈现，数据概览带随数量变化', () => {

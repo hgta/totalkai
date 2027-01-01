@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import type { CommunityUserView } from '@/lib/community-auth'
@@ -34,13 +36,20 @@ function resolveTextColor(className: string): string {
 }
 
 describe('SiteHeader 吸顶品牌导航', () => {
-  it('保留全部 7 个导航目标与品牌链接', () => {
+  it('保留全部导航目标与品牌链接，含 AI 评测 Agent 入口', () => {
     const html = renderToStaticMarkup(<SiteHeader user={null} />)
-    for (const href of ['/', '/wiki', '/assistants', '/reviews', '/compare', '/methodology', '/about']) {
+    for (const href of ['/', '/wiki', '/assistants', '/reviews', '/community', '/agent', '/compare', '/methodology', '/about']) {
       expect(html).toContain(`href="${href}"`)
     }
+    expect(html).toContain('AI 评测 Agent')
     expect(html).toContain('totalk')
     expect(html).toContain('.ai')
+
+    const source = readFileSync(
+      fileURLToPath(new URL('../../components/site-header.tsx', import.meta.url)),
+      'utf8',
+    )
+    expect(source.match(/NAV_ITEMS\.map/g)).toHaveLength(2)
   })
 
   it('使用深墨蓝吸顶样式并高亮当前路由', () => {
@@ -80,7 +89,7 @@ const MEMBER: CommunityUserView = {
 }
 
 describe('SiteHeader 社区登录态', () => {
-  it('未登录时桌面端呈现登录与注册入口，保留既有 7 个导航目标', () => {
+  it('未登录时桌面端呈现登录与注册入口，保留既有导航目标', () => {
     const html = renderToStaticMarkup(<SiteHeader user={null} />)
     expect(html).toContain('href="/login"')
     expect(html).toContain('href="/register"')

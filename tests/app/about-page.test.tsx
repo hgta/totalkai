@@ -11,4 +11,15 @@ describe('/about 社区内容与众测口径', () => {
     expect(html).toContain('不计入官方评分')
     expect(html).toContain('贡献数')
   })
+
+  it('含 AI 评测 Agent 与模型接入说明及独立运行记录口径', () => {
+    const html = renderToStaticMarkup(<AboutPage />)
+    expect(html).toContain('AI 评测 Agent 与模型接入说明')
+    expect(html).toContain('火山引擎方舟')
+    expect(html).toContain('OpenAI 兼容')
+    expect(html).toContain('加密存储')
+    expect(html).toContain('掩码')
+    expect(html).toContain('不计入官方评分')
+    expect(html).toContain('href="/agent"')
+  })
 })

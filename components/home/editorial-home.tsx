@@ -67,6 +67,12 @@ export function EditorialHome({
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
+                href="/agent"
+                className="inline-flex min-h-11 items-center rounded-card bg-brand-coralLight px-5 text-sm font-semibold text-brand-ink shadow-card hover:opacity-90 focus-ring"
+              >
+                进入 AI 评测 Agent
+              </Link>
+              <Link
                 href="/wiki"
                 className="inline-flex min-h-11 items-center rounded-card bg-brand-indigo px-5 text-sm font-semibold text-ink-inverse shadow-card hover:bg-brand-teal focus-ring"
               >
@@ -92,6 +98,36 @@ export function EditorialHome({
             </div>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="agent-capabilities">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="agent-capabilities" className="text-display font-semibold text-ink-primary">Agent 能力带</h2>
+            <p className="mt-2 text-body-sm text-ink-secondary">
+              从自有模型接入到独立评分复盘，把评测口径变成可执行的运行记录。
+            </p>
+          </div>
+          <Link href="/agent" className="inline-flex min-h-11 items-center text-sm font-medium text-brand-indigo hover:underline focus-ring">
+            进入 AI 评测 Agent →
+          </Link>
+        </div>
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { title: '火山引擎接入', description: '预置方舟默认端点与模型名，填入订阅 API Key 即可连通。', tone: 'bg-brand-indigo' },
+            { title: '自定义模型', description: '支持任意 OpenAI 兼容 HTTPS 端点，密钥加密保存并仅显示掩码。', tone: 'bg-brand-teal' },
+            { title: 'Harness 执行', description: '内置可编辑用例，按关键词要点或 LLM 裁判逐条评分并记录失败原因。', tone: 'bg-brand-amber' },
+            { title: '独立评分复盘', description: '运行记录按账号独立保存，可回看输出、分数与耗时，不计入官方评分。', tone: 'bg-brand-coral' },
+          ].map((capability) => (
+            <li key={capability.title} className="overflow-hidden rounded-card border border-surface-border bg-surface-card shadow-card">
+              <div className={`h-1.5 w-full ${capability.tone}`} />
+              <div className="p-5">
+                <h3 className="text-base font-semibold text-ink-primary">{capability.title}</h3>
+                <p className="mt-2 text-body-sm text-ink-secondary">{capability.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>
