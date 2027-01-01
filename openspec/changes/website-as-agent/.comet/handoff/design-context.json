@@ -1,0 +1,17 @@
+{
+  "change": "website-as-agent",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "eb048429f9bdcb7b04a8b397404aac6c631b4f2fe9074e8ea7d9bf36dad1fa75",
+  "files": [
+    { "path": "openspec/changes/website-as-agent/proposal.md", "sha256": "030dcfa7166fd8bb89be1e92c94d66690eabe66606c1dd6c0a02bd3316868aac" },
+    { "path": "openspec/changes/website-as-agent/design.md", "sha256": "1c2258e6e0c3a830977fec09911d7db633d0db9bd7d5e317fb464da8378c3cd0" },
+    { "path": "openspec/changes/website-as-agent/tasks.md", "sha256": "c38a73c13c56f3a6be1b71c8a34de9f4998c129fc47745559e83981be4de6047" },
+    { "path": "openspec/changes/website-as-agent/specs/site-agent-model-admin/spec.md", "sha256": "f03d1150ac04872aca449f9f15275f50c5d3085257dfb3cdbd9baf5cd95899d9" },
+    { "path": "openspec/changes/website-as-agent/specs/site-agent-runtime/spec.md", "sha256": "91f89bd30df0a64693750eed576a932d1b0b242764efffb48d516270a7f9e600" },
+    { "path": "openspec/changes/website-as-agent/specs/site-agent-workspace/spec.md", "sha256": "fcdb8d2e76c9df7d6e5f981ad76c8678f54022efdd9b55253e67a2f66f6dee5d" },
+    { "path": "openspec/changes/website-as-agent/specs/site-navigation/spec.md", "sha256": "bea12a317f39b04b6d061be3c0b1f318370d7975a77afa96ab83a03597649234" }
+  ]
+}
