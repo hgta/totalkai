@@ -3,6 +3,8 @@ comet_change: ai-evaluation-agent-harness
 role: technical-design
 canonical_spec: openspec
 status: final
+archived-with: 2027-01-01-ai-evaluation-agent-harness
+status: final
 ---
 
 # AI 评测 Agent 与自建 Harness 技术设计

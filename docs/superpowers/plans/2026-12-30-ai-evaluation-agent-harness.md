@@ -2,6 +2,8 @@
 change: ai-evaluation-agent-harness
 design-doc: docs/superpowers/specs/2026-12-30-ai-evaluation-agent-harness-design.md
 base-ref: d7443d4d5958880d819fb975adf7ec3058e3482e
+archived-with: 2027-01-01-ai-evaluation-agent-harness
+status: final
 ---
 
 # AI 评测 Agent 与自建 Harness 实施计划
