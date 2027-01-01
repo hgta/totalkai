@@ -11,6 +11,7 @@ import {
   createRunWithItems,
   deleteOwnedConnection,
   deleteRunForUser,
+  deleteSharedConnection,
   getOwnedConnectionRow,
   getReadableConnectionForUser,
   updateConnectionCheck,
@@ -53,6 +54,12 @@ function safeErrorMessage(error: unknown, secrets: string[]): string {
   return message.trim() || '操作失败，请稍后重试'
 }
 
+/** 管理员会话校验，仅用于平台共享连接的创建、测试与删除。 */
+async function isAdminSession(): Promise<boolean> {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value
+  return verifyAdminAction(token, getEnv().SESSION_SECRET)
+}
+
 /** 读取可读连接的原始行，仅在服务端用于解密密钥；对外的连接视图始终只含掩码。 */
 function getReadableConnectionRow(
   db: AppDb,
@@ -90,11 +97,8 @@ export async function createConnectionAction(
     }
   }
   let ownerUserId: string | null = user.id
-  if (formData.get('shared') === 'true') {
-    const token = (await cookies()).get(SESSION_COOKIE)?.value
-    if (verifyAdminAction(token, getEnv().SESSION_SECRET)) {
-      ownerUserId = null
-    }
+  if (formData.get('shared') === 'true' && await isAdminSession()) {
+    ownerUserId = null
   }
   try {
     const connection = createConnection(getDb(), {
@@ -121,11 +125,18 @@ export async function deleteConnectionAction(
     return { ok: false, message: '连接标识不合法' }
   }
   const db = getDb()
-  if (!getOwnedConnectionRow(db, user.id, id) || !deleteOwnedConnection(db, user.id, id)) {
-    return { ok: false, message: '连接不存在或无权删除' }
+  if (getOwnedConnectionRow(db, user.id, id) && deleteOwnedConnection(db, user.id, id)) {
+    revalidatePath(AGENT_PATH)
+    return { ok: true, message: '已删除模型连接' }
   }
-  revalidatePath(AGENT_PATH)
-  return { ok: true, message: '已删除模型连接' }
+  const shared = db.select({ id: agentModelConnections.id }).from(agentModelConnections)
+    .where(and(eq(agentModelConnections.id, id), isNull(agentModelConnections.ownerUserId)))
+    .get()
+  if (shared && await isAdminSession() && deleteSharedConnection(db, id)) {
+    revalidatePath(AGENT_PATH)
+    return { ok: true, message: '已删除平台共享连接' }
+  }
+  return { ok: false, message: '连接不存在或无权删除' }
 }
 
 export async function testConnectionAction(
@@ -147,12 +158,19 @@ export async function testConnectionAction(
   if (!row) {
     return { ok: false, message: '连接不存在或无权访问' }
   }
+  // 平台共享连接对普通用户只读：允许测试连通性，但不回写共享行的状态与最后错误。
+  const canUpdateStatus = row.ownerUserId !== null || await isAdminSession()
+  const recordCheck = (status: 'active' | 'error', lastError: string | null) => {
+    if (canUpdateStatus) {
+      updateConnectionCheck(db, user.id, id, status, lastError)
+    }
+  }
   let apiKey: string
   try {
     apiKey = decryptApiKey(row.apiKeyCipher)
   } catch (error) {
     const message = safeErrorMessage(error, [row.apiKeyCipher])
-    updateConnectionCheck(db, user.id, id, 'error', message)
+    recordCheck('error', message)
     revalidatePath(AGENT_PATH)
     return { ok: false, message }
   }
@@ -164,12 +182,12 @@ export async function testConnectionAction(
       prompt: '请回复 OK',
       timeoutMs: 15000,
     })
-    updateConnectionCheck(db, user.id, id, 'active', null)
+    recordCheck('active', null)
     revalidatePath(AGENT_PATH)
     return { ok: true, message: `连接正常，耗时 ${result.durationMs} ms` }
   } catch (error) {
     const message = safeErrorMessage(error, [apiKey, row.apiKeyCipher])
-    updateConnectionCheck(db, user.id, id, 'error', message)
+    recordCheck('error', message)
     revalidatePath(AGENT_PATH)
     return { ok: false, message }
   }

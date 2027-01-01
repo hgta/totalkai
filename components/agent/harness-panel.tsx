@@ -1,7 +1,7 @@
 // components/agent/harness-panel.tsx
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import { runHarnessAction } from '@/app/agent/actions'
 import { INITIAL_AGENT_FORM_STATE } from '@/app/agent/form-state'
 import type { AgentConnectionView, AgentRunItemView, AgentRunView } from '@/lib/agent/queries'
@@ -53,6 +53,13 @@ export function HarnessPanel({
   const [state, formAction, pending] = useActionState(runHarnessAction, INITIAL_AGENT_FORM_STATE)
   const [connectionId, setConnectionId] = useState(connections[0]?.id ?? '')
   const [scoringMode, setScoringMode] = useState<'keyword' | 'llm-judge'>('keyword')
+
+  // 连接新增或删除后 revalidatePath 会更新 props，及时纠正失效的选中项。
+  useEffect(() => {
+    if (!connections.some((item) => item.id === connectionId)) {
+      setConnectionId(connections[0]?.id ?? '')
+    }
+  }, [connections, connectionId])
   const [cases, setCases] = useState<EditableCase[]>(toEditableCases)
 
   const updateCase = (index: number, field: keyof EditableCase, value: string) => {

@@ -26,9 +26,44 @@ export const PROVIDER_PRESETS = {
 
 const CHAT_COMPLETIONS_SUFFIX = '/chat/completions'
 
+/** 判断主机名是否为私网、环回、链路本地或保留地址，阻断内网 SSRF。 */
+function isPrivateOrReservedHost(rawHost: string): boolean {
+  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, '')
+  if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
+    return true
+  }
+  if (host.includes(':')) {
+    const normalized = host.startsWith('::ffff:') ? host.slice(7) : host
+    if (normalized.includes('.')) {
+      return isPrivateOrReservedHost(normalized)
+    }
+    const firstGroup = parseInt(normalized.split(':')[0] ?? '0', 16)
+    if (Number.isNaN(firstGroup)) {
+      return true
+    }
+    // ::1 环回、fc00::/7 唯一本地、fe80::/10 链路本地、:: 未指定
+    return firstGroup === 0 || (firstGroup >= 0xfc00 && firstGroup <= 0xfdff)
+      || (firstGroup >= 0xfe80 && firstGroup <= 0xfebf)
+  }
+  const parts = host.split('.')
+  if (parts.length !== 4 || parts.some((part) => !/^\d{1,3}$/.test(part))) {
+    return false
+  }
+  const [a, b] = parts.map(Number)
+  if (a === 10 || a === 127 || a === 0
+    || (a === 169 && b === 254)
+    || (a === 172 && b >= 16 && b <= 31)
+    || (a === 192 && b === 168)
+    || (a === 100 && b >= 64 && b <= 127)
+    || a >= 224) {
+    return true
+  }
+  return false
+}
+
 /**
- * 规范化模型服务地址：仅允许 https 或本机开发 http（localhost / 127.0.0.1，含端口）。
- * 去掉首尾空白与路径尾斜杠，非法地址抛出 AgentConfigError。
+ * 规范化模型服务地址：仅允许公网 https 或本机开发 http（localhost / 127.0.0.1，含端口）。
+ * 拒绝私网/环回/链路本地目标，避免出站请求触达内网；非法地址抛出 AgentConfigError。
  */
 export function normalizeBaseUrl(raw: string): string {
   const trimmed = raw.trim()
@@ -44,11 +79,16 @@ export function normalizeBaseUrl(raw: string): string {
   } catch {
     throw new AgentConfigError('模型服务地址格式不正确，需为完整 URL')
   }
-  const isLocalHost = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1'
+  const host = parsed.hostname.toLowerCase()
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1'
   const isHttps = parsed.protocol === 'https:'
-  const isLocalHttp = parsed.protocol === 'http:' && isLocalHost
+  const allowDevLocalHttp = process.env.NODE_ENV !== 'production'
+  const isLocalHttp = parsed.protocol === 'http:' && isLocalHost && allowDevLocalHttp
   if (!isHttps && !isLocalHttp) {
     throw new AgentConfigError('模型服务地址仅允许 https 或本机开发地址 http://localhost / http://127.0.0.1')
+  }
+  if (!isLocalHttp && isPrivateOrReservedHost(host)) {
+    throw new AgentConfigError('模型服务地址不能指向内网、环回或保留 IP')
   }
   if (parsed.username || parsed.password || parsed.search || parsed.hash) {
     throw new AgentConfigError('模型服务地址不能包含账号密码、查询参数或锚点')

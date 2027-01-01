@@ -31,6 +31,15 @@ function fetchReturning(response: Response): typeof fetch {
 }
 
 describe('chatCompletion 成功路径', () => {
+  it('出站请求禁止跟随重定向，避免鉴权头被转发到内网', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse(successBody()))
+    await chatCompletion(REQUEST, { fetchImpl })
+    expect(fetchImpl).toHaveBeenCalledWith(
+      'https://ark.cn-beijing.volces.com/api/v3/chat/completions',
+      expect.objectContaining({ method: 'POST', redirect: 'error' }),
+    )
+  })
+
   it('按规范地址发送 POST 并解析内容与 token 用量', async () => {
     const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse(successBody()))
     const now = vi.fn<() => number>()

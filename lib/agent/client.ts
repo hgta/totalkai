@@ -98,6 +98,8 @@ export async function chatCompletion(
       },
       body: JSON.stringify({ model: req.model, messages, temperature: 0.2 }),
       signal,
+      // 禁止跟随重定向，避免外部端点把带鉴权头的 POST 转向内网地址。
+      redirect: 'error',
     })
   } catch (error) {
     if (signal.aborted || isTimeoutError(error)) {

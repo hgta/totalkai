@@ -206,6 +206,14 @@ export function deleteOwnedConnection(db: AppDb, userId: string, id: string): bo
     .run().changes > 0
 }
 
+/** 删除平台共享连接（仅管理员会话调用）。 */
+export function deleteSharedConnection(db: AppDb, id: string): boolean {
+  return db.delete(agentModelConnections)
+    .where(and(eq(agentModelConnections.id, id), isNull(agentModelConnections.ownerUserId)))
+    .run().changes > 0
+}
+
+/** 仅本人连接可写状态；平台共享连接对所有普通用户只读。 */
 export function updateConnectionCheck(
   db: AppDb,
   userId: string,
@@ -216,7 +224,7 @@ export function updateConnectionCheck(
   const now = Date.now()
   return db.update(agentModelConnections)
     .set({ status, lastError, lastCheckedAt: now, updatedAt: now })
-    .where(and(eq(agentModelConnections.id, id), readableCondition(userId)))
+    .where(and(eq(agentModelConnections.id, id), eq(agentModelConnections.ownerUserId, userId)))
     .run().changes > 0
 }
 

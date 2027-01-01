@@ -24,12 +24,15 @@ export const DEFAULT_AGENT_CASES = [
   },
 ] as const
 
-/** 切换模型提供方时自动填入火山引擎预设；自定义端点保留用户已填地址。 */
+/** 切换模型提供方时自动填入火山引擎预设；切到自定义端点清空方舟地址避免误提交。 */
 export function applyProviderPreset(
   providerType: 'volcengine' | 'openai-compatible',
   currentBaseUrl: string,
 ): string {
-  return providerType === 'volcengine' ? VOLCENGINE_ARK_BASE_URL : currentBaseUrl
+  if (providerType === 'volcengine') {
+    return VOLCENGINE_ARK_BASE_URL
+  }
+  return currentBaseUrl === VOLCENGINE_ARK_BASE_URL ? '' : currentBaseUrl
 }
 
 /** 固定东八区时间格式，避免服务端与浏览器时区差异导致水合不一致。 */

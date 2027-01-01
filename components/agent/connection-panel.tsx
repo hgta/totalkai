@@ -195,7 +195,7 @@ export function ConnectionPanel({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-semibold text-ink-primary">{connection.name}</span>
                       <span className="rounded-pill bg-brand-indigo px-2.5 py-0.5 text-xs text-ink-inverse">
-                        {PROVIDER_PRESETS[connection.providerType].label}
+                        {PROVIDER_PRESETS[connection.providerType]?.label ?? connection.providerType}
                       </span>
                       {connection.isShared ? (
                         <span className="rounded-pill bg-brand-teal px-2.5 py-0.5 text-xs text-ink-inverse">共享</span>

@@ -193,7 +193,7 @@ describe('Agent 连接查询与归属隔离', () => {
     expect(getReadableConnectionForUser(db, BOB, shared.id)).not.toBeNull()
   })
 
-  it('连通性检查仅对可读连接更新状态、检查时间与错误', () => {
+  it('连通性检查仅对本人连接更新状态，平台共享连接对普通用户只读', () => {
     const db = freshDb()
     const aliceOwn = createConnection(db, connectionInput(ALICE, 'Alice 私有'))
     const shared = createConnection(db, connectionInput(ALICE, '平台共享', { ownerUserId: null }))
@@ -201,20 +201,15 @@ describe('Agent 连接查询与归属隔离', () => {
 
     expect(updateConnectionCheck(db, BOB, aliceOwn.id, 'error', '无权访问')).toBe(false)
     expect(getReadableConnectionForUser(db, ALICE, aliceOwn.id)?.lastCheckedAt).toBeNull()
+    expect(updateConnectionCheck(db, BOB, shared.id, 'error', 'HTTP 401')).toBe(false)
+    expect(getReadableConnectionForUser(db, ALICE, shared.id)?.status).toBe('active')
+    expect(getReadableConnectionForUser(db, ALICE, shared.id)?.lastCheckedAt).toBeNull()
 
     expect(updateConnectionCheck(db, ALICE, aliceOwn.id, 'active', null)).toBe(true)
     expect(getReadableConnectionForUser(db, ALICE, aliceOwn.id)).toMatchObject({
       status: 'active',
       lastCheckedAt: Date.now(),
       lastError: null,
-    })
-
-    vi.advanceTimersByTime(1000)
-    expect(updateConnectionCheck(db, BOB, shared.id, 'error', 'HTTP 401')).toBe(true)
-    expect(getReadableConnectionForUser(db, ALICE, shared.id)).toMatchObject({
-      status: 'error',
-      lastCheckedAt: Date.now(),
-      lastError: 'HTTP 401',
     })
   })
 })

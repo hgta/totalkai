@@ -47,6 +47,22 @@ describe('模型服务地址预设与白名单', () => {
     expect(isAllowedEndpoint('不是地址')).toBe(false)
   })
 
+  it('拒绝指向私网、环回与链路本地地址的公网 https 端点', () => {
+    for (const url of [
+      'https://192.168.1.10/v1',
+      'https://10.0.0.5/v1',
+      'https://172.16.2.3/v1',
+      'https://169.254.169.254/latest/meta-data',
+      'https://127.0.0.1/v1',
+      'https://[::1]/v1',
+      'https://[fe80::1]/v1',
+      'https://service.internal/v1',
+    ]) {
+      expect(isAllowedEndpoint(url), url).toBe(false)
+      expect(() => normalizeBaseUrl(url)).toThrow(AgentConfigError)
+    }
+  })
+
   it('非法地址抛出语义明确的 AgentConfigError', () => {
     expect(() => normalizeBaseUrl('')).toThrow(AgentConfigError)
     expect(() => normalizeBaseUrl('http://evil.example.com/v1')).toThrow(/https|本机/)
