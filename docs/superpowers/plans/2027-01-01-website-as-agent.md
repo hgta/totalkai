@@ -57,7 +57,7 @@ base-ref: c4fa917
 | 7 | `- [x] T7 · 3.1 首页 Agent 工作台与证据卡` | 3.1 |
 | 8 | `- [x] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入` | 3.2 |
 | 9 | `- [x] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步` | 3.2、3.3 |
-| 10 | `- [ ] T10 · 4.1 全量验证与安全门禁` | 4.1（4.2 属发布负责人部署动作，非代码 Task） |
+| 10 | `- [x] T10 · 4.1 全量验证与安全门禁` | 4.1（4.2 属发布负责人部署动作，非代码 Task） |
 
 ---
 
@@ -3260,7 +3260,7 @@ git commit -m "feat(site-agent): make home and navigation agent-first"
 
 ### Task 10：T10 · 4.1 全量验证与安全门禁
 
-- [ ] T10 · 4.1 全量验证与安全门禁
+- [x] T10 · 4.1 全量验证与安全门禁
 
 **Files:**
 - Create: `tests/lib/site-agent/gates.test.ts`（可提交的门禁回归测试）
@@ -3270,7 +3270,7 @@ git commit -m "feat(site-agent): make home and navigation agent-first"
 - Consumes: 全部前序 Task 产物。
 - Produces: 零新增依赖、零新增表、`publishedOnly()` / 管理员鉴权 / 官方评分只读、前端零密钥的自动化门禁断言。
 
-- [ ] **T10-S1：写失败测试**
+- [x] **T10-S1：写失败测试**
 
 `tests/lib/site-agent/gates.test.ts`：
 ```ts
@@ -3324,16 +3324,16 @@ describe('website-as-agent 硬边界门禁', () => {
 })
 ```
 
-- [ ] **T10-S2：运行测试确认失败**
+- [x] **T10-S2：运行测试确认失败**
 
 Run: `npm test -- tests/lib/site-agent/gates.test.ts`
 Expected: FAIL（Cannot find module `tests/lib/site-agent/gates.test.ts` / 文件不存在时 Vitest 无匹配测试而失败）。
 
-- [ ] **T10-S3：写最小实现**
+- [x] **T10-S3：写最小实现**
 
 `tests/lib/site-agent/gates.test.ts` 内容即 T10-S1 给出的完整测试，不改动任何生产代码或基线约束。
 
-- [ ] **T10-S4：全量验证**
+- [x] **T10-S4：全量验证**
 
 Run:
 ```bash
@@ -3347,7 +3347,7 @@ git diff --stat c4fa917 && git status --short
 ```
 Expected: 改动清单仅包含本计划列出的生产文件与测试；`package.json`、`package-lock.json`、`drizzle/`、`lib/queries.ts`、`lib/admin-session.ts`、`lib/community-moderation.ts`、`lib/db/schema.ts` 均无变更；无未跟踪临时文件。
 
-- [ ] **T10-S5：本地提交（不勾选 checkbox）**
+- [x] **T10-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add tests/lib/site-agent/gates.test.ts

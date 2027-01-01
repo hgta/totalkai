@@ -18,5 +18,5 @@
 
 ## 4. 验证与交付
 
-- [ ] 4.1 全量 lint / typecheck / test / build / OpenSpec 校验与审查
+- [x] 4.1 全量 lint / typecheck / test / build / OpenSpec 校验与审查
 - [ ] 4.2 分支推送、合并 main、部署与线上复核
