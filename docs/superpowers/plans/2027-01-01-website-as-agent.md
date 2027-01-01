@@ -50,7 +50,7 @@ base-ref: c4fa917
 | --- | --- | --- |
 | 1 | `- [x] T1 · 1.1 站内工具注册表与证据卡模型` | 1.1 |
 | 2 | `- [x] T2 · 1.2 系统提示词与确定性/模型规划器` | 1.2 |
-| 3 | `- [ ] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口` | 1.2、1.3 |
+| 3 | `- [x] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口` | 1.2、1.3 |
 | 4 | `- [ ] T4 · 2.1 /api/site-agent 对话接口与 askSiteAgentAction` | 2.1 |
 | 5 | `- [ ] T5 · 2.2 /admin/agent 管理员共享模型配置` | 2.2 |
 | 6 | `- [ ] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
@@ -1021,7 +1021,7 @@ git commit -m "feat(site-agent): add system prompt and deterministic/model plann
 
 ### Task 3：T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口
 
-- [ ] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口
+- [x] T3 · 1.2/1.3 匿名 IP 限流与运行时降级主入口
 
 **Files:**
 - Create: `lib/site-agent/rate-limit.ts`
@@ -1034,7 +1034,7 @@ git commit -m "feat(site-agent): add system prompt and deterministic/model plann
 - Consumes: `planDeterministic` / `planWithModel`（Task 2）、`executeTool` / `SITE_AGENT_TOOLS`（Task 1）、`SiteAgentInput` / `SiteAgentResponse` / `SiteAgentTool`（Task 1）。
 - Produces: `RATE_LIMIT_MAX`、`RATE_LIMIT_WINDOW_MS`、`RATE_LIMIT_MAX_KEYS`、`clientIpFromHeaders(headers)`、`checkRateLimit(key, now?)`、`resetRateLimit()`、`SiteAgentDeps`、`MAX_PLANNING_ROUNDS`、`runSiteAgent(input, deps)`。
 
-- [ ] **T3-S1：写失败测试**
+- [x] **T3-S1：写失败测试**
 
 `tests/lib/site-agent/rate-limit.test.ts`：
 ```ts
@@ -1200,12 +1200,12 @@ describe('runSiteAgent 运行时', () => {
 })
 ```
 
-- [ ] **T3-S2：运行测试确认失败**
+- [x] **T3-S2：运行测试确认失败**
 
 Run: `npm test -- tests/lib/site-agent/rate-limit.test.ts tests/lib/site-agent/runtime.test.ts`
 Expected: FAIL（Cannot find modules）。
 
-- [ ] **T3-S3：写最小实现**
+- [x] **T3-S3：写最小实现**
 
 `lib/site-agent/rate-limit.ts`：
 ```ts
@@ -1402,12 +1402,12 @@ export async function runSiteAgent(
 }
 ```
 
-- [ ] **T3-S4：运行测试确认通过**
+- [x] **T3-S4：运行测试确认通过**
 
 Run: `npm test -- tests/lib/site-agent/rate-limit.test.ts tests/lib/site-agent/runtime.test.ts && npm run lint && npm run typecheck`
 Expected: PASS（3 + 3 tests）；lint 与 typecheck 无报错。
 
-- [ ] **T3-S5：本地提交（不勾选 checkbox）**
+- [x] **T3-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add lib/site-agent/rate-limit.ts lib/site-agent/runtime.ts tests/lib/site-agent/rate-limit.test.ts tests/lib/site-agent/runtime.test.ts
