@@ -1,0 +1,17 @@
+{
+  "change": "ai-evaluation-agent-harness",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "ce1c6254b02602bc12f9131c109a332991a954356b869337b498f84147d4498f",
+  "files": [
+    { "path": "openspec/changes/ai-evaluation-agent-harness/proposal.md", "sha256": "2b07fe59184643f073d4333a5ae80a84ca98022c368530231037b71db5a854c6" },
+    { "path": "openspec/changes/ai-evaluation-agent-harness/design.md", "sha256": "8ef35425705d3904e1830b2a60058b977accc9ad1b61857c09bcb6bd0da8c5a7" },
+    { "path": "openspec/changes/ai-evaluation-agent-harness/tasks.md", "sha256": "df1cb106e4f4f884ed4f6f88f109012824b846192761e0b31b196db74a5c14be" },
+    { "path": "openspec/changes/ai-evaluation-agent-harness/specs/agent-console/spec.md", "sha256": "887c63effa33fb2fb2ec48ee992237591391c78c71e2e865db027729b6b6da1b" },
+    { "path": "openspec/changes/ai-evaluation-agent-harness/specs/agent-evaluation-harness/spec.md", "sha256": "6d4b1ac6bbe21be27c1fd100fbb341589a43aee44b3dbeeb1a7e05b0effbbbed" },
+    { "path": "openspec/changes/ai-evaluation-agent-harness/specs/agent-model-gateway/spec.md", "sha256": "fb4d03bc1596a6a626c81e4efffdf41aee7aa2989883b3a664351ecae23eb246" },
+    { "path": "openspec/changes/ai-evaluation-agent-harness/specs/site-navigation/spec.md", "sha256": "cb8c4f80940f31cda0d202d4667a18e2bf9fbe1a6e5a5853b2b28e53525ffec7" }
+  ]
+}
