@@ -6,6 +6,7 @@ import { DefinitionCard } from '@/components/content/definition-card'
 import { EvidenceCard } from '@/components/content/evidence-card'
 import { MarkdownContent } from '@/components/content/markdown-content'
 import { InteractionSection } from '@/components/community/interaction-section'
+import { AskThisPageButton } from '@/components/site-agent/ask-this-page-button'
 import { getCurrentUser } from '@/lib/community-auth'
 import { getDb } from '@/lib/db/client'
 import { DIMENSION_BY_ID } from '@/lib/evaluation-dimensions'
@@ -69,6 +70,9 @@ export default async function WikiDetailPage({
           ← 返回知识库
         </Link>
         <h1 className="mt-4 text-2xl font-bold text-slate-900">{entry.title}</h1>
+        <div className="mt-3">
+          <AskThisPageButton context={{ type: 'wiki', slug: entry.slug, title: entry.title }} />
+        </div>
         {entry.summary ? <p className="mt-2 text-slate-600">{entry.summary}</p> : null}
       </header>
 

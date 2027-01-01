@@ -6,6 +6,7 @@ import { EvidenceCard } from '@/components/content/evidence-card'
 import { DimensionRadar } from '@/components/visuals/dimension-radar'
 import { CommunityVotePanel } from '@/components/community/community-vote-panel'
 import { InteractionSection } from '@/components/community/interaction-section'
+import { AskThisPageButton } from '@/components/site-agent/ask-this-page-button'
 import { getCurrentUser } from '@/lib/community-auth'
 import { getDb } from '@/lib/db/client'
 import { getAssistantBySlug, getScoresForAssistant } from '@/lib/queries'
@@ -73,6 +74,7 @@ export default async function AssistantDetailPage({
           >
             对比助手
           </Link>
+          <AskThisPageButton context={{ type: 'assistant_profile', slug: profile.slug, title: profile.title }} />
         </div>
       </header>
 
