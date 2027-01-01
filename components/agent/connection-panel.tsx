@@ -229,7 +229,7 @@ export function ConnectionPanel({
                     >
                       测试连接
                     </button>
-                    {connection.isShared ? null : (
+                    {connection.isShared && !isAdmin ? null : (
                       <button
                         type="button"
                         disabled={isPending}

@@ -55,6 +55,9 @@ describe('模型服务地址预设与白名单', () => {
       'https://169.254.169.254/latest/meta-data',
       'https://127.0.0.1/v1',
       'https://[::1]/v1',
+      'https://[::ffff:7f00:1]/v1',
+      'https://[::ffff:c0a8:101]/v1',
+      'https://[::ffff:127.0.0.1]/v1',
       'https://[fe80::1]/v1',
       'https://service.internal/v1',
     ]) {

@@ -33,10 +33,20 @@ function isPrivateOrReservedHost(rawHost: string): boolean {
     return true
   }
   if (host.includes(':')) {
-    const normalized = host.startsWith('::ffff:') ? host.slice(7) : host
-    if (normalized.includes('.')) {
-      return isPrivateOrReservedHost(normalized)
+    if (host.startsWith('::ffff:')) {
+      const tail = host.slice(7)
+      if (tail.includes('.')) {
+        return isPrivateOrReservedHost(tail)
+      }
+      // URL 会把 ::ffff:127.0.0.1 规范化为 ::ffff:7f00:1，需还原成 IPv4 再判定。
+      const groups = tail.split(':').map((part) => parseInt(part, 16))
+      if (groups.length === 2 && groups.every((part) => Number.isFinite(part))) {
+        const ipv4 = `${groups[0] >> 8}.${groups[0] & 0xff}.${groups[1] >> 8}.${groups[1] & 0xff}`
+        return isPrivateOrReservedHost(ipv4)
+      }
+      return true
     }
+    const normalized = host
     const firstGroup = parseInt(normalized.split(':')[0] ?? '0', 16)
     if (Number.isNaN(firstGroup)) {
       return true

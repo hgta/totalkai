@@ -213,6 +213,20 @@ export function deleteSharedConnection(db: AppDb, id: string): boolean {
     .run().changes > 0
 }
 
+/** 管理员更新平台共享连接的检测状态。 */
+export function updateSharedConnectionCheck(
+  db: AppDb,
+  id: string,
+  status: 'active' | 'error',
+  lastError: string | null,
+): boolean {
+  const now = Date.now()
+  return db.update(agentModelConnections)
+    .set({ status, lastError, lastCheckedAt: now, updatedAt: now })
+    .where(and(eq(agentModelConnections.id, id), isNull(agentModelConnections.ownerUserId)))
+    .run().changes > 0
+}
+
 /** 仅本人连接可写状态；平台共享连接对所有普通用户只读。 */
 export function updateConnectionCheck(
   db: AppDb,

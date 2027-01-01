@@ -15,6 +15,7 @@ import {
   getOwnedConnectionRow,
   getReadableConnectionForUser,
   updateConnectionCheck,
+  updateSharedConnectionCheck,
 } from '@/lib/agent/queries'
 import { parseConnectionInput, parseRunInput, type AgentFieldErrors } from '@/lib/agent/validation'
 import { SESSION_COOKIE, verifyAdminAction } from '@/lib/admin-session'
@@ -159,9 +160,14 @@ export async function testConnectionAction(
     return { ok: false, message: '连接不存在或无权访问' }
   }
   // 平台共享连接对普通用户只读：允许测试连通性，但不回写共享行的状态与最后错误。
-  const canUpdateStatus = row.ownerUserId !== null || await isAdminSession()
+  const isSharedRow = row.ownerUserId === null
+  const isAdmin = isSharedRow ? await isAdminSession() : false
   const recordCheck = (status: 'active' | 'error', lastError: string | null) => {
-    if (canUpdateStatus) {
+    if (isSharedRow) {
+      if (isAdmin) {
+        updateSharedConnectionCheck(db, id, status, lastError)
+      }
+    } else {
       updateConnectionCheck(db, user.id, id, status, lastError)
     }
   }
