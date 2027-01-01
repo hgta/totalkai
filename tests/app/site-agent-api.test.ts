@@ -1,0 +1,147 @@
+import Database from 'better-sqlite3'
+import { drizzle } from 'drizzle-orm/better-sqlite3'
+import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createConnection } from '@/lib/agent/queries'
+import { COMMUNITY_SESSION_COOKIE, type CommunityUserView } from '@/lib/community-auth'
+import { ensureAgentHarnessTables, ensureCommunityTables } from '@/lib/db/migrate'
+import * as schema from '@/lib/db/schema'
+import { resetRateLimit } from '@/lib/site-agent/rate-limit'
+
+const state = vi.hoisted(() => ({
+  db: undefined as ReturnType<typeof import('@/lib/db/client').getDb> | undefined,
+  user: null as CommunityUserView | null,
+  headers: new Headers(),
+}))
+
+vi.mock('@/lib/db/client', () => ({ getDb: () => state.db }))
+vi.mock('@/lib/community-auth', () => ({
+  COMMUNITY_SESSION_COOKIE: 'totalk_community',
+  getCurrentUser: async () => state.user,
+}))
+vi.mock('@/lib/env', () => ({ getEnv: () => ({ SESSION_SECRET: 'test-session-secret-at-least-16' }) }))
+vi.mock('next/headers', () => ({
+  headers: async () => {
+    const result = new Headers()
+    for (const [key, value] of state.headers) {
+      result.set(key, value)
+    }
+    return result
+  },
+}))
+
+import { POST } from '@/app/api/site-agent/route'
+import { askSiteAgentAction } from '@/app/api/site-agent/actions'
+
+const API_KEY = 'ark-sk-shared-site-agent-9876'
+const USER: CommunityUserView = {
+  id: 'u1', username: 'alice_01', nickname: '爱丽丝',
+  avatarSeed: 'u1', bio: '', createdAt: 1,
+}
+
+function freshDb() {
+  const sqlite = new Database(':memory:')
+  sqlite.pragma('foreign_keys = ON')
+  const db = drizzle(sqlite, { schema })
+  migrate(db, { migrationsFolder: './drizzle' })
+  ensureCommunityTables(db)
+  ensureAgentHarnessTables(db)
+  db.insert(schema.communityUsers).values({
+    id: USER.id, email: 'alice@example.com', username: USER.username,
+    nickname: USER.nickname, passwordHash: 'scrypt$aa$bb',
+    avatarSeed: USER.avatarSeed, createdAt: 1, updatedAt: 1,
+  }).run()
+  db.insert(schema.contentItems).values({
+    id: 'w1', type: 'wiki', slug: 'benchmark-contamination', title: '基准污染',
+    status: 'published', createdAt: 1, updatedAt: 1, publishedAt: 1,
+    summary: '训练数据泄漏导致分数虚高', tags: null,
+  }).run()
+  db.insert(schema.wikiEntries).values({
+    contentId: 'w1', dimension: null, method: null, scenario: null,
+    term: '基准污染', body: '正文',
+  }).run()
+  createConnection(db, {
+    userId: USER.id,
+    ownerUserId: null,
+    name: '全站共享火山订阅',
+    providerType: 'volcengine',
+    baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
+    modelId: 'doubao-pro-32k',
+    apiKey: API_KEY,
+  })
+  return db
+}
+
+function request(body: unknown, ip = '203.0.113.10'): Request {
+  return new Request('http://localhost/api/site-agent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-real-ip': ip },
+    body: JSON.stringify(body),
+  })
+}
+
+describe('/api/site-agent 与 askSiteAgentAction', () => {
+  beforeEach(() => {
+    resetRateLimit()
+    state.db = freshDb()
+    state.user = null
+    state.headers = new Headers([['x-real-ip', '203.0.113.20']])
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  it('匿名访客可对话并返回证据卡，响应仅含掩码不含密钥或密文', async () => {
+    const fetchSpy = vi.fn<typeof fetch>()
+    vi.stubGlobal('fetch', fetchSpy)
+    const response = await POST(request({ message: '有哪些关于基准污染的知识条目' }))
+    expect(response.status).toBe(200)
+    const body = await response.json() as {
+      reply: string
+      evidence: Array<{ href: string }>
+      followUps: string[]
+      modelConfigured: boolean
+      modelApiKeyMask: string
+    }
+    expect(body.modelConfigured).toBe(true)
+    expect(body.modelApiKeyMask).toBe('****9876')
+    expect(body.evidence[0]?.href).toBe('/wiki/benchmark-contamination')
+    expect(body.followUps.length).toBeGreaterThan(0)
+    expect(JSON.stringify(body)).not.toContain(API_KEY)
+    expect(JSON.stringify(body)).not.toContain('v1:')
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('同 IP 第 11 次请求返回 429 与 Retry-After', async () => {
+    for (let i = 1; i <= 10; i++) {
+      const ok = await POST(request({ message: '方法论' }, '198.51.100.7'))
+      expect(ok.status).toBe(200)
+    }
+    const blocked = await POST(request({ message: '方法论' }, '198.51.100.7'))
+    expect(blocked.status).toBe(429)
+    expect(blocked.headers.get('Retry-After')).toBeTruthy()
+    const body = await blocked.json() as { rateLimited: boolean; evidence: unknown[] }
+    expect(body.rateLimited).toBe(true)
+    expect(body.evidence).toEqual([])
+  })
+
+  it('非法请求返回 400，askSiteAgentAction 复用同一入口', async () => {
+    const bad = await POST(request({ message: '   ' }, '198.51.100.8'))
+    expect(bad.status).toBe(400)
+
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => new Response(
+      JSON.stringify({ choices: [{ message: { content: '' } }] }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    )))
+    state.user = USER
+    const direct = await askSiteAgentAction({
+      message: '有哪些关于基准污染的知识条目',
+      context: { type: 'wiki', slug: 'benchmark-contamination', title: '基准污染' },
+    })
+    expect(direct.evidence[0]?.href).toBe('/wiki/benchmark-contamination')
+    expect(direct.modelApiKeyMask).toBe('****9876')
+    expect(JSON.stringify(direct)).not.toContain(API_KEY)
+    expect(state.headers.get(COMMUNITY_SESSION_COOKIE)).toBeNull()
+  })
+})
