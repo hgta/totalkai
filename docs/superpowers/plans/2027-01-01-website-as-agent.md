@@ -56,7 +56,7 @@ base-ref: c4fa917
 | 6 | `- [x] T6 · 2.3 /agent 收敛重定向并保留运行历史` | 2.3 |
 | 7 | `- [x] T7 · 3.1 首页 Agent 工作台与证据卡` | 3.1 |
 | 8 | `- [x] T8 · 3.2 全局 Agent 抽屉与内容页上下文注入` | 3.2 |
-| 9 | `- [ ] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步` | 3.2、3.3 |
+| 9 | `- [x] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步` | 3.2、3.3 |
 | 10 | `- [ ] T10 · 4.1 全量验证与安全门禁` | 4.1（4.2 属发布负责人部署动作，非代码 Task） |
 
 ---
@@ -2944,7 +2944,7 @@ git commit -m "feat(site-agent): add global drawer and page context injection"
 
 ### Task 9：T9 · 3.2/3.3 首页、导航、关于页接入与测试同步
 
-- [ ] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步
+- [x] T9 · 3.2/3.3 首页、导航、关于页接入与测试同步
 
 **Files:**
 - Modify: `app/page.tsx`
@@ -2960,7 +2960,7 @@ git commit -m "feat(site-agent): add global drawer and page context injection"
 - Consumes: `SiteAgentWorkspace`（Task 7）、`SiteAgentDrawer`（Task 8）、`SITE_AGENT_OPEN_EVENT`（Task 8）、`agentModelConnections` 掩码列。
 - Produces: `EditorialHomeProps` 增加 `modelConfigured?: boolean` 与 `modelApiKeyMask?: string | null`；`SiteHeader` 主导航 `Agent` 指向 `/` 并提供抽屉触发；首页与关于页同步「网站即 Agent」说明。
 
-- [ ] **T9-S1：写失败测试（同步更新既有断言）**
+- [x] **T9-S1：写失败测试（同步更新既有断言）**
 
 `tests/components/editorial-home.test.tsx` 全量替换为：
 ```tsx
@@ -3082,12 +3082,12 @@ describe('EditorialHome 首页 Agent 工作台版式', () => {
   })
 ```
 
-- [ ] **T9-S2：运行测试确认失败**
+- [x] **T9-S2：运行测试确认失败**
 
 Run: `npm test -- tests/components/editorial-home.test.tsx tests/components/site-header.test.tsx tests/app/about-page.test.tsx`
 Expected: FAIL（首页断言 `告诉 Agent 你想完成什么评测任务`、导航 `aria-label="打开 Agent 抽屉"`、关于页 `全站 Agent 与模型接入说明` 均缺失）。
 
-- [ ] **T9-S3：写最小实现**
+- [x] **T9-S3：写最小实现**
 
 `app/page.tsx` 在既有 `loadContent` / `loadVisual` / `loadCommunityTopics` 后新增：
 ```ts
@@ -3244,12 +3244,12 @@ function AgentDrawerTrigger({ onNavigate }: { onNavigate?: () => void }) {
       </Section>
 ```
 
-- [ ] **T9-S4：运行测试确认通过**
+- [x] **T9-S4：运行测试确认通过**
 
 Run: `npm test -- tests/components/editorial-home.test.tsx tests/components/site-header.test.tsx tests/app/about-page.test.tsx tests/lib/design-tokens.test.ts tests/app/root-layout.test.tsx && npm run lint && npm run typecheck && npm run build`
 Expected: PASS（全部用例，含设计 token 与根布局回归）；lint / typecheck / build 均无报错。
 
-- [ ] **T9-S5：本地提交（不勾选 checkbox）**
+- [x] **T9-S5：本地提交（不勾选 checkbox）**
 
 ```bash
 git add app/page.tsx components/home/editorial-home.tsx components/site-header.tsx app/about/page.tsx tests/components/editorial-home.test.tsx tests/components/site-header.test.tsx tests/app/about-page.test.tsx
